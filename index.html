@@ -53,6 +53,9 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
 #pace.wave-pace{color:#ffaaa5}
 .survival-rule{padding:10px 13px;margin-top:0;border:1px solid #eea0a455;border-radius:14px;background:#432c43;color:#ffe5df;text-align:center;font-size:13px;line-height:1.5}
 #stage canvas{pointer-events:none}
+@keyframes hud-good{0%{color:#fff;transform:scale(1)}35%{color:#b9ffd1;transform:scale(1.18);text-shadow:0 0 10px #79e7a8}100%{transform:scale(1)}}@keyframes hud-bad{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px);color:#ff939b}65%{transform:translateX(3px);color:#ff939b}}
+.fx-good{animation:hud-good .4s ease-out}.fx-bad{animation:hud-bad .38s ease-out}
+@media(prefers-reduced-motion:reduce){.fx-good,.fx-bad{animation:none}}
 </style>
 </head>
 <body>
@@ -62,7 +65,7 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
   <form id="startForm" class="panel">
     <label for="player">איך קוראים לך?</label>
     <input id="player" name="nickname" maxlength="24" autocomplete="nickname" placeholder="השם או הכינוי שלך" required>
-    <small>הכינוי והניקוד שלך יופיעו בטבלה המשותפת. עדיף לבחור כינוי או שם פרטי.</small>
+    <small>הכינוי נשמר עבורך בדפדפן הזה, והניקוד יופיע בטבלה המשותפת. בחרו כינוי ייחודי. כינויים קיימים אינם זמינים לרישום חדש.</small>
     <p id="nameError" role="alert" hidden>יש להזין שם או כינוי כדי להתחיל.</p>
     <button id="start" class="primary" type="submit">▶ מתחילים לשחק</button>
     <button id="homeSound" class="sound-toggle" type="button">♪ סאונד</button>
@@ -249,6 +252,7 @@ function paintIcon(ctx,id,left,top,size){
 'use strict';
 const $=id=>document.getElementById(id), c=$('game'),g=c.getContext('2d'), W=480;
 const MAX_LIVES=3;
+let deviceToken='',registering=false;
 let H=620,x=W/2,score=0,lives=MAX_LIVES,best=0,items=[],phase='home',last=0,spawn=0,elapsed=0,spawnCount=0,playerName='',matchID='',saved=false,noticeTimer=0,noticeKind='',messageQueue=[],dir=0,heldPointer=null;
 // Music is started only by a user gesture, as required by mobile browsers.
 let soundEnabled=true;
@@ -338,6 +342,64 @@ const powerList=[
 ];
 const powers=Object.fromEntries(powerList.map(p=>[p.id,0]));
 const STERILE_GROUND_DURATION=4;
+// Short, lightweight effects; cap the count even during dense survival waves.
+const reduceFX=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||false;
+let bursts=[],particles=[],popups=[],impact=0,cartPulse=0;
+const fxPalette={
+ food:'#ffdc85',double:'#ffd26a',kindness:'#7ff3ab',hit:'#ff8588',miss:'#ff9e9b',
+ blocked:'#9bf3df',dodge:'#91c9dd',land:'#a1ead3',expire:'#b1c9cf',
+ milestone:'#ffdb80',wave:'#ff938c',success:'#94f5bc'
+};
+function resetFX(){bursts=[];particles=[];popups=[];impact=0;cartPulse=0}
+function emitFX(kind,px,py,label='',color=fxPalette[kind]||'#e0c5ff',icon=null){
+ px=clamp(Number.isFinite(px)?px:x,27,W-27);py=clamp(Number.isFinite(py)?py:H-95,65,H-45);
+ const major=['power','milestone','wave','success','kindness'].includes(kind);
+ const duration=major?.92:.58;const radius=major?62:35;
+ bursts.push({kind,x:px,y:py,age:0,duration,radius,color});
+ if(bursts.length>40)bursts.shift();
+ const count=reduceFX?2:major?15:kind==='dodge'?3:kind==='expire'?3:9;
+ for(let i=0;i<count;i++){
+  const angle=Math.PI*2*i/count+Math.random()*.45,speed=35+Math.random()*(major?120:88);
+  particles.push({kind,x:px,y:py,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-24,age:0,duration:.42+Math.random()*.35,color,size:2+Math.random()*4});
+ }
+ if(particles.length>180)particles.splice(0,particles.length-180);
+ if(label){popups.push({kind,x:px,y:py-19,age:0,duration:major?1.20:.88,label,color,icon});if(popups.length>12)popups.shift()}
+ if(kind==='hit'||kind==='miss')impact=.40;
+ if(kind==='food'||kind==='double'||kind==='kindness'||kind==='power'||kind==='blocked')cartPulse=.32;
+}
+function hudFX(id,kind){
+ const el=$(id);el.classList.remove('fx-good','fx-bad');void el.offsetWidth;el.classList.add(kind==='bad'?'fx-bad':'fx-good')
+}
+function tickFX(dt){
+ impact=Math.max(0,impact-dt);cartPulse=Math.max(0,cartPulse-dt);
+ for(const p of particles){p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=90*dt}
+ for(const b of bursts)b.age+=dt;
+ for(const p of popups)p.age+=dt;
+ particles=particles.filter(p=>p.age<p.duration);bursts=bursts.filter(b=>b.age<b.duration);popups=popups.filter(p=>p.age<p.duration);
+}
+function drawFX(){
+ g.save();
+ for(const b of bursts){
+  const t=b.age/b.duration;g.globalAlpha=(1-t)*.75;g.strokeStyle=b.color;g.lineWidth=b.kind==='hit'?4:2.5;g.beginPath();g.arc(b.x,b.y,9+b.radius*t,0,Math.PI*2);g.stroke();
+ }
+ for(const p of particles){
+  g.globalAlpha=1-p.age/p.duration;g.fillStyle=p.color;
+  if(['food','double','kindness','power','milestone','success'].includes(p.kind)){
+   g.save();g.translate(p.x,p.y);g.rotate(p.age*3);g.fillRect(-p.size/2,-p.size/2,p.size,p.size);g.restore()
+  }else{g.beginPath();g.arc(p.x,p.y,p.size*.55,0,Math.PI*2);g.fill()}
+ }
+ for(const p of popups){
+  const t=p.age/p.duration,yy=clamp(p.y-(reduceFX?6:52)*t,30,H-40);g.globalAlpha=Math.min(1,(1-t)*3);
+  g.font='bold '+(p.kind==='power'?16:19)+'px Arial';g.textAlign='center';
+  const ww=Math.min(W-16,g.measureText(p.label).width+20+(p.icon?26:0)),cx=clamp(p.x,ww/2+8,W-ww/2-8);
+  g.fillStyle='#10213de9';g.beginPath();g.roundRect(cx-ww/2,yy-22,ww,31,11);g.fill();
+  if(p.icon)paintIcon(g,p.icon,cx-ww/2+4,yy-20,25);
+  g.fillStyle=p.color;g.fillText(p.label,cx+(p.icon?12:0),yy,ww-16-(p.icon?23:0));
+ }
+ if(impact>0){g.globalAlpha=.65*(impact/.40);g.strokeStyle='#ff777f';g.lineWidth=6;g.strokeRect(3,3,W-6,H-6)}
+ g.restore();
+}
+
 let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=1.5,BASE_SPEED=225;
@@ -360,11 +422,12 @@ function startNextWave(){
  const milestone=waveQueue.shift(),level=milestone/100;wave={milestone,level,intro:WAVE_INTRO,remaining:waveDuration(level),clock:1,rows:0,safeLane:clamp(Math.round((x-52)/94),0,4),hitCooldown:0};
  // Normal donations and bonuses are cleared without missed-item penalties.
  // Power timers remain frozen until the round ends, so only dodging counts.
- items=[];flights=[];spawn=0;updatePowerStatus();updateWaveStatus();updatePace();return true
+ items=[];flights=[];spawn=0;emitFX('wave',W/2,H*.37,'סיבוב הישרדות');updatePowerStatus();updateWaveStatus();updatePace();return true
 }
 function finishWave(){
  if(!wave)return;
  const completed=wave.milestone;wave=null;items=[];spawn=0;lastDonationX=x;updateWaveStatus();updatePowerStatus();updatePace();
+ emitFX('success',W/2,H*.38,'סיבוב הושלם!');
  showNotice('כל הכבוד! שרדת את סיבוב '+completed+' הנקודות','good',2.5);
  // A threshold crossed in the same collection batch can queue another round.
  startNextWave()
@@ -439,7 +502,7 @@ function spawnX(kind){
 
 function resetPowers(){for(const p of powerList)powers[p.id]=0;flights=[];updatePowerStatus()}
 function activePower(id){return !wave&&powers[id]>0}
-function tickPowers(dt){if(wave)return;for(const p of powerList)powers[p.id]=Math.max(0,powers[p.id]-dt);for(const f of flights)f.age+=dt;flights=flights.filter(f=>f.age<.3);updatePowerStatus()}
+function tickPowers(dt){if(wave)return;for(const p of powerList){const before=powers[p.id];powers[p.id]=Math.max(0,before-dt);if(before>0&&powers[p.id]===0)emitFX('expire',x,H-110,p.label+' הסתיים',p.color,p.id)}for(const f of flights)f.age+=dt;flights=flights.filter(f=>f.age<.3);updatePowerStatus()}
 function updatePowerStatus(){
  const el=$('powerStatus'), active=powerList.filter(p=>activePower(p.id));
  const label=active.map(p=>p.label+(p.id==='powerWide'?' ×2':'')+' '+Math.ceil(powers[p.id])+' שנ׳').join(' · ');
@@ -455,8 +518,8 @@ function magnetCollect(){
 }
 function activatePower(id){
  const p=powerList.find(v=>v.id===id);if(!p)return;
- powers[id]=p.duration;showNotice(p.message,'power',2.3);updatePowerStatus();
- if(id==='powerClear')items=items.filter(a=>a.kind!=='obstacle');
+ powers[id]=p.duration;emitFX('power',x,H-135,p.label+'!',p.color,p.id);showNotice(p.message,'power',2.3);updatePowerStatus();
+ if(id==='powerClear'){for(const a of items)if(a.kind==='obstacle')emitFX('blocked',a.x,a.y,'','#ffe0a0');items=items.filter(a=>a.kind!=='obstacle')}
  if(id==='powerMagnet')magnetCollect();
 }
 
@@ -490,14 +553,52 @@ function showNotice(text,kind='warn',duration=3.1){
 function noticeTick(dt){if(noticeTimer<=0)return;noticeTimer-=dt;if(noticeTimer<=0){$('toast').hidden=true;noticeKind='';if(messageQueue.length){const n=messageQueue.shift();showNotice(n.text,n.kind,n.duration)}}}
 function resetNotice(){noticeTimer=0;noticeKind='';messageQueue=[];$('toast').hidden=true}
 function openHome(showBoard=false){
- phase='home';stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
+ phase='home';resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
 }
-function newMatch(){
- playerName=$('player').value.trim();if(!playerName){$('nameError').hidden=false;$('player').focus();return}
- $('nameError').hidden=true;try{localStorage.sahiNickname=playerName}catch(e){}
- saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
+function getDeviceToken(){
+ let token=localStorage.sahiDeviceKey;
+ if(typeof token!=='string'||!/^[0-9a-f]{64}$/.test(token)){
+  const bytes=crypto.getRandomValues(new Uint8Array(32));
+  token=Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
+  localStorage.sahiDeviceKey=token;
+ }
+ if(localStorage.sahiDeviceKey!==token)throw Error('storage_unavailable');
+ return token;
+}
+function nameError(message){
+ if(phase!=='home')openHome();
+ const el=$('nameError');el.textContent=message;el.hidden=false;$('player').focus();
+}
+async function newMatch(){
+ if(registering||(phase!=='home'&&phase!=='ended'))return;
+ const initialPhase=phase;
+ const name=$('player').value.trim();
+ if(!name){nameError('יש להזין שם או כינוי כדי להתחיל.');return}
+ try{deviceToken=getDeviceToken()}catch(e){nameError('יש לאפשר שמירת נתונים בדפדפן כדי לשמור על הכינוי שלך.');return}
+ registering=true;$('start').disabled=true;$('again').disabled=true;$('player').disabled=true;
+ $('start').textContent='בודק כינוי…';$('again').textContent='בודק כינוי…';$('nameError').hidden=true;
+ // Unlock audio during the actual click before waiting for the database.
+ audioUnlock();
+ let result=null,message='';
+ try{
+  const r=await fetch('/api/players',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,device_token:deviceToken}),cache:'no-store'});
+  if(r.status===409)message='השם הזה כבר תפוס. בחרו שם או כינוי אחר.';
+  else if(r.status===400)message='הכינוי אינו תקין. יש להזין 1–24 תווים.';
+  else if(!r.ok)message='בדיקת הכינוי לא זמינה כרגע. נסו שוב בעוד רגע.';
+  else{const data=await r.json();if(data.ok&&typeof data.name==='string')result=data.name;else message='בדיקת הכינוי נכשלה. נסו שוב.'}
+ }catch(e){message='לא ניתן להתחבר לטבלת השיאים. בדקו את החיבור ונסו שוב.'}
+ finally{
+  registering=false;$('start').disabled=false;$('again').disabled=false;$('player').disabled=false;
+  $('start').textContent='▶ מתחילים לשחק';$('again').textContent='שחק שוב';
+ }
+ if(phase!==initialPhase)return;
+ if(!result){nameError(message);return}
+ playerName=result;$('player').value=result;
+ try{localStorage.sahiNickname=playerName}catch(e){}
+ resetFX();saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
 }
 $('startForm').addEventListener('submit',e=>{e.preventDefault();newMatch()});
+$('player').addEventListener('input',()=>{$('nameError').hidden=true});
 $('again').onclick=newMatch;$('back').onclick=()=>openHome(true);$('exit').onclick=()=>openHome();
 function pause(){if(phase!=='playing')return;phase='paused';stopSpeech(true);stopMusic();stopEffects();stopInput();$('pauseOverlay').hidden=false;$('pause').disabled=true}
 function resume(){if(phase!=='paused')return;last=0;phase='playing';$('pauseOverlay').hidden=true;$('pause').disabled=false;audioUnlock();resumeSpeech()}
@@ -529,8 +630,8 @@ async function board(){
 }
 $('refresh').onclick=board;board();
 async function saveScore(){
- if(saved)return;saved=true;const payload={name:playerName,score,game_id:matchID};$('saveStatus').textContent='שומר תוצאה…';
- try{const r=await fetch('/api/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error();if(matchID===payload.game_id)$('saveStatus').textContent='✓ התוצאה נשמרה בטבלה המשותפת';board()}
+ if(saved)return;saved=true;const payload={name:playerName,score,game_id:matchID,device_token:deviceToken};$('saveStatus').textContent='שומר תוצאה…';
+ try{const r=await fetch('/api/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(r.status===403||r.status===400){if(matchID===payload.game_id)$('saveStatus').textContent='לא ניתן לשייך את הניקוד לכינוי. חזרו למסך הבית ובחרו כינוי שלכם.';return}if(!r.ok)throw Error();if(matchID===payload.game_id)$('saveStatus').textContent='✓ התוצאה נשמרה בטבלה המשותפת';board()}
  catch(e){if(matchID===payload.game_id){$('saveStatus').textContent='השמירה לא הצליחה. ';const retry=document.createElement('button');retry.textContent='נסו שוב';retry.onclick=()=>{saved=false;saveScore()};$('saveStatus').append(retry)}}
 }
 function finish(){
@@ -556,19 +657,27 @@ function itemOutcome(kind,caught,currentLives,protectedLife=false,doubleDonation
 function addMilestones(previousScore){
  for(let i=Math.floor(previousScore/50)+1;i<=Math.floor(score/50);i++){
   const quote=milestones[(i-1)%milestones.length];
+  emitFX('milestone',W/2,H*.30,i*50+' נקודות!');
   showNotice(quote,'milestone',Math.max(4,quote.length/12+1.5));
   if(i%2===0)queueWave(i*50)
  }
 }
 function resolveItem(a,caught,withSound=true){
  if(wave&&a.kind==='obstacle'&&caught){
-  if(wave.hitCooldown>0)return;
+  if(wave.hitCooldown>0){emitFX('dodge',a.x,a.y);return}
   wave.hitCooldown=.55; // No double life loss from overlapping obstacles in the same row.
  }
  const previous=lives,previousScore=score,shield=activePower('powerShield');
  const sterileMiss=!caught&&a.kind==='food'&&(activePower('powerSterile')||isGrounded(a));
  const out=itemOutcome(a.kind,caught,lives,shield||sterileMiss,activePower('powerWide'));lives=out.lives;score+=out.points;
  if(caught&&withSound)playEffect(a.kind==='power'?'kindness':a.kind);
+ if(out.points){hudFX('score','good');emitFX(a.kind==='kindness'?'kindness':out.points===2?'double':'food',x,H-103,'+'+out.points,undefined,a.kind==='kindness'?'kindness':null)}
+ if(lives>previous){hudFX('life','good');emitFX('kindness',x,H-115,'+1 לב',undefined,'kindness')}
+ if(lives<previous){hudFX('life','bad');emitFX(caught?'hit':'miss',caught?x:a.x,H-100,'−1 לב');if(!caught&&a.kind==='food'&&withSound)playEffect('obstacle')}
+ else if(shield&&((a.kind==='obstacle'&&caught)||(a.kind==='food'&&!caught)))emitFX('blocked',x,H-105,'מוגן!',undefined,'powerShield');
+ else if(!caught&&a.kind==='obstacle')emitFX('dodge',a.x,H-50);
+ else if(!caught&&(a.kind==='power'||a.kind==='kindness'))emitFX('expire',a.x,H-50);
+
  if(a.kind==='power'&&caught){activatePower(a.t[0]);hud();return}
  if(a.kind==='kindness'&&caught){
   if(lives>previous)showNotice('מעשה חסד! קיבלת לב בחזרה','good');
@@ -580,7 +689,7 @@ function resolveItem(a,caught,withSound=true){
  }
  if(lives<previous&&lives>0)showNotice(comfort[ci++%comfort.length],'warn');
  else if(shield&&((a.kind==='obstacle'&&caught)||(a.kind==='food'&&!caught)))showNotice('ההגנה שמרה עליך!','power',1.5);
- hud();if(lives===0)finish();
+ hud();if(lives===0){draw();finish();}
 }
 function moveFalling(dt,baseSpeed){
  const speed=baseSpeed*Math.max(.65,H/620);
@@ -591,14 +700,14 @@ function moveFalling(dt,baseSpeed){
   if(isGrounded(a)){
    // Each saved item has an independent grace timer, even after the power expires.
    if(Math.abs(a.x-x)<catchRadius()){removeItem(a);resolveItem(a,true)}
-   else {a.groundLeft=Math.max(0,a.groundLeft-dt);if(a.groundLeft<=0)removeItem(a)}
+   else {a.groundLeft=Math.max(0,a.groundLeft-dt);if(a.groundLeft<=0){emitFX('expire',a.x,a.y);removeItem(a)}}
   }else{
    const oldY=a.y;a.y+=speed*dt;
    if(a.y>=catchTop()&&oldY<=catchBottom()&&Math.abs(a.x-x)<catchRadius()){
     removeItem(a);resolveItem(a,true)
    }else if(a.kind!=='obstacle'&&activePower('powerSterile')&&a.y>=catchBottom()){
     // Donations, kindness and bonus drops all land on the mat. Obstacles remain dangerous.
-    a.y=groundY();a.groundLeft=STERILE_GROUND_DURATION;
+    a.y=groundY();a.groundLeft=STERILE_GROUND_DURATION;emitFX('land',a.x,a.y);
    }else if(a.y>H+16){removeItem(a);resolveItem(a,false)}
   }
   if(!wave&&waveQueue.length)break;
@@ -606,7 +715,7 @@ function moveFalling(dt,baseSpeed){
 }
 function update(dt){
  if(phase!=='playing')return;
- elapsed+=dt;noticeTick(dt);x=clamp(x+dir*420*dt,40,W-40);
+ elapsed+=dt;noticeTick(dt);tickFX(dt);x=clamp(x+dir*420*dt,40,W-40);
  if(wave){tickWave(dt);return}
  if(startNextWave())return;
  tickPowers(dt);
@@ -663,7 +772,14 @@ function draw(){
  }
  if(activePower('powerSlow')){g.save();g.strokeStyle='#9cdefa88';g.lineWidth=3;g.strokeRect(2,2,W-4,H-4);g.restore()}
  if(activePower('powerMagnet')){g.save();g.strokeStyle='#dabaff';g.globalAlpha=.8;g.lineWidth=3;g.beginPath();g.arc(x,H-92,56,Math.PI,Math.PI*2);g.stroke();g.restore()}
- g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x,0);if(activePower('powerWide'))g.scale(1.5,1);paintIcon(g,'cart',-67,H-136,96);g.restore();g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText('נער סח״י',x,H-27);
+ // Each active bonus has its own persistent visual cue.
+ if(activePower('powerWide')||activePower('powerClear')){
+  g.save();g.strokeStyle=activePower('powerClear')?'#ffe0a0':'#98c8ff';g.globalAlpha=.55;g.lineWidth=2;g.beginPath();g.ellipse(x,H-78,activePower('powerWide')?90:60,34,0,0,Math.PI*2);g.stroke();g.restore()
+ }
+ const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
+ const pulse=reduceFX?1:1+cartPulse*.12;
+ g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88);g.scale((activePower('powerWide')?1.5:1)*pulse,pulse);g.translate(0,-(H-88));paintIcon(g,'cart',-67,H-136,96);g.restore();g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText('נער סח״י',x,H-27);
+ drawFX();
 }
 function frame(t){const dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(phase==='playing'){update(dt);draw()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
