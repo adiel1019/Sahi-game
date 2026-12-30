@@ -618,6 +618,7 @@ function drawFX(){
 let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=1.5,BASE_SPEED=225;
+const BASE_CART_SPEED=480,MAX_CART_SPEED=1100;
 const waveDuration=level=>WAVE_BASE_DURATION+WAVE_EXTRA_DURATION*(level-1);
 const waveLanes=[52,146,240,334,428];
 function resetWaves(){wave=null;waveQueue=[];lastWaveMilestone=0;updateWaveStatus()}
@@ -700,6 +701,13 @@ function gameTempo(seconds,slow=false,points=score){
  return {speed:(BASE_SPEED+260*early+190*late+85*time)*factor,
   interval:(.98-.49*early-.15*late-.06*time)/factor};
 }
+// Keep horizontal response in step with falling speed. Slow-time remains a
+// real advantage: it slows items, not the cart. Both visual modes share this.
+function movementSpeed(){
+ const tempo=wave?waveTempo():gameTempo(elapsed,false);
+ return Math.min(MAX_CART_SPEED,BASE_CART_SPEED+Math.max(0,tempo.speed-BASE_SPEED)*1.08);
+}
+function movementTap(base){return base*Math.min(1.8,movementSpeed()/BASE_CART_SPEED)}
 function updatePace(){
  const b=$('pace'),slow=activePower('powerSlow'),ratio=(wave?waveTempo():gameTempo(elapsed,slow)).speed/BASE_SPEED;
  const text=ratio.toFixed(1)+'×';if(b.textContent!==text)b.textContent=text;
@@ -708,7 +716,7 @@ function updatePace(){
 function spawnX(kind){
  const left=52,right=W-52;
  if(kind!=='food')return left+Math.random()*(right-left);
- // Keep adjacent donations within reach of the hold-to-move buttons at high speeds.
+ // Preserve the existing donation spacing; the adaptive cart gains reaction room.
  const maxTravel=Math.min(W,Math.max(145,gameTempo(elapsed,activePower('powerSlow')).interval*420*.9));
  const lo=lastDonationX===null?left:Math.max(left,lastDonationX-maxTravel);
  const hi=lastDonationX===null?right:Math.min(right,lastDonationX+maxTravel);
@@ -825,14 +833,17 @@ window.addEventListener('blur',stopInput);
 for(const [id,d] of [['left',-1],['right',1]]){
  const b=$(id);
  b.addEventListener('pointerdown',e=>{
-  if(phase!=='playing'||heldPointer!==null||(e.button!==undefined&&e.button!==0))return;
-  heldPointer=e.pointerId;b.setPointerCapture(e.pointerId);dir=d;x=clamp(x+d*12,40,W-40);b.classList.add('pressed')
+  if(phase!=='playing'||(e.button!==undefined&&e.button!==0))return;
+  // The most recent opposite-direction press takes over immediately, even
+  // when a second thumb lands before the first thumb is lifted.
+  if(heldPointer!==null){if(heldPointer===e.pointerId||dir===d)return;stopInput()}
+  heldPointer=e.pointerId;b.setPointerCapture(e.pointerId);dir=d;x=clamp(x+d*movementTap(12),40,W-40);b.classList.add('pressed')
  });
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{
   if(heldPointer===e.pointerId)stopInput()
  });
  // A focused button can also be activated via Enter/Space or assistive technology.
- b.addEventListener('click',e=>{if(phase==='playing'&&e.detail===0&&heldPointer===null)x=clamp(x+d*24,40,W-40)});
+ b.addEventListener('click',e=>{if(phase==='playing'&&e.detail===0&&heldPointer===null)x=clamp(x+d*movementTap(24),40,W-40)});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){phase==='playing'?pause():resume()}});
 async function board(){
@@ -931,7 +942,7 @@ function moveFalling(dt,baseSpeed){
 }
 function update(dt){
  if(phase!=='playing')return;
- elapsed+=dt;noticeTick(dt);tickFX(dt);x=clamp(x+dir*420*dt,40,W-40);
+ elapsed+=dt;noticeTick(dt);tickFX(dt);x=clamp(x+dir*movementSpeed()*dt,40,W-40);
  if(wave){tickWave(dt);return}
  if(startNextWave())return;
  tickPowers(dt);
