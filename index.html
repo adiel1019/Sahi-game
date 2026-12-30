@@ -34,6 +34,13 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
 .header-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}.sound-toggle{min-height:40px;padding:7px 10px;background:#263f6b;color:#fff;white-space:nowrap;font-size:13px;border:1px solid #ffffff22}
 #homeSound{width:100%;margin-top:8px;background:#263f6b;color:#e5efff}.rule canvas{display:block;width:42px;height:42px;margin:0 auto 5px}.game-header h1{min-width:0}
 @media(max-width:380px){.game-header h1{font-size:15px}.header-actions{gap:4px}.sound-toggle,#pause{padding:6px 8px;font-size:12px;min-height:38px}}
+#feedback{position:absolute;top:9px;left:8px;right:8px;z-index:1;display:grid;gap:5px;pointer-events:none}
+#feedback #toast{position:static;margin:0}
+#toast.power{background:#4a386aee;color:#f2deff;border-color:#c5a8ff88}
+#powerStatus{justify-self:center;color:#e8ddff;background:#3a2d57ee;border:1px solid #c5a8ff88;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:bold;line-height:1.4;text-align:center}
+.power-guide{margin-top:0;padding:13px 12px}.power-guide h2{font-size:16px;margin:0 0 9px;color:#e6d8ff}
+.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.power-card{text-align:center;font-size:12px;line-height:1.3;min-width:0}.power-card canvas{width:45px;height:45px;display:block;margin:0 auto 5px}.power-card strong{display:block}.power-card small{margin:3px 0;font-size:10.5px}
 </style>
 </head>
 <body>
@@ -49,10 +56,20 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
     <button id="homeSound" class="sound-toggle" type="button">♪ סאונד</button>
   </form>
   <div class="rules" aria-label="כללי המשחק">
-    <div class="rule"><canvas id="ruleFood" width="64" height="64" aria-hidden="true"></canvas><strong>אספו מצרכים</strong><span class="small">+1 נקודה · פספוס = לב פחות</span></div>
+    <div class="rule"><canvas id="ruleFood" width="64" height="64" aria-hidden="true"></canvas><strong>אספו תרומות</strong><span class="small">מזון, בגדים וחפצים · +1</span></div>
     <div class="rule"><canvas id="ruleObstacle" width="64" height="64" aria-hidden="true"></canvas><strong>התחמקו ממכשולים</strong><span class="small">פגיעה מורידה לב</span></div>
-    <div class="rule bonus"><canvas id="ruleKindness" width="64" height="64" aria-hidden="true"></canvas><strong>מעשה חסד</strong><span class="small">מחזיר לב! אין קנס על פספוס</span></div>
+    <div class="rule bonus"><canvas id="ruleKindness" width="64" height="64" aria-hidden="true"></canvas><strong>מעשה חסד</strong><span class="small">מחזיר לב או +5 נק׳ כשהחיים מלאים</span></div>
   </div>
+  <section class="panel power-guide" aria-label="כוחות מיוחדים">
+    <h2>כוחות מיוחדים</h2>
+    <div class="power-grid">
+      <div class="power-card"><canvas id="ruleWide" width="64" height="64" aria-hidden="true"></canvas><strong>עגלה גדולה</strong><small>7 שניות</small></div>
+      <div class="power-card"><canvas id="ruleClear" width="64" height="64" aria-hidden="true"></canvas><strong>ניקוי מכשולים</strong><small>5 שניות</small></div>
+      <div class="power-card"><canvas id="ruleShield" width="64" height="64" aria-hidden="true"></canvas><strong>הגנה</strong><small>6 שניות</small></div>
+      <div class="power-card"><canvas id="ruleMagnet" width="64" height="64" aria-hidden="true"></canvas><strong>מגנט</strong><small>שנייה אחת</small></div>
+    </div>
+    <small style="margin-bottom:0">בונוסים שלא תפסת לא מורידים חיים. פספוס תרומה מוריד לב.</small>
+  </section>
   <section class="panel" id="leaderboard" aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">🏆 טבלת אלופים</h2><button id="refresh" class="text-btn" type="button">רענון ↻</button></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
 </section>
 <section id="play" hidden aria-label="מסך המשחק">
@@ -64,9 +81,9 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
   </div>
   <div id="stage">
     <canvas id="game" width="480" height="620" aria-label="זירת איסוף מצרכים"></canvas>
-    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="powerStatus" hidden></div></div>
     <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
-    <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>מצרכים שאספת</p><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button></div></div>
+    <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>נקודות שצברת</p><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button></div></div>
   </div>
   <div id="controls"><button id="left" class="move" type="button" aria-label="הזז שמאלה"><span>‹</span> שמאלה</button><button id="right" class="move" type="button" aria-label="הזז ימינה">ימינה <span>›</span></button></div>
   <p class="hint">גררו אצבע על המסך או החזיקו את כפתורי התנועה</p>
@@ -125,6 +142,44 @@ function paintIcon(ctx,id,left,top,size){
   p('M8 39 Q2 25 15 15 Q29 3 46 15 Q61 25 57 39 L52 49 Q48 54 20 56 Q9 54 8 39Z','#db8c48');p('M12 39 Q8 25 20 18 Q31 10 44 20 Q56 27 52 39 Q48 47 19 48Z','#f8cf89','#bd773e',1.6);line('M21 23 l-4 12 M32 20 l-5 13 M43 24 l-5 12','#a8683c',3);highlight('M15 42 Q25 48 41 44');break;
  case 'soap':
   p('M27 8 H40 V19 H46 Q50 19 50 25 V53 Q50 58 44 58 H20 Q14 58 14 53 V25 Q14 19 20 19 H27Z','#89d2da');rr(26,6,15,9,2,'#437ca4');p('M28 6 V3 H43 Q47 3 48 8 H40 L38 6Z','#88b5c7');rr(18,29,28,19,4,'#517ebc');txt('סבון',32,39,9,'#fff');highlight('M18 23 V27 M18 50 V53');break;
+ case 'milk':
+  p('M15 15 L23 5 H43 L51 15 V55 L44 59 H15Z','#f5f7ee');p('M44 17 L51 15 V55 L44 59Z','#98c8e8');p('M15 15 L23 5 H43 L51 15 L44 17Z','#c8e4f4');rr(18,24,23,22,3,'#4e94cc',null);txt('חלב',29.5,35,10,'#fff');p('M30 47 Q24 53 30 56 Q36 53 30 47Z','#6eade1',null);break;
+ case 'eggs':
+  p('M7 36 Q8 22 16 18 Q25 19 26 36 L7 36Z','#fff0cc');p('M22 35 Q23 16 32 13 Q42 16 42 35Z','#f4ce9e');p('M38 36 Q40 19 48 18 Q57 20 58 36Z','#f8ead4');p('M5 33 H59 L53 51 Q32 60 11 51Z','#b5ba8d');line('M19 36 L23 50 M44 36 L41 50 M10 42 H54','#8a916c',2.5);highlight('M12 29 Q12 22 16 22 M28 22 Q30 18 32 18');break;
+ case 'sugar':sack('#f8eede','#9b75bd','סוכר');break;
+ case 'oats':sack('#e8d2a3','#758c55','שיבולת');break;
+ case 'tomato':
+  p('M31 19 Q16 9 8 28 Q4 48 21 55 Q32 60 45 54 Q61 45 56 29 Q48 11 31 19Z','#eb6055');p('M32 20 L22 10 L33 14 L39 6 L40 16 L51 18 L41 23 L34 19 L23 25Z','#5fa66d');highlight('M13 31 Q10 41 18 45');break;
+ case 'cucumber':
+  p('M12 48 Q3 41 11 29 L40 8 Q53 1 59 12 Q63 22 53 30 L25 52 Q17 57 12 48Z','#58a269');line('M16 37 L45 14 M24 41 L52 19','#a7d589',3);ell(14,43,6,8,'#b4d991','#3d8655',1.5);ell(14,43,2,3,'#eef0b9',null);break;
+ case 'cereal':
+  rr(12,6,40,52,4,'#e6a944');p('M43 6 H52 V58 H43Z','#c18337');rr(16,12,23,14,3,'#cc584d',null);txt('דגנים',27.5,19,8.5,'#fff');p('M17 37 H40 Q39 53 29 53 Q18 53 17 37Z','#e8f5f9');ell(28.5,37,12,4,'#f6dc93');for(let i=0;i<4;i++)ell(21+i*5,36+(i%2)*2,2,1.6,'#ad7438',null);break;
+ case 'shirt':
+  p('M20 8 Q32 16 44 8 L59 20 L51 34 L45 29 V57 H19 V29 L13 34 L5 20Z','#5c9ed3');p('M25 10 Q32 20 39 10 L43 9 Q41 24 32 24 Q23 24 21 9Z','#d3ebf8');rr(32,31,9,8,1,'#9ed0ed','#3d77a7',1.4);highlight('M22 29 V50');break;
+ case 'pants':
+  p('M17 7 H47 L51 58 H37 L32 29 L27 58 H13Z','#527da9');rr(16,7,32,9,2,'#314f7d');line('M23 17 Q23 26 17 27 M41 17 Q41 26 47 27 M32 17 V27','#a5c8e6',2);highlight('M20 31 L18 50');break;
+ case 'socks':
+  p('M13 7 H31 L32 33 Q32 40 23 46 L13 49 Q3 48 5 39 L13 32Z','#f0b76a');p('M31 16 H49 L50 43 Q50 49 43 54 L32 59 Q22 59 23 49 L31 42Z','#82bddd');rr(12,7,20,9,2,'#e47d64');rr(30,16,20,9,2,'#4d8bc3');line('M13 19 H30 M31 28 H48','#fff5dc',3);break;
+ case 'shoes':
+  p('M7 31 Q10 19 19 14 L30 32 L43 37 Q48 41 44 48 H8 Q3 44 7 31Z','#638bd0');p('M27 41 Q31 29 40 24 L51 41 L59 45 Q64 51 59 57 H28 Q23 54 27 41Z','#e99c57');line('M6 44 H45 M26 53 H60','#f9eccf',4);line('M17 25 L25 25 M20 30 L28 30 M38 36 L46 36 M42 41 L49 41','#fff',2.5);break;
+ case 'coat':
+  p('M20 6 L32 11 L44 6 L58 24 L50 42 L45 36 V59 H19 V36 L14 42 L6 24Z','#699778');p('M20 6 L32 11 L24 24 L17 13Z','#b5d1aa');p('M44 6 L32 11 L40 24 L47 13Z','#b5d1aa');line('M32 13 V58','#365d55',2.8);for(let i=0;i<3;i++)ell(36,27+i*9,1.5,1.5,'#f7d4a1',null);rr(22,39,8,8,2,'#92b78f');rr(35,39,8,8,2,'#92b78f');break;
+ case 'blanket':
+  rr(10,10,44,45,6,'#9c7cc5');p('M11 36 H54 V52 Q54 56 48 56 H16 Q10 56 10 50Z','#70569e');rr(15,14,34,17,3,'#c1addc');line('M16 22 H48 M22 15 V30 M39 15 V30','#9c7cc5',2.4);highlight('M14 40 V49');break;
+ case 'towel':
+  rr(12,8,40,50,7,'#61b7b8');p('M13 42 H51 V52 Q51 58 45 58 H19 Q13 58 13 52Z','#3b909b');line('M17 37 H47 M17 42 H47','#bdece5',3);line('M19 14 Q27 10 35 14','#a9ded6',3);break;
+ case 'toothbrush':
+  p('M17 55 Q13 52 17 46 L35 16 L39 20 L25 53 Q22 60 17 55Z','#69a8dc');rr(34,7,19,13,4,'#c4ddf0');for(let i=0;i<4;i++)line('M'+(37+i*4)+' 9 V17','#4d83b7',1.4);p('M30 24 H53 L50 55 H34Z','#f2f2e8');rr(32,25,20,17,2,'#e67b70');rr(35,52,14,7,2,'#9bc4d8');txt('משחה',42,33,7,'#fff');break;
+ case 'backpack':
+  rr(25,4,14,13,5,'#e4b26b');rr(13,12,38,46,10,'#d79e54');rr(18,18,28,21,6,'#efbf75');rr(19,36,26,17,5,'#ba7b3e');line('M22 40 H42','#f9d9a5',2);line('M10 24 Q6 37 13 48 M54 24 Q58 37 51 48','#8c6549',4);break;
+ case 'powerWide':
+  ell(32,32,29,29,'#355da7','#a5cfff',2.5);p('M17 27 H47 L43 41 H21Z','#d6eafb','#213f70',2);line('M21 32 H43 M27 27 V40 M36 27 V40','#628cc9',2);ell(25,46,4,4,'#fff',null);ell(40,46,4,4,'#fff',null);line('M25 17 H10 M10 17 L16 11 M10 17 L16 23 M39 17 H54 M54 17 L48 11 M54 17 L48 23','#fbe294',3.4);break;
+ case 'powerClear':
+  ell(32,32,29,29,'#a57535','#ffe1a0',2.5);p('M33 11 L38 25 L53 31 L38 37 L32 53 L26 37 L11 31 L26 25Z','#fff1bb','#88551e',2);line('M13 16 L18 21 M51 13 L46 20 M13 47 L20 42 M52 48 L45 43','#fff',3);break;
+ case 'powerShield':
+  ell(32,32,29,29,'#2f8c92','#aef9e6',2.5);p('M32 9 L50 17 V32 Q50 45 32 54 Q14 45 14 32 V17Z','#96e3df','#215c71',2.5);p('M32 15 L44 21 V32 Q44 41 32 48 Q20 41 20 32 V21Z','#4aafaf',null);line('M23 31 L29 37 L41 24','#fff',4.2);break;
+ case 'powerMagnet':
+  ell(32,32,29,29,'#7554a6','#e1c9fc',2.5);p('M13 21 H24 V35 Q24 43 32 43 Q40 43 40 35 V21 H51 V35 Q51 55 32 55 Q13 55 13 35Z','#e9767d','#523b77',2);rr(13,19,11,10,2,'#f3e9e9');rr(40,19,11,10,2,'#f3e9e9');line('M28 13 L32 6 L36 13 M32 13 V20','#fce3a6',2.5);break;
  case 'kindness':
   ell(32,31,28,28,'#1c6453','#7ef0a0',2.4);
   heart('#77e6a0','#185d4e');
@@ -162,7 +217,7 @@ const keys={};
 // Music is started only by a user gesture, as required by mobile browsers.
 let soundEnabled=true;
 try{soundEnabled=localStorage.sahiSound!=='off'}catch(e){}
-let audioCtx=null,soundLoad=null,musicSource=null,musicStarted=0,musicOffset=0;
+let audioCtx=null,soundLoad=null,musicSource=null,musicGain=null,musicStarted=0,musicOffset=0;
 const soundBuffers={},activeEffects=new Set();
 function soundButtons(){
  for(const id of ['homeSound','gameSound']){
@@ -170,14 +225,14 @@ function soundButtons(){
  }
 }
 function stopMusic(reset=false){
- if(musicSource){musicOffset=(musicOffset+Math.max(0,audioCtx.currentTime-musicStarted))%soundBuffers.music.duration;try{musicSource.stop()}catch(e){}musicSource=null}
+ if(musicSource){musicOffset=(musicOffset+Math.max(0,audioCtx.currentTime-musicStarted))%soundBuffers.music.duration;try{musicSource.stop()}catch(e){}musicSource=null;musicGain=null}
  if(reset)musicOffset=0;
 }
 function stopEffects(){for(const s of activeEffects){try{s.stop()}catch(e){}}activeEffects.clear()}
 function startMusic(){
  if(!soundEnabled||phase!=='playing'||!audioCtx||!soundBuffers.music||musicSource)return;
  const s=audioCtx.createBufferSource(),gain=audioCtx.createGain();s.buffer=soundBuffers.music;s.loop=true;
- gain.gain.value=.34;s.connect(gain);gain.connect(audioCtx.destination);musicStarted=audioCtx.currentTime;
+ musicGain=gain;gain.gain.value=currentSpeech?.12:.34;s.connect(gain);gain.connect(audioCtx.destination);musicStarted=audioCtx.currentTime;
  s.start(0,musicOffset%s.buffer.duration);musicSource=s;
 }
 function audioUnlock(){
@@ -204,18 +259,70 @@ function playEffect(name){
   activeEffects.add(s);s.onended=()=>activeEffects.delete(s);s.start();
  }catch(e){}
 }
+// Native Hebrew text-to-speech uses the phone's installed speech voice.
+let currentSpeech=null,resumeSpeechText='';
+function duckMusic(on){if(musicGain&&audioCtx){try{musicGain.gain.setTargetAtTime(on?.12:.34,audioCtx.currentTime,.08)}catch(e){musicGain.gain.value=on?.12:.34}}}
+function prepareVoice(){try{window.speechSynthesis?.getVoices()}catch(e){}}
+prepareVoice();
+function speakQuote(text){
+ if(!soundEnabled||phase!=='playing'||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+ try{
+  const synth=window.speechSynthesis,voice=synth.getVoices().find(v=>/^(he|iw)([-_]|$)/i.test(v.lang));
+  const u=new window.SpeechSynthesisUtterance(text);u.lang='he-IL';if(voice)u.voice=voice;u.rate=.93;u.pitch=1;u.volume=1;
+  if(currentSpeech){currentSpeech=null;synth.cancel()}
+  currentSpeech=u;
+  u.onstart=()=>{if(currentSpeech===u)duckMusic(true)};
+  const end=()=>{if(currentSpeech===u){currentSpeech=null;duckMusic(false)}};
+  u.onend=end;u.onerror=end;synth.speak(u);
+ }catch(e){currentSpeech=null;duckMusic(false)}
+}
+function stopSpeech(remember=false){
+ resumeSpeechText=remember&&currentSpeech?currentSpeech.text:'';
+ currentSpeech=null;try{window.speechSynthesis?.cancel()}catch(e){}duckMusic(false)
+}
+function resumeSpeech(){const q=resumeSpeechText;resumeSpeechText='';if(q&&noticeKind==='milestone'&&noticeTimer>0)speakQuote(q)}
 function toggleSound(){
  soundEnabled=!soundEnabled;try{localStorage.sahiSound=soundEnabled?'on':'off'}catch(e){}
- soundButtons();if(!soundEnabled){stopMusic();stopEffects()}else if(phase==='playing')audioUnlock();
+ soundButtons();if(!soundEnabled){stopMusic();stopEffects();stopSpeech()}else if(phase==='playing'){prepareVoice();audioUnlock()}
 }
 $('homeSound').onclick=toggleSound;$('gameSound').onclick=toggleSound;soundButtons();
 
 try{best=Math.max(0,Number(localStorage.sahiBest)||0);$('player').value=localStorage.sahiNickname||''}catch(e){}
-const foods=[['flour','קמח'],['rice','אורז'],['oil','שמן'],['can','שימורים'],['pasta','פסטה'],['juice','מיץ'],['beans','קטניות'],['potato','תפוחי אדמה'],['carrot','גזר'],['salt','מלח'],['apple','תפוח'],['bread','לחם'],['soap','סבון']];
+const foods=[['flour','קמח'],['rice','אורז'],['oil','שמן'],['can','שימורים'],['pasta','פסטה'],['juice','מיץ'],['beans','קטניות'],['potato','תפוחי אדמה'],['carrot','גזר'],['salt','מלח'],['apple','תפוח'],['bread','לחם'],['soap','סבון'],['milk','חלב'],['eggs','ביצים'],['sugar','סוכר'],['oats','שיבולת שועל'],['tomato','עגבנייה'],['cucumber','מלפפון'],['cereal','דגנים'],['shirt','חולצה'],['pants','מכנסיים'],['socks','גרביים'],['shoes','נעליים'],['coat','מעיל'],['blanket','שמיכה'],['towel','מגבת'],['toothbrush','מברשת ומשחה'],['backpack','תיק']];
 const obstacles=[['indifference','אדישות'],['selfishness','אנוכיות'],['noTeam','חוסר שיתוף פעולה'],['impatience','חוסר סבלנות'],['dishonesty','חוסר יושרה'],['waste','בזבוז'],['irresponsible','חוסר אחריות'],['insensitive','חוסר רגישות']];
 const comfort=['לא נורא, ממשיכים לעשות טוב!','העיקר הרצון להשתנות','נפלת? קמים וממשיכים!','כל יום הוא הזדמנות להשתנות','אל תוותר, אתה יכול!','גם טעות היא הזדמנות לצמוח','ממשיכים יחד, לא עוצרים!'];
 const milestones=['אני אחיך אל תשכח','הדבר הכי טוב בעולם זה לעשות טוב למישהו','טובה הארץ מאוד','כל אחד יכול לעשות טוב','ביחד אנחנו כוח של נתינה','חסד קטן יכול לשנות עולם'];
-let ci=0;
+const powerList=[
+ {id:'powerWide',label:'עגלה גדולה',duration:7,color:'#98c8ff',message:'עגלה מוגדלת! 7 שניות'},
+ {id:'powerClear',label:'ניקוי מכשולים',duration:5,color:'#ffe0a0',message:'דרך פנויה! 5 שניות בלי מכשולים'},
+ {id:'powerShield',label:'הגנה',duration:6,color:'#9bf3df',message:'הגנה! 6 שניות בלי איבוד חיים'},
+ {id:'powerMagnet',label:'מגנט',duration:1,color:'#dcc3ff',message:'מגנט! כל התרומות נמשכות לעגלה'}
+];
+const powers=Object.fromEntries(powerList.map(p=>[p.id,0]));
+let flights=[],ci=0;
+function resetPowers(){for(const p of powerList)powers[p.id]=0;flights=[];updatePowerStatus()}
+function activePower(id){return powers[id]>0}
+function tickPowers(dt){for(const p of powerList)powers[p.id]=Math.max(0,powers[p.id]-dt);for(const f of flights)f.age+=dt;flights=flights.filter(f=>f.age<.3);updatePowerStatus()}
+function updatePowerStatus(){
+ const el=$('powerStatus'), active=powerList.filter(p=>activePower(p.id));
+ const label=active.map(p=>p.label+' '+Math.ceil(powers[p.id])+' שנ׳').join(' · ');
+ if(el.textContent!==label)el.textContent=label;el.hidden=!active.length;
+}
+function catchRadius(){return activePower('powerWide')?87:58}
+function removeItem(a){const i=items.indexOf(a);if(i!==-1)items.splice(i,1);return i!==-1}
+function magnetCollect(){
+ for(const a of items.slice()){
+  if(a.kind!=='food'||!removeItem(a))continue;
+  flights.push({x:a.x,y:a.y,t:a.t,age:0});resolveItem(a,true,false)
+ }
+}
+function activatePower(id){
+ const p=powerList.find(v=>v.id===id);if(!p)return;
+ powers[id]=p.duration;showNotice(p.message,'power',2.3);updatePowerStatus();
+ if(id==='powerClear')items=items.filter(a=>a.kind!=='obstacle');
+ if(id==='powerMagnet')magnetCollect();
+}
+
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const catchTop=()=>H-96,catchBottom=()=>H-41;
 function hud(){
@@ -235,23 +342,27 @@ function resize(){
 }
 const observer=new ResizeObserver(resize);observer.observe($('stage'));
 function showNotice(text,kind='warn',duration=3.1){
- if(noticeTimer>0&&noticeKind==='milestone'&&kind!=='milestone'){messageQueue.push({text,kind,duration});return}
- $('toast').textContent=text;$('toast').className=kind;$('toast').hidden=false;noticeTimer=duration;noticeKind=kind;
+ if(noticeTimer>0&&noticeKind==='milestone'){
+  if(kind==='milestone'){const i=messageQueue.findIndex(n=>n.kind!=='milestone');if(i===-1)messageQueue.push({text,kind,duration});else messageQueue.splice(i,0,{text,kind,duration})}
+  else if(messageQueue.length<5)messageQueue.push({text,kind,duration});
+  return
+ }
+ $('toast').textContent=text;$('toast').className=kind;$('toast').hidden=false;noticeTimer=duration;noticeKind=kind;if(kind==='milestone')speakQuote(text);
 }
 function noticeTick(dt){if(noticeTimer<=0)return;noticeTimer-=dt;if(noticeTimer<=0){$('toast').hidden=true;noticeKind='';if(messageQueue.length){const n=messageQueue.shift();showNotice(n.text,n.kind,n.duration)}}}
 function resetNotice(){noticeTimer=0;noticeKind='';messageQueue=[];$('toast').hidden=true}
 function openHome(showBoard=false){
- phase='home';stopMusic(true);stopEffects();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
+ phase='home';stopSpeech();stopMusic(true);stopEffects();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
 }
 function newMatch(){
  playerName=$('player').value.trim();if(!playerName){$('nameError').hidden=false;$('player').focus();return}
  $('nameError').hidden=true;try{localStorage.sahiNickname=playerName}catch(e){}
- saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;items=[];x=W/2;score=0;lives=MAX_LIVES;stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
+ saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;items=[];x=W/2;score=0;lives=MAX_LIVES;resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
 }
 $('startForm').addEventListener('submit',e=>{e.preventDefault();newMatch()});
 $('again').onclick=newMatch;$('back').onclick=()=>openHome(true);$('exit').onclick=()=>openHome();
-function pause(){if(phase!=='playing')return;phase='paused';stopMusic();stopEffects();stopInput();$('pauseOverlay').hidden=false;$('pause').disabled=true}
-function resume(){if(phase!=='paused')return;last=0;phase='playing';$('pauseOverlay').hidden=true;$('pause').disabled=false;audioUnlock()}
+function pause(){if(phase!=='playing')return;phase='paused';stopSpeech(true);stopMusic();stopEffects();stopInput();$('pauseOverlay').hidden=false;$('pause').disabled=true}
+function resume(){if(phase!=='paused')return;last=0;phase='playing';$('pauseOverlay').hidden=true;$('pause').disabled=false;audioUnlock();resumeSpeech()}
 $('pause').onclick=pause;$('resume').onclick=resume;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('blur',stopInput);
@@ -282,54 +393,68 @@ async function saveScore(){
  catch(e){if(matchID===payload.game_id){$('saveStatus').textContent='השמירה לא הצליחה. ';const retry=document.createElement('button');retry.textContent='נסו שוב';retry.onclick=()=>{saved=false;saveScore()};$('saveStatus').append(retry)}}
 }
 function finish(){
- phase='ended';stopMusic(true);stopInput();resetNotice();$('result').textContent=score;$('pause').disabled=true;$('endOverlay').hidden=false;saveScore()
+ phase='ended';stopMusic(true);resetPowers();stopInput();resetNotice();$('result').textContent=score;$('pause').disabled=true;$('endOverlay').hidden=false;saveScore()
 }
 function spawnItem(){
  spawnCount++;
- // A predictable chance at recovery: fifth item, then every eighth item.
+ // Kindness and rotating power-up drops have separate schedules.
  const bonus=spawnCount>=5&&(spawnCount-5)%8===0;
- const kind=bonus?'kindness':Math.random()<.28?'obstacle':'food';
+ const power=spawnCount>=9&&(spawnCount-9)%8===0;
+ const kind=bonus?'kindness':power?'power':!activePower('powerClear')&&Math.random()<.28?'obstacle':'food';
  const pool=kind==='obstacle'?obstacles:foods;
- const t=kind==='kindness'?['kindness','מעשה חסד']:pool[Math.floor(Math.random()*pool.length)];
+ const p=power?powerList[((spawnCount-9)/8)%powerList.length]:null;
+ const t=bonus?['kindness','מעשה חסד']:power?[p.id,p.label]:pool[Math.floor(Math.random()*pool.length)];
  items.push({x:52+Math.random()*(W-104),y:-30,kind,t});
 }
-// Keep the life and point rules independent of rendering, including missed bonuses.
-function itemOutcome(kind,caught,currentLives){
- if(kind==='kindness')return {lives:caught?Math.min(MAX_LIVES,currentLives+1):currentLives,points:0};
- if(kind==='food')return {lives:caught?currentLives:Math.max(0,currentLives-1),points:caught?1:0};
- return {lives:caught?Math.max(0,currentLives-1):currentLives,points:0};
+function itemOutcome(kind,caught,currentLives,protectedLife=false){
+ if(kind==='kindness')return {lives:caught?Math.min(MAX_LIVES,currentLives+1):currentLives,points:caught&&currentLives===MAX_LIVES?5:0};
+ if(kind==='power')return {lives:currentLives,points:0};
+ if(kind==='food')return {lives:caught||protectedLife?currentLives:Math.max(0,currentLives-1),points:caught?1:0};
+ return {lives:caught&&!protectedLife?Math.max(0,currentLives-1):currentLives,points:0};
 }
-function resolveItem(a,caught){
- const previous=lives,out=itemOutcome(a.kind,caught,lives);lives=out.lives;score+=out.points;
- if(caught)playEffect(a.kind);
+function addMilestones(previousScore){
+ for(let i=Math.floor(previousScore/50)+1;i<=Math.floor(score/50);i++){
+  const quote=milestones[(i-1)%milestones.length];
+  showNotice(quote,'milestone',Math.max(4,quote.length/12+1.5))
+ }
+}
+function resolveItem(a,caught,withSound=true){
+ const previous=lives,previousScore=score,shield=activePower('powerShield');
+ const out=itemOutcome(a.kind,caught,lives,shield);lives=out.lives;score+=out.points;
+ if(caught&&withSound)playEffect(a.kind==='power'?'kindness':a.kind);
+ if(a.kind==='power'&&caught){activatePower(a.t[0]);hud();return}
  if(a.kind==='kindness'&&caught){
-  if(lives>previous)showNotice('💚 מעשה חסד! קיבלת לב בחזרה','good');
-  else showNotice('💚 עשית חסד! כבר יש לך את כל הלבבות','good')
+  if(lives>previous)showNotice('מעשה חסד! קיבלת לב בחזרה','good');
+  else showNotice('מעשה חסד! +5 נקודות','good')
  }
  if(out.points){
   if(score>best){best=score;try{localStorage.sahiBest=best}catch(e){}}
-  if(score%50===0)showNotice(milestones[(score/50-1)%milestones.length],'milestone',3.5)
+  addMilestones(previousScore)
  }
  if(lives<previous&&lives>0)showNotice(comfort[ci++%comfort.length],'warn');
+ else if(shield&&((a.kind==='obstacle'&&caught)||(a.kind==='food'&&!caught)))showNotice('ההגנה שמרה עליך!','power',1.5);
  hud();if(lives===0)finish();
 }
 function update(dt){
  if(phase!=='playing')return;
- elapsed+=dt;noticeTick(dt);x=clamp(x+((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)+dir)*420*dt,40,W-40);
+ elapsed+=dt;noticeTick(dt);tickPowers(dt);x=clamp(x+((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)+dir)*420*dt,40,W-40);
  spawn+=dt;let interval=Math.max(.38,1.05-elapsed*.013);if(spawn>=interval){spawn-=interval;spawnItem()}
- // Scale fall speed to arena height to keep a similar reaction window on each screen.
+ if(activePower('powerMagnet'))magnetCollect();
  const speed=(180+Math.min(250,elapsed*7))*Math.max(.65,H/620);
- for(let i=items.length-1;i>=0&&phase==='playing';i--){
-  const a=items[i],oldY=a.y;a.y+=speed*dt;
-  if(a.y>=catchTop()&&oldY<=catchBottom()&&Math.abs(a.x-x)<58){items.splice(i,1);resolveItem(a,true)}
-  else if(a.y>H+16){items.splice(i,1);resolveItem(a,false)}
+ // Use a stable snapshot: clear and magnet may remove multiple items in one tick.
+ for(const a of items.slice().reverse()){
+  if(phase!=='playing'||!items.includes(a))continue;
+  const oldY=a.y;a.y+=speed*dt;
+  if(a.y>=catchTop()&&oldY<=catchBottom()&&Math.abs(a.x-x)<catchRadius()){
+   removeItem(a);resolveItem(a,true)
+  }else if(a.y>H+16){removeItem(a);resolveItem(a,false)}
  }
 }
 function capsule(label,xx,yy,kind){
  g.font='bold 15px Arial';const maxWidth=W-14,labelWidth=Math.min(maxWidth,g.measureText(label).width+18);
  const center=clamp(xx,7+labelWidth/2,W-7-labelWidth/2);
- g.fillStyle=kind==='kindness'?'#1c583fef':kind==='obstacle'?'#6d313cef':'#132b4bea';
- g.beginPath();g.roundRect(center-labelWidth/2,yy-17,labelWidth,24,8);g.fill();g.fillStyle=kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':'#fff';g.fillText(label,center,yy,maxWidth-8);
+ g.fillStyle=kind==='kindness'?'#1c583fef':kind==='obstacle'?'#6d313cef':kind==='power'?'#584383f5':'#132b4bea';
+ g.beginPath();g.roundRect(center-labelWidth/2,yy-17,labelWidth,24,8);g.fill();g.fillStyle=kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':kind==='power'?'#f1dfff':'#fff';g.fillText(label,center,yy,maxWidth-8);
 }
 function draw(){
  if(phase==='home')return;
@@ -341,12 +466,20 @@ function draw(){
   // Each falling item is drawn with a custom 2D icon, no platform-dependent food emoji.
   paintIcon(g,a.t[0],a.x-32,a.y-60,64);capsule(a.t[1],a.x,a.y+20,a.kind)
  }
- paintIcon(g,'cart',x-67,H-136,96);g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText('נער סח״י',x,H-27);
+ for(const f of flights){
+  const t=Math.min(1,f.age/.3),ease=t*t;const fx=f.x+(x-f.x)*ease,fy=f.y+(catchTop()-f.y)*ease;
+  g.save();g.globalAlpha=1-t*.5;paintIcon(g,f.t[0],fx-24,fy-44,48*(1-t*.5));g.restore()
+ }
+ if(activePower('powerShield')){
+  g.save();g.fillStyle='#7de5dc25';g.strokeStyle='#9bf3df';g.lineWidth=3;g.beginPath();g.ellipse(x,H-88,activePower('powerWide')?93:65,54,0,0,Math.PI*2);g.fill();g.stroke();g.restore()
+ }
+ if(activePower('powerMagnet')){g.save();g.strokeStyle='#dabaff';g.globalAlpha=.8;g.lineWidth=3;g.beginPath();g.arc(x,H-92,56,Math.PI,Math.PI*2);g.stroke();g.restore()}
+ g.save();g.translate(x,0);if(activePower('powerWide'))g.scale(1.5,1);paintIcon(g,'cart',-67,H-136,96);g.restore();g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText('נער סח״י',x,H-27);
 }
 function frame(t){const dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(phase==='playing'){update(dt);draw()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
-for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness']]){
+for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet']]){
  const cv=$(element);paintIcon(cv.getContext('2d'),icon,0,0,64);
 }
 </script>
