@@ -82,8 +82,7 @@ body #controls .move{background:linear-gradient(180deg,#fff096 0%,#ffd34a 20%,#f
 body #controls .move:active{transform:translateY(2px);box-shadow:0 1px 0 #805513,inset 0 1px 2px #9d6d20}
 @media(max-width:350px){.style-name{font-size:13px}.style-card small{font-size:9px}}
 /* Deep sapphire and metallic gold, visually matching the approved concept. */
-.deluxe-brand,.preview-button{display:none}
-body .preview-button{display:block;width:100%;min-height:36px;margin-top:8px;color:#ffe398;background:#10254b;border:1px solid #b58c3f80}
+.deluxe-brand{display:none}
 body.in-game{background:radial-gradient(ellipse at 50% 12%,#123ca0 0,#031550 45%,#020c32 100%)}
 body #app{padding-inline:8px;max-width:600px}
 body #play{gap:7px}
@@ -95,7 +94,6 @@ body .deluxe-brand h1{background:linear-gradient(180deg,#fff299 1%,#ffd741 18%,#
 body .game-header .header-actions{position:absolute;right:0;top:6px;flex-direction:column;gap:4px}
 body #pause{font-size:0;min-width:39px;height:39px;padding:0;background:linear-gradient(#fff199,#ffc21e,#dc8703);border:1px solid #ffe6a4;color:#081746;box-shadow:0 3px 0 #8e4d05,0 3px 6px #0008}
 body #pause::before{content:'Ⅱ';font-size:26px;font-weight:1000}
-body #gameSound{font-size:10px;min-height:24px;padding:3px 5px;background:#18376b;color:#e5ebff;border:1px solid #6e8cc550}
 body .hud{grid-template-columns:1fr 1.2fr .95fr .58fr;gap:0;padding:6px 3px;border:2px solid #ffce54;border-radius:23px;background:linear-gradient(180deg,#244fbc 0%,#0c2374 13%,#061a51 60%,#061240 100%);box-shadow:0 2px 0 #b67508,0 4px 10px #0009,inset 0 1px 1px #fff5a6}
 body .stat:not(:last-child){border-inline-end:1px solid #f9bc4680}
 body .stat span{color:#fff;font-size:10px;font-weight:700;margin:0 0 2px;text-shadow:0 1px 2px #0009}
@@ -117,8 +115,6 @@ body #controls .move{min-height:62px;border-radius:30px;font-size:clamp(19px,5.5
 body #controls .move.pressed,body #controls .move:active{transform:translateY(3px);box-shadow:0 1px 0 #89550a,inset 0 1px 5px #9a5a16}
 body #toast{box-shadow:0 3px 16px #0008;font-size:clamp(13px,4vw,17px);border-radius:14px}
 body #toast.milestone{background:linear-gradient(#fff0ab,#ffc43f);color:#0a1c50;border:1px solid #fff1ac;text-shadow:0 1px #fff5bd}
-body.visual-preview #controls .move:disabled{opacity:1;cursor:default}
-#previewBack{background:#ffd35e;color:#11233f;padding:9px 12px;min-height:38px;font-size:13px}
 @media(max-height:650px){body .game-header{min-height:60px}body .deluxe-brand img{max-height:35px}body .deluxe-brand h1{font-size:21px;padding-block:3px}body #controls .move{min-height:47px}body .hud{padding-block:4px}body #play{gap:5px}}
 @media(orientation:landscape) and (max-height:500px){body .game-header{min-height:34px}body .deluxe-brand img{display:none}body .deluxe-brand h1{font-size:17px}body .game-header .header-actions{top:0;flex-direction:row}body #pause{height:32px;min-height:32px}body #controls .move{font-size:15px}}
 
@@ -163,7 +159,6 @@ html,body{background:#040c34}body{background:radial-gradient(ellipse at 50% 0%,#
 .style-card{border-radius:16px;background:radial-gradient(ellipse at 50% 25%,#224f9d,#091d4c 80%);border-color:#5075b0;min-height:113px;padding:9px 5px}
 .style-card canvas{height:51px;max-width:175px}.style-card small{color:#d7e1ff;font-size:11px}
 .style-choice input:checked+.style-card{border-color:#ffda70;background:linear-gradient(145deg,#2a5da6,#112c68);box-shadow:0 0 0 2px #ffd36a28,inset 0 1px 10px #ffd36a18}
-body .preview-button{display:block;width:100%;min-height:40px;margin-top:10px;color:#ffe9a6;background:#071b4a;border:1px solid #ab8b4e;border-radius:12px}
 #setupSummary{font-size:13px;margin:9px 0;color:#cbdcfd;line-height:1.4}
 .home-actions{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:1px}
 #homeSound,#installGame{min-height:44px;margin:0;width:100%;font-size:13px;padding:7px 10px}
@@ -194,7 +189,6 @@ body .preview-button{display:block;width:100%;min-height:40px;margin-top:10px;co
 .dialog h2{color:#ffe097}
 .overlay{background:#020a2fbf;backdrop-filter:blur(3px)}
 .hint{color:#c5d4f3}
-#previewBack{background:var(--gold-fill);border:1px solid #ffe497;box-shadow:0 2px #98600b}
 @media(max-width:360px){#startForm{padding:12px}.character-card{min-height:138px}.character-card img{height:95px}.home-actions{grid-template-columns:1fr 1.4fr}.hero h1{min-width:0}.step-actions{grid-template-columns:1fr 2.4fr}}
 @media(prefers-reduced-motion:reduce){.setup-step{animation:none}}
 
@@ -208,6 +202,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
 .help-panel summary{border-radius:21px}
 @media(pointer:coarse){button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}}
 
+
+/* Audio settings live exclusively inside the pause dialog. */
+.home-actions{display:block}.home-actions #installGame{width:100%}.home-actions:has(#installGame[hidden]){display:none}
+#pauseOverlay #gameSound{width:100%;min-height:46px;padding:10px 14px;font-size:16px;color:#ffe2a1;border-color:#bc985b;margin-top:6px}
+#pauseOverlay #gameSound[aria-pressed="false"]{color:#d1dff7;background:linear-gradient(#1b3569,#0c1d4c);border-color:#6b8bc177}
+@media(max-height:650px){#pauseOverlay #gameSound{min-height:40px;padding:8px;font-size:15px}}
+@media(orientation:landscape) and (max-height:500px){#pauseOverlay #gameSound{min-height:34px;padding:6px;margin:3px 0;font-size:14px}}
 </style>
 </head>
 <body>
@@ -246,14 +247,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
         <label class="style-choice" for="style2d"><input id="style2d" type="radio" name="visualStyle" value="2d" checked><span class="style-card"><canvas id="stylePreview2d" width="210" height="94" aria-hidden="true"></canvas><span class="style-name">קלאסי <b dir="ltr">2D</b></span><small>איורים דו־ממדיים</small></span></label>
         <label class="style-choice" for="style3d"><input id="style3d" type="radio" name="visualStyle" value="3d"><span class="style-card"><canvas id="stylePreview3d" width="210" height="94" aria-hidden="true"></canvas><span class="style-name">תלת־ממד <b dir="ltr">3D</b></span><small>דמויות מפורטות ואפקטים</small></span></label>
       </div>
-      <p id="styleStatus" role="status" hidden></p><button id="visualPreview" type="button" class="preview-button">תצוגה מקדימה</button>
+      <p id="styleStatus" role="status" hidden></p>
     </fieldset>
 
       <div class="step-actions"><button id="styleBack" class="secondary" type="button">חזרה</button><button id="start" class="primary" type="submit">מתחילים לשחק ▶</button></div>
     </section>
   </form>
   <div class="home-actions">
-    <button id="homeSound" class="sound-toggle" type="button">♪ סאונד</button>
     <button id="installGame" class="secondary" type="button" aria-expanded="false" aria-controls="installGuide" hidden>＋ התקנת המשחק לטלפון</button>
   </div>
   <p id="installGuide" role="status" hidden></p>
@@ -280,7 +280,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
   </div></details>
 </section>
 <section id="play" hidden aria-label="מסך המשחק">
-  <header class="row game-header"><h1>סח״י – מרוץ החסד</h1><div class="deluxe-brand"><img src="/assets/deluxe-crest.webp?v=2" alt="סמל סח״י"><h1>מרוץ החסד</h1></div><div class="header-actions"><button id="previewBack" hidden type="button">חזרה</button><button id="gameSound" class="sound-toggle" type="button">♪ סאונד</button><button id="pause" class="secondary" type="button" aria-label="השהה משחק">Ⅱ השהה</button></div></header>
+  <header class="row game-header"><h1>סח״י – מרוץ החסד</h1><div class="deluxe-brand"><img src="/assets/deluxe-crest.webp?v=2" alt="סמל סח״י"><h1>מרוץ החסד</h1></div><div class="header-actions"><button id="pause" class="secondary" type="button" aria-label="השהה משחק">Ⅱ השהה</button></div></header>
   <div class="hud">
     <div class="stat"><span>נקודות</span><b id="score">0</b></div>
     <div class="stat"><span>חיים</span><b id="life" aria-label="3 מתוך 3 לבבות">❤️❤️❤️</b></div>
@@ -290,7 +290,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
   <div id="stage">
     <canvas id="game" width="480" height="620" aria-label="זירת איסוף מצרכים"></canvas>
     <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="powerStatus" hidden></div></div>
-    <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
+    <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="gameSound" class="secondary sound-toggle" type="button" aria-pressed="true">♪ סאונד: פעיל</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
     <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>נקודות שצברת</p><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button></div></div>
   </div>
   <div id="controls"><button id="left" class="move" type="button" aria-label="הזז שמאלה"><span>‹</span> שמאלה</button><button id="right" class="move" type="button" aria-label="הזז ימינה">ימינה <span>›</span></button></div>
@@ -379,7 +379,6 @@ function updateModeControls(){
  if(classic)classic.checked=displayMode==='2d';
  if(dimensional)dimensional.checked=displayMode==='3d';
  if(document.body.dataset)document.body.dataset.visual=displayMode;
- const preview=document.getElementById('visualPreview');if(preview){preview.disabled=displayMode==='3d'&&!deluxeReady();preview.textContent='תצוגה מקדימה של '+(displayMode==='3d'?'3D':'2D');}
  if(status){
   const loading=displayMode==='3d'&&!deluxeReady();
   status.hidden=!loading;
@@ -580,33 +579,12 @@ function deluxeHUD(){
  const life=$('life');life.textContent='';
  for(let i=0;i<MAX_LIVES;i++){const el=document.createElement('span');el.className='heart3d'+(i>=lives?' spent':'');el.setAttribute('aria-hidden','true');life.append(el)}
 }
-let previewActive=false;
-function showVisualPreview(){
- if(phase!=='home'||(displayMode==='3d'&&!deluxeReady()))return;
- previewActive=true;phase='preview';x=W*.52;items=[];resetFX();resetWaves();resetPowers();resetNotice();stopInput();
- document.body.classList.add('in-game','visual-preview');$('play').hidden=false;$('home').hidden=true;
- $('previewBack').hidden=false;$('pause').hidden=true;$('gameSound').hidden=true;
- $('left').disabled=true;$('right').disabled=true;
- $('score').textContent='0';$('best').textContent=best;$('life').textContent='❤️❤️❤️';$('life').setAttribute('aria-label','3 מתוך 3 לבבות');$('pace').textContent='1.0×';
- if(displayMode==='3d'){const oldLives=lives;lives=3;deluxeHUD();lives=oldLives}
- resize();
- const layouts=[['kindness','מעשה חסד','kindness',.16,.16],['oil','שמן','food',.48,.12],['anger','כעס','obstacle',.82,.17],['flour','קמח','food',.33,.34],['powerMagnet','מגנט','power',.66,.39],['irresponsible','חוסר אחריות','obstacle',.13,.49],['rice','אורז','food',.86,.51],['shirt','חולצה','food',.39,.59],['powerShield','הגנה','power',.13,.81],['parcel','חבילת תרומה','food',.77,.72]];
- const height=Math.max(130,H-174);items=layouts.map(([id,label,kind,fx,fy])=>({t:[id,label],kind,x:W*fx,y:60+height*fy}));
- powers.powerShield=6;
- emitFX('food',x+57,H-181,'+1',itemVisualColor('oil','food'));
- draw();window.scrollTo(0,0);
-}
-function closeVisualPreview(){
- if(!previewActive)return;previewActive=false;items=[];$('previewBack').hidden=true;$('pause').hidden=false;$('gameSound').hidden=false;$('left').disabled=false;$('right').disabled=false;
- document.body.classList.remove('visual-preview');openHome(false,true);
-}
-
 function initializeModes(){
  const a=document.getElementById('style2d'), b=document.getElementById('style3d');
  a?.addEventListener('change',()=>selectVisualMode('2d'));
  b?.addEventListener('change',()=>selectVisualMode('3d'));
  b?.addEventListener('click',()=>{if(atlasFailed)loadAtlas(true);if(heroFailed)loadHero(true);});
- updateModeControls();drawModePreviews();repaintRules();loadAtlas();loadHero();document.getElementById('visualPreview')?.addEventListener('click',showVisualPreview);document.getElementById('previewBack')?.addEventListener('click',closeVisualPreview);
+ updateModeControls();drawModePreviews();repaintRules();loadAtlas();loadHero();
 }
 
 // Original vector-style 2D game illustrations. A consistent 64-unit coordinate grid.
@@ -787,9 +765,10 @@ try{soundEnabled=localStorage.sahiSound!=='off'}catch(e){}
 let audioCtx=null,soundLoad=null,musicSource=null,musicGain=null,musicStarted=0,musicOffset=0;
 const soundBuffers={},activeEffects=new Set();
 function soundButtons(){
- for(const id of ['homeSound','gameSound']){
-  const b=$(id);b.textContent=soundEnabled?'♪ סאונד':'♪ מושתק';b.setAttribute('aria-pressed',String(soundEnabled));b.setAttribute('aria-label',soundEnabled?'השתקת מוזיקה ואפקטים':'הפעלת מוזיקה ואפקטים');
- }
+ const b=$('gameSound');
+ b.textContent=soundEnabled?'♪ סאונד: פעיל':'♪ סאונד: מושתק';
+ b.setAttribute('aria-pressed',String(soundEnabled));
+ b.setAttribute('aria-label',soundEnabled?'השתקת מוזיקה ואפקטים':'הפעלת מוזיקה ואפקטים');
 }
 function stopMusic(reset=false){
  if(musicSource){musicOffset=(musicOffset+Math.max(0,audioCtx.currentTime-musicStarted))%soundBuffers.music.duration;try{musicSource.stop()}catch(e){}musicSource=null;musicGain=null}
@@ -852,7 +831,7 @@ function toggleSound(){
  soundEnabled=!soundEnabled;try{localStorage.sahiSound=soundEnabled?'on':'off'}catch(e){}
  soundButtons();if(!soundEnabled){stopMusic();stopEffects();stopSpeech()}else if(phase==='playing'){prepareVoice();audioUnlock()}
 }
-$('homeSound').onclick=toggleSound;$('gameSound').onclick=toggleSound;soundButtons();
+$('gameSound').onclick=toggleSound;soundButtons();
 
 try{best=Math.max(0,Number(localStorage.sahiBestV2)||0);$('player').value=localStorage.sahiNicknameV2||''}catch(e){}
 const foods=[['flour','קמח'],['rice','אורז'],['oil','שמן'],['can','שימורים'],['pasta','פסטה'],['juice','מיץ'],['beans','קטניות'],['potato','תפוחי אדמה'],['carrot','גזר'],['salt','מלח'],['apple','תפוח'],['bread','לחם'],['soap','סבון'],['milk','חלב'],['eggs','ביצים'],['sugar','סוכר'],['oats','שיבולת שועל'],['tomato','עגבנייה'],['cucumber','מלפפון'],['cereal','דגנים'],['shirt','חולצה'],['pants','מכנסיים'],['socks','גרביים'],['shoes','נעליים'],['coat','מעיל'],['blanket','שמיכה'],['towel','מגבת'],['toothbrush','מברשת ומשחה'],['backpack','תיק'],['parcel','חבילת תרומה']];
@@ -1095,8 +1074,8 @@ function showNotice(text,kind='warn',duration=3.1){
 }
 function noticeTick(dt){if(noticeTimer<=0)return;noticeTimer-=dt;if(noticeTimer<=0){$('toast').hidden=true;noticeKind='';if(messageQueue.length){const n=messageQueue.shift();showNotice(n.text,n.kind,n.duration)}}}
 function resetNotice(){noticeTimer=0;noticeKind='';messageQueue=[];$('toast').hidden=true}
-function openHome(showBoard=false,keepSetup=false){
- phase='home';resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;if(!keepSetup)setSetupStep(1);window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
+function openHome(showBoard=false){
+ phase='home';resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;setSetupStep(1);window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
 }
 function getDeviceToken(){
  let token=localStorage.sahiDeviceKeyV2;
