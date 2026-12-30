@@ -209,6 +209,35 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
 #pauseOverlay #gameSound[aria-pressed="false"]{color:#d1dff7;background:linear-gradient(#1b3569,#0c1d4c);border-color:#6b8bc177}
 @media(max-height:650px){#pauseOverlay #gameSound{min-height:40px;padding:8px;font-size:15px}}
 @media(orientation:landscape) and (max-height:500px){#pauseOverlay #gameSound{min-height:34px;padding:6px;margin:3px 0;font-size:14px}}
+
+/* Compact mobile progression UI; never intersects the direction controls. */
+#liveBoosts{display:flex;align-items:flex-start;justify-content:center;gap:5px;flex-wrap:wrap}
+#powerStatus{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:none;border:0;padding:0;flex:1 1 auto;max-width:100%}
+#powerStatus[hidden],#comboStatus[hidden],#waveCountdown[hidden],.power-timer[hidden],#achievementNotice[hidden],#gameVibrate[hidden]{display:none!important}
+.power-timer{min-width:88px;flex:0 1 108px;padding:4px 7px;border:1px solid var(--boost);background:#071b39ed;border-radius:10px;color:var(--boost);box-shadow:0 0 9px color-mix(in srgb,var(--boost) 35%,transparent);font-size:10px}
+.timer-label{display:flex;justify-content:space-between;align-items:center;gap:5px;white-space:nowrap;color:var(--boost)}
+.timer-label b{font-size:11px}.timer-label span{font-variant-numeric:tabular-nums}
+.power-timer progress,.achievement-info progress{display:block;appearance:none;width:100%;height:5px;border:0;border-radius:9px;background:#152f50;margin-top:3px;overflow:hidden;accent-color:var(--boost,#e7b85f)}
+.power-timer progress::-webkit-progress-bar,.achievement-info progress::-webkit-progress-bar{background:#152f50;border-radius:9px}
+.power-timer progress::-webkit-progress-value,.achievement-info progress::-webkit-progress-value{background:var(--boost,#e7b85f);border-radius:9px}
+.power-timer progress::-moz-progress-bar,.achievement-info progress::-moz-progress-bar{background:var(--boost,#e7b85f);border-radius:9px}
+.combo-chip{font-size:13px;font-weight:900;color:#ffde8d;background:#0b1f40ee;border:1px solid #ffc962;border-radius:10px;padding:6px 9px;box-shadow:0 0 10px #ffc86250;white-space:nowrap}
+.combo-flash{background:#8d5c14;color:#fff6d0;box-shadow:0 0 22px #ffd275b0;animation:combo-pop .35s ease-out}
+@keyframes combo-pop{0%{transform:scale(.85)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+#waveCountdown{position:absolute;z-index:1;top:42%;left:50%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;width:min(88%,320px);background:linear-gradient(160deg,#3c1748f5,#081a40f7);border:2px solid #f4b66c;padding:15px;border-radius:20px;color:#ffe0a1;box-shadow:0 0 35px #ec9a5255;font-weight:900}
+#waveCountdown span,#waveCountdown small{display:block;font-size:14px;color:#ffe0a1}#waveNumber{display:block;font-size:clamp(60px,14vw,100px);line-height:1.05;text-shadow:0 0 24px #ffac58}
+#achievementNotice{justify-self:center;padding:7px 12px;border:1px solid #ecc56f;border-radius:10px;background:linear-gradient(135deg,#584019,#1b3567);font-weight:900;color:#ffebad;box-shadow:0 0 14px #f4bf5b50;font-size:13px}
+#achievements summary{display:flex;align-items:center;justify-content:space-between;gap:12px}#achievementCount{color:#ffda8b;font-size:14px}
+#achievementOwner{font-size:12px;color:#afc4e8;margin:0 0 8px}
+.achievement-grid{display:grid;gap:7px}.achievement-card{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #49638b;border-radius:13px;background:#0d254a;color:#ebf2ff}.achievement-card.unlocked{border-color:#d9af5c;background:linear-gradient(120deg,#29385d,#503d24);box-shadow:inset 0 0 13px #f5c96c20}
+.achievement-icon{font-size:24px;opacity:.65}.unlocked .achievement-icon{opacity:1}.achievement-info{min-width:0;flex:1}.achievement-info strong,.achievement-info small{display:block}.achievement-info strong{font-size:13px}.achievement-info small{font-size:11px;color:#bdd0ee;line-height:1.4}.achievement-info progress{height:5px;margin-top:6px}.achievement-value{font-size:11px;white-space:nowrap;color:#d3dff5}.unlocked .achievement-value{color:#ffde90;font-weight:800}
+#pauseOverlay #gameVibrate{width:100%;min-height:42px;background:linear-gradient(#224b91,#0a235b);color:#ffe2a1;border:1px solid #bc985b;border-radius:13px;font-weight:700;margin:4px 0;font-size:15px}
+#pauseOverlay #gameVibrate[aria-pressed="false"]{color:#d1dff7;border-color:#6b8bc177}
+#pauseOverlay .dialog,#endOverlay .dialog{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+#matchProgress{font-size:13px;color:#ffdf9b;background:#142d56;border-radius:10px;padding:8px;margin:5px 0}
+@media(max-height:650px){#pauseOverlay #gameVibrate{min-height:36px;font-size:14px;margin:2px 0}}
+@media(orientation:landscape) and (max-height:500px){#pauseOverlay #gameVibrate{min-height:30px;font-size:12px;margin:1px 0}#waveCountdown{padding:5px}#waveNumber{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.combo-flash{animation:none}}
 </style>
 </head>
 <body>
@@ -258,6 +287,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
   </div>
   <p id="installGuide" role="status" hidden></p>
   <section class="panel" id="leaderboard" aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">🏆 טבלת אלופים</h2><button id="refresh" class="text-btn" type="button">רענון ↻</button></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
+  <details class="panel help-panel" id="achievements"><summary>🏅 ההישגים שלי <b id="achievementCount">0/6</b></summary><div class="help-body"><p id="achievementOwner"></p><div class="achievement-grid"><div id="ach-donations" class="achievement-card"><span class="achievement-icon">🤝</span><div class="achievement-info"><strong>לב של חסד</strong><small>אספו 100 תרומות</small><progress id="ach-bar-donations" max="100" value="0" aria-label="לב של חסד"></progress></div><span id="ach-value-donations" class="achievement-value">0/100</span></div><div id="ach-clean" class="achievement-card"><span class="achievement-icon">🛡️</span><div class="achievement-info"><strong>בלתי מנוצח</strong><small>סיימו הישרדות בלי לאבד לב</small><progress id="ach-bar-clean" max="1" value="0" aria-label="בלתי מנוצח"></progress></div><span id="ach-value-clean" class="achievement-value">0/1</span></div><div id="ach-kindness" class="achievement-card"><span class="achievement-icon">💙</span><div class="achievement-info"><strong>ערבות הדדית</strong><small>אספו 10 מעשי חסד</small><progress id="ach-bar-kindness" max="10" value="0" aria-label="ערבות הדדית"></progress></div><span id="ach-value-kindness" class="achievement-value">0/10</span></div><div id="ach-high" class="achievement-card"><span class="achievement-icon">🏆</span><div class="achievement-info"><strong>אלוף החסד</strong><small>הגיעו ל־1,000 נקודות במשחק אחד</small><progress id="ach-bar-high" max="1000" value="0" aria-label="אלוף החסד"></progress></div><span id="ach-value-high" class="achievement-value">0/1000</span></div><div id="ach-streak" class="achievement-card"><span class="achievement-icon">⚡</span><div class="achievement-info"><strong>זריזות של נתינה</strong><small>אספו 30 תרומות ברצף</small><progress id="ach-bar-streak" max="30" value="0" aria-label="זריזות של נתינה"></progress></div><span id="ach-value-streak" class="achievement-value">0/30</span></div><div id="ach-waves" class="achievement-card"><span class="achievement-icon">⭐</span><div class="achievement-info"><strong>סייר מצטיין</strong><small>סיימו 5 סיבובי הישרדות</small><progress id="ach-bar-waves" max="5" value="0" aria-label="סייר מצטיין"></progress></div><span id="ach-value-waves" class="achievement-value">0/5</span></div></div></div></details>
   <details class="panel help-panel"><summary>איך משחקים? · תרומות ובונוסים</summary><div class="help-body">
   <div class="rules" aria-label="כללי המשחק">
     <div class="rule"><canvas id="ruleFood" width="64" height="64" aria-hidden="true"></canvas><strong>אספו תרומות</strong><span class="small">מזון, בגדים וחפצים · +1</span></div>
@@ -274,9 +304,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
       <div class="power-card"><canvas id="ruleMagnet" width="64" height="64" aria-hidden="true"></canvas><strong>מגנט</strong><small>שנייה אחת</small></div>
       <div class="power-card"><canvas id="ruleSterile" width="64" height="64" aria-hidden="true"></canvas><strong>שטח סטרילי</strong><small>8 שניות<br>4 שניות לאיסוף מהרצפה</small></div>
     </div>
-    <small style="margin-bottom:0">הקצב עולה במהירות עד 50 נקודות וממשיך לעלות. פספוס תרומה מוריד לב, אלא בשטח סטרילי; פספוס בונוס לא. בשטח סטרילי אפשר לאסוף תרומות ובונוסים מהרצפה. מכשולים עדיין מסוכנים.</small>
+    <small style="margin-bottom:0">כל תרומה שנאספת ברצף מגדילה את הקומבו. פספוס תרומה או איבוד לב מאפסים אותו; הקומבו אינו משנה את הניקוד. הקצב עולה במהירות עד 50 נקודות וממשיך לעלות. פספוס תרומה מוריד לב, אלא בשטח סטרילי; פספוס בונוס לא. בשטח סטרילי אפשר לאסוף תרומות ובונוסים מהרצפה. מכשולים עדיין מסוכנים.</small>
   </section>
-  <div class="survival-rule"><strong>סיבוב הישרדות בכל 100 נקודות</strong> · 12 שניות של מכשולים בלבד בסיבוב הראשון, ועוד 4 שניות בכל סיבוב נוסף. בכל סיבוב המכשולים מהירים וצפופים יותר!</div>
+  <div class="survival-rule"><strong>סיבוב הישרדות בכל 100 נקודות</strong> · ספירה לאחור של 3 שניות ואז 12 שניות של מכשולים בלבד בסיבוב הראשון, ועוד 4 שניות בכל סיבוב נוסף. בכל סיבוב המכשולים מהירים וצפופים יותר!</div>
   </div></details>
 </section>
 <section id="play" hidden aria-label="מסך המשחק">
@@ -289,9 +319,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-
   </div>
   <div id="stage">
     <canvas id="game" width="480" height="620" aria-label="זירת איסוף מצרכים"></canvas>
-    <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="powerStatus" hidden></div></div>
-    <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="gameSound" class="secondary sound-toggle" type="button" aria-pressed="true">♪ סאונד: פעיל</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
-    <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>נקודות שצברת</p><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button></div></div>
+    <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="liveBoosts"><div id="comboStatus" class="combo-chip" hidden></div><div id="powerStatus" hidden><div id="timer-powerWide" class="power-timer" style="--boost:#80c5ff" hidden><div class="timer-label"><b>עגלה ×2</b><span id="time-powerWide"></span></div><progress id="bar-powerWide" max="7" value="0" aria-label="זמן נותר: עגלה ×2"></progress></div><div id="timer-powerSlow" class="power-timer" style="--boost:#a5e3fa" hidden><div class="timer-label"><b>האטה</b><span id="time-powerSlow"></span></div><progress id="bar-powerSlow" max="6" value="0" aria-label="זמן נותר: האטה"></progress></div><div id="timer-powerClear" class="power-timer" style="--boost:#ffda81" hidden><div class="timer-label"><b>ניקוי</b><span id="time-powerClear"></span></div><progress id="bar-powerClear" max="5" value="0" aria-label="זמן נותר: ניקוי"></progress></div><div id="timer-powerShield" class="power-timer" style="--boost:#91f8df" hidden><div class="timer-label"><b>מגן</b><span id="time-powerShield"></span></div><progress id="bar-powerShield" max="6" value="0" aria-label="זמן נותר: מגן"></progress></div><div id="timer-powerMagnet" class="power-timer" style="--boost:#e4c2ff" hidden><div class="timer-label"><b>מגנט</b><span id="time-powerMagnet"></span></div><progress id="bar-powerMagnet" max="1" value="0" aria-label="זמן נותר: מגנט"></progress></div><div id="timer-powerSterile" class="power-timer" style="--boost:#94f8b9" hidden><div class="timer-label"><b>שטח סטרילי</b><span id="time-powerSterile"></span></div><progress id="bar-powerSterile" max="8" value="0" aria-label="זמן נותר: שטח סטרילי"></progress></div></div></div><div id="achievementNotice" role="status" hidden></div></div><div id="waveCountdown" hidden><span>סיבוב הישרדות מתקרב!</span><strong id="waveNumber">3</strong><small>התחמקו מכל המכשולים</small></div>
+    <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="gameSound" class="secondary sound-toggle" type="button" aria-pressed="true">♪ סאונד: פעיל</button><button id="gameVibrate" class="secondary sound-toggle" type="button" aria-pressed="true">רטט: פעיל</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
+    <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>נקודות שצברת</p><div id="matchProgress"></div><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button></div></div>
   </div>
   <div id="controls"><button id="left" class="move" type="button" aria-label="הזז שמאלה"><span>‹</span> שמאלה</button><button id="right" class="move" type="button" aria-label="הזז ימינה">ימינה <span>›</span></button></div>
   <p class="hint">לחצו או החזיקו את כפתורי התנועה בלבד</p>
@@ -475,7 +505,7 @@ function drawFallingAura(a){
 function shieldShape(){
  const wide=activePower('powerWide'),three=displayMode==='3d'&&atlasReady;
  if(!three)return {cx:x-(wide?30:20),cy:H-94,rx:wide?108:76,ry:wide?73:63};
- const facing=x<W*.20?-1:x>W*.80?1:dir<0?-1:1;
+ const facing=x<W*.20?-1:x>W*.80?1:travelFacing;
  const w=218*(wide?1.42:1)*(reduceFX?1:1+cartPulse*.10),h=w*2/3,bob=!reduceFX&&dir?Math.sin(elapsed*19)*2.6:0;
  return {cx:x-facing*w*.18,cy:H-34+bob-h*.51,rx:w*.53+8,ry:h*.56+9};
 }
@@ -561,7 +591,7 @@ function drawDeluxePlayer(){
  // extends behind the basket; the illustrated basket is not a new hitbox.
  const facing=x<W*.20?-1:x>W*.80?1:dir<0?-1:1;
  const width=218*size*pulse, height=width*2/3;
- const bob=!reduceFX&&dir?Math.sin(elapsed*19)*2.6:0;
+ const bob=reduceFX?0:Math.sin(stepPhase*2)*2.4*motionStrength;
  const bottom=H-34;
  g.save();g.globalAlpha=.50;const shadow=g.createRadialGradient(x,bottom-3,3,x,bottom-3,66*size);
  if(shadow){shadow.addColorStop(0,'#01051cba');shadow.addColorStop(1,'#01051c00');g.fillStyle=shadow;g.fillRect(x-80*size,bottom-16,160*size,25)}
@@ -570,7 +600,7 @@ function drawDeluxePlayer(){
  if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;
  g.translate(x+shake,bottom+bob);g.scale(facing,1);
  const girl=chosenCharacter==='girl';
- if(girl?girlHeroReady:heroReady)g.drawImage(girl?girlHeroImage:heroImage,-width*.68,-height,width,height);
+ if(girl?girlHeroReady:heroReady)drawAnimatedHero(girl?girlHeroImage:heroImage,width,height);
  else paintIconClassic(g,girl?'cartGirl':'cart',-100,-132,150);
  g.restore();
 }
@@ -707,9 +737,10 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   ell(19,13,1.2,1.5,'#302838',null);line('M17 17 Q19 19 21 16','#a15c4b',1.1);
   p('M9 23 Q15 19 20 23 L26 39 L8 41 Q5 30 9 23Z','#2252a8','#152b59',1.8);
   line('M13 27 L17 29 L21 27','#ecf4ff',1.4);
-  line('M12 39 L7 51 L3 53 M19 40 L22 52','#27385f',6.5);
-  p('M0 52 L7 51 L10 55 Q6 59 0 56Z','#edf3fc','#263c66',1.4);
-  p('M19 52 L25 52 L29 55 Q26 59 19 57Z','#edf3fc','#263c66',1.4);
+  const animated=ctx===g&&!reduceFX&&phase!=='home',swing=animated?Math.sin(stepPhase)*4.3*motionStrength:0;
+  line('M12 39 L'+(7+swing)+' 51 L'+(3+swing)+' 53 M19 40 L'+(22-swing)+' 52','#27385f',6.5);
+  ctx.save();ctx.translate(swing,animated?-Math.max(0,swing)*.45:0);p('M0 52 L7 51 L10 55 Q6 59 0 56Z','#edf3fc','#263c66',1.4);ctx.restore();
+  ctx.save();ctx.translate(-swing,animated?Math.min(0,swing)*.45:0);p('M19 52 L25 52 L29 55 Q26 59 19 57Z','#edf3fc','#263c66',1.4);ctx.restore();
   line('M20 26 Q23 32 31 27','#f6be89',4.8);
   line('M30 25 H36','#ffca3d',3.5);
   line('M31 25 L36 48 H58','#2555ab',5);
@@ -726,7 +757,8 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
    line('M48 38 L50 40','#2252a8',1);
   }
   ell(40,53,5.5,5.5,'#162c56','#6891ca',1.4);ell(56,53,5.5,5.5,'#162c56','#6891ca',1.4);
-  ell(40,53,2.7,2.7,'#ffcc42','#a67713',1);ell(56,53,2.7,2.7,'#ffcc42','#a67713',1);break;
+  ell(40,53,2.7,2.7,'#ffcc42','#a67713',1);ell(56,53,2.7,2.7,'#ffcc42','#a67713',1);
+  if(animated){for(const cx of [40,56]){ctx.save();ctx.translate(cx,53);ctx.rotate(wheelPhase);for(let i=0;i<3;i++){line('M0 -3.4 V-4.8','#adcaff',1.4);ctx.rotate(Math.PI*2/3)}ctx.restore()}}break;
  }
  default:
   badge();
@@ -851,6 +883,111 @@ const STERILE_GROUND_DURATION=4;
 // Short, lightweight effects; cap the count even during dense survival waves.
 const reduceFX=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||false;
 let bursts=[],particles=[],popups=[],impact=0,cartPulse=0,shieldFlash=0;
+const achievementDefs=[
+ {id:'donations',icon:'🤝',title:'לב של חסד',desc:'אספו 100 תרומות',goal:100},
+ {id:'clean',icon:'🛡️',title:'בלתי מנוצח',desc:'סיימו סיבוב הישרדות בלי לאבד לב',goal:1},
+ {id:'kindness',icon:'💙',title:'ערבות הדדית',desc:'אספו 10 מעשי חסד',goal:10},
+ {id:'high',icon:'🏆',title:'אלוף החסד',desc:'הגיעו ל־1,000 נקודות במשחק אחד',goal:1000},
+ {id:'streak',icon:'⚡',title:'זריזות של נתינה',desc:'אספו 30 תרומות ברצף',goal:30},
+ {id:'waves',icon:'⭐',title:'סייר מצטיין',desc:'סיימו 5 סיבובי הישרדות',goal:5}
+];
+let combo=0,bestCombo=0,matchDonations=0,matchUnlocks=0,progressOwner='',progress={};
+let achievementTimer=0,achievementQueue=[],comboFlash=0;
+function achievementKey(name){return 'sahiAchievementsV1:'+encodeURIComponent(name.trim().toLowerCase())}
+function readAchievements(name){
+ let data={};if(name)try{data=JSON.parse(localStorage[achievementKey(name)]||'{}')||{}}catch(e){}
+ return Object.fromEntries(achievementDefs.map(a=>[a.id,Math.min(a.goal,Math.max(0,Math.floor(Number(data[a.id])||0)))]))
+}
+function renderAchievements(name=progressOwner){
+ const data=name===progressOwner&&progressOwner?progress:readAchievements(name);
+ const count=achievementDefs.filter(a=>(data[a.id]||0)>=a.goal).length;
+ $('achievementCount').textContent=count+'/'+achievementDefs.length;
+ $('achievementOwner').textContent=name?'ההתקדמות של '+name+' · נשמרת במכשיר הזה':'ההישגים יישמרו לאחר הכניסה בשם שלך.';
+ for(const a of achievementDefs){
+  const n=data[a.id]||0,done=n>=a.goal;
+  $('ach-'+a.id).className='achievement-card'+(done?' unlocked':'');
+  $('ach-value-'+a.id).textContent=done?'✓ הושג':n+'/'+a.goal;
+  $('ach-bar-'+a.id).setAttribute('value',String(n));
+ }
+}
+function loadAchievements(name){progressOwner=name;progress=readAchievements(name)}
+function showAchievement(a){$('achievementNotice').textContent='🏅 הישג חדש! '+a.title;$('achievementNotice').hidden=false;achievementTimer=3}
+function awardProgress(changes){
+ if(!progressOwner||phase!=='playing')return;
+ let changed=false;
+ for(const a of achievementDefs){
+  if(changes[a.id]===undefined)continue;
+  const prev=progress[a.id]||0;
+  const n=Math.min(a.goal,Math.max(prev,changes[a.id]));
+  if(n===prev)continue;
+  progress[a.id]=n;changed=true;
+  if(n>=a.goal&&prev<a.goal){matchUnlocks++;if(achievementTimer>0)achievementQueue.push(a);else showAchievement(a);haptic('award')}
+ }
+ if(changed){try{localStorage[achievementKey(progressOwner)]=JSON.stringify(progress)}catch(e){}}
+}
+function resetProgressionMatch(){
+ combo=0;bestCombo=0;matchDonations=0;matchUnlocks=0;comboFlash=0;achievementTimer=0;achievementQueue=[];
+ $('comboStatus').hidden=true;$('achievementNotice').hidden=true;resetMotion()
+}
+function renderCombo(){
+ const el=$('comboStatus');el.hidden=combo<2;el.className=comboFlash>0?'combo-chip combo-flash':'combo-chip';
+ const label='⚡ קומבו '+combo+'×';if(el.textContent!==label)el.textContent=label
+}
+function breakCombo(){if(combo){combo=0;comboFlash=0;renderCombo()}}
+function collectCombo(){
+ combo++;matchDonations++;bestCombo=Math.max(bestCombo,combo);
+ if(combo%10===0){comboFlash=.75;haptic('combo')}
+ renderCombo();
+ awardProgress({donations:(progress.donations||0)+1,streak:bestCombo,high:score})
+}
+function tickProgression(dt){
+ if(comboFlash>0){comboFlash=Math.max(0,comboFlash-dt);if(comboFlash===0)renderCombo()}
+ if(achievementTimer>0){achievementTimer-=dt;if(achievementTimer<=0){$('achievementNotice').hidden=true;if(achievementQueue.length)showAchievement(achievementQueue.shift())}}
+}
+let hapticsEnabled=true,lastHaptic=-Infinity;
+try{hapticsEnabled=localStorage.sahiHapticsV1!=='off'}catch(e){}
+const hapticSupported=typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';
+const vibrationPatterns={food:15,kindness:[30,35,45],power:[25,25,40],hit:[90,35,75],blocked:22,combo:[25,25,40],award:[35,30,55],wave:[50,40,50]};
+function haptic(kind){
+ if(!hapticSupported||!hapticsEnabled||phase!=='playing')return;
+ const now=Date.now(),strong=kind==='hit'||kind==='award'||kind==='wave';
+ if(!strong&&now-lastHaptic<70)return;
+ lastHaptic=now;try{navigator.vibrate(vibrationPatterns[kind]||18)}catch(e){}
+}
+function stopVibration(){if(hapticSupported)try{navigator.vibrate(0)}catch(e){}}
+function renderHaptics(){
+ const b=$('gameVibrate');b.hidden=!hapticSupported;b.textContent=hapticsEnabled?'▣ רטט: פעיל':'▣ רטט: כבוי';b.setAttribute('aria-pressed',String(hapticsEnabled))
+}
+$('gameVibrate').onclick=()=>{hapticsEnabled=!hapticsEnabled;try{localStorage.sahiHapticsV1=hapticsEnabled?'on':'off'}catch(e){}if(!hapticsEnabled)stopVibration();renderHaptics()};
+renderHaptics();
+let motionX=W/2,motionStrength=0,stepPhase=0,wheelPhase=0,travelFacing=1;
+function resetMotion(){motionX=x;motionStrength=0;stepPhase=0;wheelPhase=0;travelFacing=1}
+function tickMotion(dt){
+ const delta=x-motionX;motionX=x;
+ if(Math.abs(delta)>.01){travelFacing=Math.sign(delta);stepPhase=(stepPhase+Math.abs(delta)*.029)%(Math.PI*2);wheelPhase=(wheelPhase+delta*.075)%(Math.PI*2)}
+ const target=Math.min(1,Math.abs(delta)/Math.max(1,dt*260));
+ motionStrength+=(target-motionStrength)*Math.min(1,dt*15)
+}
+// Articulated sprite: the original torso and cart stay sharp; only the leg
+// regions sway around their hip. Wheels follow the real distance travelled.
+function drawAnimatedHero(img,width,height){
+ g.save();g.translate(-width*.68,-height);g.scale(width/768,height/512);
+ const s=reduceFX?0:motionStrength,step=Math.sin(stepPhase)*s;
+ if(s>.025){
+  const region=(pts)=>{g.moveTo(...pts[0]);for(const pt of pts.slice(1))g.lineTo(...pt);g.closePath()};
+  const legArea=[[0,272],[300,272],[345,370],[345,512],[0,512]];
+  const leg=(pts,angle)=>{g.save();g.translate(220,272);g.rotate(angle);g.translate(-220,-272);g.beginPath();region(pts);g.clip();g.drawImage(img,0,0,768,512);g.restore()};
+  leg([[0,248],[252,248],[264,316],[201,382],[178,512],[0,512]],-step*.035);
+  leg([[220,248],[300,248],[345,370],[345,512],[158,512],[180,376],[242,313]],step*.035);
+  g.save();g.beginPath();g.rect(0,0,768,512);region(legArea);g.clip('evenodd');g.drawImage(img,0,0,768,512);g.restore();
+ }else g.drawImage(img,0,0,768,512);
+ if(!reduceFX){
+  for(const [cx,cy] of [[446,456],[613,451]]){
+   g.save();g.translate(cx,cy);g.rotate(wheelPhase*travelFacing);g.strokeStyle='#ffe29eaa';g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.arc(0,0,15,-.8,-.15);g.stroke();g.restore()
+  }
+ }
+ g.restore()
+}
 const fxPalette={
  food:'#ffdc85',double:'#ffd26a',kindness:'#7ff3ab',hit:'#ff8588',miss:'#ff9e9b',
  blocked:'#9bf3df',dodge:'#91c9dd',land:'#a1ead3',expire:'#b1c9cf',
@@ -916,7 +1053,7 @@ function drawFX(){
 
 let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
-const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=1.5,BASE_SPEED=225;
+const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=3,BASE_SPEED=225;
 const BASE_CART_SPEED=480,MAX_CART_SPEED=1100;
 const waveDuration=level=>WAVE_BASE_DURATION+WAVE_EXTRA_DURATION*(level-1);
 const waveLanes=[52,146,240,334,428];
@@ -926,7 +1063,9 @@ function queueWave(milestone){
 }
 function updateWaveStatus(){
  const el=$('waveStatus');
- if(!wave){el.hidden=true;$('stage').classList.remove('wave-mode');return}
+ const countdown=$('waveCountdown');
+ if(!wave){el.hidden=true;countdown.hidden=true;$('stage').classList.remove('wave-mode');return}
+ countdown.hidden=wave.intro<=0;const number=String(Math.ceil(wave.intro));if(!countdown.hidden&&$('waveNumber').textContent!==number)$('waveNumber').textContent=number;
  $('stage').classList.add('wave-mode');el.hidden=false;
  const label=wave.intro>0?'סיבוב הישרדות · '+wave.milestone+' נק׳ | היכון! '+Math.ceil(wave.intro):
   'סיבוב הישרדות · '+wave.milestone+' נק׳ | התחמקו! '+Math.ceil(wave.remaining)+' שנ׳';
@@ -934,14 +1073,14 @@ function updateWaveStatus(){
 }
 function startNextWave(){
  if(wave||!waveQueue.length||phase!=='playing')return false;
- const milestone=waveQueue.shift(),level=milestone/100;wave={milestone,level,intro:WAVE_INTRO,remaining:waveDuration(level),clock:1,rows:0,safeLane:clamp(Math.round((x-52)/94),0,4),hitCooldown:0};
+ const milestone=waveQueue.shift(),level=milestone/100;wave={milestone,level,intro:WAVE_INTRO,remaining:waveDuration(level),clock:1,rows:0,safeLane:clamp(Math.round((x-52)/94),0,4),hitCooldown:0,startLives:lives};
  // Normal donations and bonuses are cleared without missed-item penalties.
  // Power timers remain frozen until the round ends, so only dodging counts.
- items=[];flights=[];spawn=0;emitFX('wave',W/2,H*.37,'סיבוב הישרדות');updatePowerStatus();updateWaveStatus();updatePace();return true
+ items=[];flights=[];spawn=0;haptic('wave');emitFX('wave',W/2,H*.37,'סיבוב הישרדות');updatePowerStatus();updateWaveStatus();updatePace();return true
 }
 function finishWave(){
  if(!wave)return;
- const completed=wave.milestone;wave=null;items=[];spawn=0;lastDonationX=x;updateWaveStatus();updatePowerStatus();updatePace();
+ const completed=wave.milestone;awardProgress({waves:(progress.waves||0)+1,clean:lives===wave.startLives?1:0});wave=null;items=[];spawn=0;lastDonationX=x;updateWaveStatus();updatePowerStatus();updatePace();
  emitFX('success',W/2,H*.38,'סיבוב הושלם!');
  showNotice('כל הכבוד! שרדת את סיבוב '+completed+' הנקודות','good',2.5);
  // A threshold crossed in the same collection batch can queue another round.
@@ -1026,9 +1165,16 @@ function resetPowers(){for(const p of powerList)powers[p.id]=0;flights=[];update
 function activePower(id){return !wave&&powers[id]>0}
 function tickPowers(dt){if(wave)return;for(const p of powerList){const before=powers[p.id];powers[p.id]=Math.max(0,before-dt);if(before>0&&powers[p.id]===0)emitFX('expire',x,H-110,p.label+' הסתיים',itemVisualColor(p.id,'power'),p.id)}for(const f of flights)f.age+=dt;flights=flights.filter(f=>f.age<.3);updatePowerStatus()}
 function updatePowerStatus(){
- const el=$('powerStatus'), active=powerList.filter(p=>activePower(p.id));
- const label=active.map(p=>p.label+(p.id==='powerWide'?' ×2':'')+' '+Math.ceil(powers[p.id])+' שנ׳').join(' · ');
- if(el.textContent!==label)el.textContent=label;el.hidden=!active.length;
+ const active=powerList.filter(p=>powers[p.id]>0);
+ $('powerStatus').hidden=!active.length;
+ for(const p of powerList){
+  const chip=$('timer-'+p.id),left=powers[p.id];
+  chip.hidden=left<=0;if(left<=0)continue;
+  const label=wave?'Ⅱ '+Math.ceil(left)+' שנ׳':(p.duration===1?left.toFixed(1):Math.ceil(left))+' שנ׳';
+  const counter=$('time-'+p.id);if(counter.textContent!==label)counter.textContent=label;
+  $('bar-'+p.id).setAttribute('value',String(Math.max(0,Math.min(p.duration,left))));
+ }
+
 }
 function catchRadius(){return activePower('powerWide')?87:58}
 function removeItem(a){const i=items.indexOf(a);if(i!==-1)items.splice(i,1);return i!==-1}
@@ -1075,7 +1221,7 @@ function showNotice(text,kind='warn',duration=3.1){
 function noticeTick(dt){if(noticeTimer<=0)return;noticeTimer-=dt;if(noticeTimer<=0){$('toast').hidden=true;noticeKind='';if(messageQueue.length){const n=messageQueue.shift();showNotice(n.text,n.kind,n.duration)}}}
 function resetNotice(){noticeTimer=0;noticeKind='';messageQueue=[];$('toast').hidden=true}
 function openHome(showBoard=false){
- phase='home';resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;setSetupStep(1);window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
+ phase='home';stopVibration();resetProgressionMatch();renderAchievements();resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;setSetupStep(1);window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
 }
 function getDeviceToken(){
  let token=localStorage.sahiDeviceKeyV2;
@@ -1117,14 +1263,14 @@ async function newMatch(){
  }
  if(phase!==initialPhase)return;
  if(!result){nameError(message);return}
- playerName=result;$('player').value=result;
+ playerName=result;loadAchievements(result);$('player').value=result;
  try{localStorage.sahiNicknameV2=playerName}catch(e){}
- resetFX();saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
+ resetFX();saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetProgressionMatch();resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
 }
 $('startForm').addEventListener('submit',e=>{e.preventDefault();advanceSetup()});
 $('player').addEventListener('input',()=>{$('nameError').hidden=true});
 $('again').onclick=newMatch;$('back').onclick=()=>openHome(true);$('exit').onclick=()=>openHome();
-function pause(){if(phase!=='playing')return;phase='paused';stopSpeech(true);stopMusic();stopEffects();stopInput();$('pauseOverlay').hidden=false;$('pause').disabled=true}
+function pause(){if(phase!=='playing')return;phase='paused';stopVibration();stopSpeech(true);stopMusic();stopEffects();stopInput();$('pauseOverlay').hidden=false;$('pause').disabled=true}
 function resume(){if(phase!=='paused')return;last=0;phase='playing';$('pauseOverlay').hidden=true;$('pause').disabled=false;audioUnlock();resumeSpeech()}
 $('pause').onclick=pause;$('resume').onclick=resume;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
@@ -1162,7 +1308,7 @@ async function saveScore(){
  catch(e){if(matchID===payload.game_id){$('saveStatus').textContent='השמירה לא הצליחה. ';const retry=document.createElement('button');retry.textContent='נסו שוב';retry.onclick=()=>{saved=false;saveScore()};$('saveStatus').append(retry)}}
 }
 function finish(){
- phase='ended';stopMusic(true);resetWaves();resetPowers();stopInput();resetNotice();$('result').textContent=score;$('pause').disabled=true;$('endOverlay').hidden=false;saveScore()
+ phase='ended';$('matchProgress').textContent='תרומות: '+matchDonations+' · שיא קומבו: '+bestCombo+'×'+(matchUnlocks?' · הישגים חדשים: '+matchUnlocks:'');stopMusic(true);resetWaves();resetPowers();stopInput();resetNotice();$('result').textContent=score;$('pause').disabled=true;$('endOverlay').hidden=false;saveScore()
 }
 function spawnItem(){
  spawnCount++;
@@ -1197,6 +1343,11 @@ function resolveItem(a,caught,withSound=true){
  const previous=lives,previousScore=score,shield=activePower('powerShield');
  const sterileMiss=!caught&&a.kind==='food'&&(activePower('powerSterile')||isGrounded(a));
  const out=itemOutcome(a.kind,caught,lives,shield||sterileMiss,activePower('powerWide'));lives=out.lives;score+=out.points;
+ if(a.kind==='food'){if(caught){collectCombo();haptic('food')}else breakCombo()}
+ if(a.kind==='kindness'&&caught){awardProgress({kindness:(progress.kindness||0)+1,high:score});haptic('kindness')}
+ if(a.kind==='power'&&caught)haptic('power');
+ if(lives<previous){breakCombo();haptic('hit')}
+ else if(shield&&caught&&a.kind==='obstacle')haptic('blocked');
  if(caught&&withSound)playEffect(a.kind==='power'?'kindness':a.kind);
  if(out.points){hudFX('score','good');emitFX(a.kind==='kindness'?'kindness':out.points===2?'double':'food',x,H-103,'+'+out.points,itemVisualColor(a.t?.[0]||(a.kind==='kindness'?'kindness':null),a.kind),a.kind==='kindness'?'kindness':null)}
  if(lives>previous){hudFX('life','good');emitFX('kindness',x,H-115,'+1 לב',itemVisualColor('kindness','kindness'),'kindness')}
@@ -1227,7 +1378,7 @@ function moveFalling(dt,baseSpeed){
   if(isGrounded(a)){
    // Each saved item has an independent grace timer, even after the power expires.
    if(Math.abs(a.x-x)<catchRadius()){removeItem(a);resolveItem(a,true)}
-   else {a.groundLeft=Math.max(0,a.groundLeft-dt);if(a.groundLeft<=0){emitFX('expire',a.x,a.y);removeItem(a)}}
+   else {a.groundLeft=Math.max(0,a.groundLeft-dt);if(a.groundLeft<=0){if(a.kind==='food')breakCombo();emitFX('expire',a.x,a.y);removeItem(a)}}
   }else{
    const oldY=a.y;a.y+=speed*dt;
    if(a.y>=catchTop()&&oldY<=catchBottom()&&Math.abs(a.x-x)<catchRadius()){
@@ -1242,7 +1393,7 @@ function moveFalling(dt,baseSpeed){
 }
 function update(dt){
  if(phase!=='playing')return;
- elapsed+=dt;noticeTick(dt);tickFX(dt);x=clamp(x+dir*movementSpeed()*dt,40,W-40);
+ elapsed+=dt;noticeTick(dt);tickFX(dt);tickProgression(dt);x=clamp(x+dir*movementSpeed()*dt,40,W-40);tickMotion(dt);
  if(wave){tickWave(dt);return}
  if(startNextWave())return;
  tickPowers(dt);
@@ -1305,7 +1456,7 @@ function draw(){
  if(activePower('powerShield'))drawShieldBack();
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  const pulse=reduceFX?1:1+cartPulse*.12;
- if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88);g.scale((activePower('powerWide')?1.5:1)*pulse,pulse);g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
+ if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse);g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
  if(activePower('powerShield'))drawShieldFront();
  drawFX();
 }
@@ -1314,6 +1465,7 @@ requestAnimationFrame(frame);
 
 initializeModes();
 initializeSetup();
+renderAchievements($('player').value);
 </script>
 <script>
 (()=> {
