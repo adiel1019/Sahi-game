@@ -10,6 +10,7 @@ import unicodedata
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
+import economy
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = """
@@ -91,6 +92,7 @@ def initialize():
     with connection() as conn:
         conn.execute(SCHEMA)
         conn.execute(PLAYERS_SCHEMA)
+        economy.initialize(conn)
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -148,7 +150,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlsplit(self.path).path
-        if path not in ("/api/players", "/api/scores"):
+        if path not in ("/api/players", "/api/scores", "/api/economy"):
             return self.reply(404, {"error": "not_found"})
         # Limit requests and use parameterized SQL; never log the device token.
         try:
@@ -170,12 +172,20 @@ class Handler(SimpleHTTPRequestHandler):
             with connection() as conn:
                 if path == "/api/players":
                     registered = register_name(conn, name, digest)
+                    state = economy.wallet(conn, registered.casefold()) if registered else None
+                elif path == "/api/economy":
+                    registered = owned_name(conn, name.casefold(), digest)
+                    if registered is None:
+                        return self.reply(403, {"error": "nickname_not_owned"})
+                    status, result = economy.action(conn, registered.casefold(), doc)
                 else:
                     saved = save_owned_score(conn, name, digest, score)
             if path == "/api/players":
                 if registered is None:
                     return self.reply(409, {"error": "nickname_taken"})
-                return self.reply(200, {"ok": True, "name": registered})
+                return self.reply(200, {"ok": True, "name": registered, "economy": state})
+            if path == "/api/economy":
+                return self.reply(status, result)
             if not saved:
                 return self.reply(403, {"error": "nickname_not_owned"})
             return self.reply(201, {"ok": True})

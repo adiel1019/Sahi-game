@@ -1,0 +1,155 @@
+"""Server-side in-game coin wallet, upgrades and cart purchases.
+
+Only virtual coins are supported. The running game remains client-side; the
+server owns the balance, prices, random coin reward, claims and inventory.
+"""
+import json
+import re
+import secrets
+
+MAX_LEVEL = 5
+LEVEL_COSTS = [12, 24, 42, 65]
+CART_COSTS = [18, 32, 50, 75]
+POWERS = {
+    "powerWide": {"label": "עגלה גדולה", "base": 7, "step": 1.5},
+    "powerSlow": {"label": "האטת זמן", "base": 6, "step": 1.5},
+    "powerClear": {"label": "ניקוי מכשולים", "base": 5, "step": 1.25},
+    "powerShield": {"label": "מגן", "base": 6, "step": 1.5},
+    "powerMagnet": {"label": "מגנט", "base": 1, "step": 0.5},
+    "powerSterile": {"label": "שטח סטרילי", "base": 8, "step": 2},
+    "delivery": {"label": "חלוקת חסד", "base": 12, "step": 2},
+}
+CARTS = {
+    "classic": {"label": "העגלה הקלאסית", "desc": "העגלה המקורית של סח״י", "price": 0, "size": 1, "speed": 1, "capacity": 5, "color": "#3289ff", "body": "#124bbd", "trim": "#ffc63b"},
+    "swift": {"label": "שליח זריז", "desc": "קטנה וזריזה במיוחד", "price": 45, "size": .90, "speed": 1.15, "capacity": 4, "color": "#42e5d6", "body": "#087f83", "trim": "#9dfff1"},
+    "cargo": {"label": "לב רחב", "desc": "גדולה, עם קיבולת מוגברת", "price": 70, "size": 1.15, "speed": .97, "capacity": 7, "color": "#bc9bff", "body": "#6332ad", "trim": "#e0c5ff"},
+    "gold": {"label": "אלופת החסד", "desc": "עגלה מוזהבת ומאוזנת", "price": 110, "size": 1.06, "speed": 1.09, "capacity": 6, "color": "#ffd571", "body": "#be8a27", "trim": "#ffe8a1"},
+}
+CART_STATS = ("size", "speed", "capacity")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sahi_wallets (
+    nickname_key TEXT PRIMARY KEY REFERENCES sahi_players(nickname_key) ON DELETE CASCADE,
+    coins BIGINT NOT NULL DEFAULT 0 CHECK (coins >= 0),
+    power_levels JSONB NOT NULL DEFAULT '{}'::jsonb,
+    owned_carts TEXT[] NOT NULL DEFAULT ARRAY['classic']::TEXT[],
+    cart_levels JSONB NOT NULL DEFAULT '{}'::jsonb,
+    selected_cart TEXT NOT NULL DEFAULT 'classic',
+    revision BIGINT NOT NULL DEFAULT 0 CHECK (revision >= 0)
+)
+"""
+CLAIMS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sahi_coin_claims (
+    nickname_key TEXT NOT NULL REFERENCES sahi_wallets(nickname_key) ON DELETE CASCADE,
+    claim_id TEXT NOT NULL,
+    amount INTEGER NOT NULL CHECK (amount BETWEEN 2 AND 10),
+    claimed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (nickname_key, claim_id)
+)
+"""
+SELECT = """SELECT coins,power_levels,owned_carts,cart_levels,selected_cart,revision
+FROM sahi_wallets WHERE nickname_key=%s"""
+def initialize(conn):
+    conn.execute(SCHEMA)
+    conn.execute(CLAIMS_SCHEMA)
+
+def wallet(conn, key, lock=False):
+    conn.execute("INSERT INTO sahi_wallets(nickname_key) VALUES (%s) ON CONFLICT (nickname_key) DO NOTHING", (key,))
+    row = conn.execute(SELECT + (" FOR UPDATE" if lock else ""), (key,)).fetchone()
+    return {"coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
+            "cart_levels": {k: dict(v) for k, v in row[3].items()}, "selected_cart": row[4], "revision": int(row[5])}
+
+def response(state, **extra):
+    return {"ok": True, "economy": state, **extra}
+
+def error(code, state=None, status=400):
+    return status, {"ok": False, "error": code, **({"economy": state} if state is not None else {})}
+
+def changed(conn, key, state):
+    state["revision"] += 1
+    conn.execute("""UPDATE sahi_wallets SET coins=%s,power_levels=%s::jsonb,owned_carts=%s::text[],
+        cart_levels=%s::jsonb,selected_cart=%s,revision=%s WHERE nickname_key=%s""",
+        (state["coins"], json.dumps(state["power_levels"]), state["owned_carts"], json.dumps(state["cart_levels"]),
+         state["selected_cart"], state["revision"], key))
+
+def valid_level(value):
+    return type(value) is int and 1 <= value <= MAX_LEVEL
+
+def action(conn, key, doc):
+    """Caller has already authenticated ownership; the wallet row serializes writes."""
+    verb = doc.get("action", "read")
+    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart"):
+        return error("invalid_action")
+    state = wallet(conn, key, lock=verb != "read")
+    if verb == "read":
+        return 200, response(state)
+    if verb == "claim":
+        claim_id = doc.get("claim_id")
+        if not isinstance(claim_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{12,100}", claim_id):
+            return error("invalid_claim", state)
+        existing = conn.execute("SELECT amount FROM sahi_coin_claims WHERE nickname_key=%s AND claim_id=%s",
+                                (key, claim_id)).fetchone()
+        if existing:
+            return 200, response(state, awarded=int(existing[0]), duplicate=True)
+        amount = secrets.randbelow(9) + 2
+        conn.execute("INSERT INTO sahi_coin_claims(nickname_key,claim_id,amount) VALUES (%s,%s,%s)",
+                     (key, claim_id, amount))
+        state["coins"] += amount
+        changed(conn, key, state)
+        return 200, response(state, awarded=amount, duplicate=False)
+    item = doc.get("item")
+    if not isinstance(item, str):
+        return error("invalid_item", state)
+    if verb == "upgrade_power":
+        if item not in POWERS:
+            return error("invalid_item", state)
+        level = state["power_levels"].get(item, 1)
+        expected = doc.get("expected_level")
+        if not valid_level(expected) or expected != level:
+            return error("level_changed", state, 409)
+        if level >= MAX_LEVEL:
+            return error("max_level", state, 409)
+        price = LEVEL_COSTS[level-1]
+        if state["coins"] < price:
+            return error("insufficient_coins", state, 409)
+        state["coins"] -= price
+        state["power_levels"][item] = level + 1
+        changed(conn, key, state)
+        return 200, response(state)
+    if item not in CARTS:
+        return error("invalid_item", state)
+    if verb == "buy_cart":
+        if item in state["owned_carts"]:
+            return 200, response(state)
+        price = CARTS[item]["price"]
+        if state["coins"] < price:
+            return error("insufficient_coins", state, 409)
+        state["coins"] -= price
+        state["owned_carts"].append(item)
+        state["selected_cart"] = item
+        changed(conn, key, state)
+        return 200, response(state)
+    if item not in state["owned_carts"]:
+        return error("cart_locked", state, 403)
+    if verb == "equip_cart":
+        if state["selected_cart"] != item:
+            state["selected_cart"] = item
+            changed(conn, key, state)
+        return 200, response(state)
+    stat = doc.get("stat")
+    if not isinstance(stat, str) or stat not in CART_STATS:
+        return error("invalid_stat", state)
+    levels = state["cart_levels"].setdefault(item, {})
+    level = levels.get(stat, 1)
+    expected = doc.get("expected_level")
+    if not valid_level(expected) or expected != level:
+        return error("level_changed", state, 409)
+    if level >= MAX_LEVEL:
+        return error("max_level", state, 409)
+    price = CART_COSTS[level-1]
+    if state["coins"] < price:
+        return error("insufficient_coins", state, 409)
+    state["coins"] -= price
+    levels[stat] = level + 1
+    changed(conn, key, state)
+    return 200, response(state)

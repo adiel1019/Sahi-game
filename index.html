@@ -263,6 +263,41 @@ body #stage.delivery-mode{background:radial-gradient(ellipse at 50% 85%,#186547,
 @media(max-height:650px){#waveNumber{font-size:clamp(85px,29vw,145px)}#endOverlay .dialog #endHome,#endOverlay .dialog #back{min-height:35px;font-size:14px;margin-top:3px}}
 @media(orientation:landscape) and (max-height:500px){#waveNumber{font-size:clamp(50px,28vh,100px)}#waveCountdown span{font-size:17px}#waveCountdown small{font-size:12px}#play.result-mode #stage{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#comboStatus.combo-flash{animation:none}}
+
+/* Wallet and upgrade store: a compact game shop inspired by the existing navy/gold theme. */
+.market-launch{width:100%;margin:4px 0 2px;min-height:44px;color:#ffe4a0!important;font-size:15px;font-weight:900}
+#marketPanel{padding:12px;border-color:#d4a54dcc;background:linear-gradient(145deg,#152e67,#081b42)}
+#marketPanel summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:#ffe4aa;font-size:17px;font-weight:900;list-style:none}
+#marketPanel summary::-webkit-details-marker{display:none}
+.wallet-pill{display:flex;align-items:center;gap:6px;background:#5f481ce0;border:1px solid #f4c766;border-radius:12px;padding:7px 10px;color:#ffe3a0;font-size:15px;white-space:nowrap}
+.wallet-pill span:first-child{font-size:11px}.wallet-pill #walletBalance{font-variant-numeric:tabular-nums}
+.market-body{padding-top:12px}#marketOwner{font-size:12px;color:#b9cbed;margin:0 0 10px}#marketNotice{font-size:13px;color:#f7d68c;padding:7px 8px;background:#0b1e42;border-radius:8px;margin:8px 0}
+.market-tabs{display:flex;gap:6px;margin-bottom:12px;background:#071a3c;border:1px solid #5672a4;border-radius:13px;padding:4px}
+.market-tabs button{flex:1;min-width:0;font-size:13px;min-height:36px;border:0;background:transparent;color:#b5c9ee;font-weight:800;border-radius:9px;white-space:nowrap}
+.market-tabs button[aria-pressed=true]{background:linear-gradient(#346bc8,#173d87);color:#fff5d7;box-shadow:inset 0 1px #b5ceff44}
+.upgrade-grid,.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.upgrade-card,.shop-card{min-width:0;border:1px solid #526fa0;border-radius:15px;background:linear-gradient(165deg,#1d3e78,#0a214a 65%);padding:9px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#f0f5ff}
+.upgrade-art{position:relative;width:100%;display:flex;justify-content:center;align-items:center;min-height:78px;background:radial-gradient(#3868ae44,transparent 68%)}
+.upgrade-art canvas{width:72px;height:72px;filter:drop-shadow(0 3px 6px #0008)}.upgrade-level{position:absolute;top:0;right:0;font-size:10px;font-weight:900;background:#081d47;border:1px solid #9dbaff66;border-radius:8px;padding:3px 6px;color:#b9dbff}
+.upgrade-card strong,.shop-card h3{font-size:14px;margin:0;color:#ffe3a3}.upgrade-card small,.shop-card small,.cart-upgrade-panel small{font-size:11px;color:#bcd0f3;margin:0;line-height:1.35}
+.level-track{width:100%;display:flex;gap:3px;direction:ltr}.level-segment{height:5px;flex:1;border-radius:2px;background:#334d74;border:1px solid #6481a744}.level-segment.filled{background:linear-gradient(#a5e1ff,#2c7dfb);border-color:#8bc9ff;box-shadow:0 0 6px #459cff88}
+.upgrade-buy{width:100%;min-height:37px;border:1px solid #f8d378;border-radius:9px;background:linear-gradient(#ffe88e,#e4a72f);color:#152642;font-size:12px;font-weight:900;padding:7px 3px;white-space:nowrap}
+.upgrade-buy:disabled{background:linear-gradient(#273d60,#1a2b4b);border-color:#60749b;color:#bbcae1;opacity:1;cursor:default}
+.shop-card{border-color:color-mix(in srgb,var(--cart-accent) 45%,#2c4371);gap:5px}
+.shop-card.selected{border:2px solid #f4c86d;box-shadow:0 0 12px #e8b35840}
+.shop-card canvas{width:100%;height:auto;max-height:106px;background:radial-gradient(var(--cart-accent) 0%,transparent 65%);background:radial-gradient(color-mix(in srgb,var(--cart-accent) 26%,transparent),transparent 68%);object-fit:contain}
+.cart-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px;border-top:1px solid #647ba944;padding-top:6px}
+.cart-stats span,.cart-stats b{display:block}.cart-stats span{font-size:9px;color:#b7c8e7}.cart-stats b{font-size:12px;color:#f5d381;white-space:nowrap}
+.cart-upgrade-panel{margin-top:12px;border:1px solid #6885b5;border-radius:13px;padding:12px;background:#0b2350}.cart-upgrade-panel h3{font-size:15px;color:#ffe2a1;margin:0 0 4px}
+.cart-upgrade-row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px;align-items:center;margin-top:12px}
+.cart-upgrade-label{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:#e6f0ff}.cart-upgrade-label span{font-size:11px;color:#a2c8ff}.cart-upgrade-label b{margin-inline-start:auto;color:#ffde96}
+.cart-upgrade-row .level-track{align-self:center}.cart-upgrade-row .upgrade-buy{min-height:32px;font-size:11px}
+body .hud{grid-template-columns:.94fr 1.2fr .94fr .65fr .88fr}
+body #life .heart3d{width:clamp(14px,5.2vw,26px);height:clamp(14px,5.2vw,26px)}
+body .hud .stat span{font-size:10px}body .hud .stat b{font-size:clamp(14px,4.4vw,24px)}
+#gameCoins{color:#ffdb77!important;text-shadow:0 1px 5px #f8a63f70}
+@media(max-width:350px){.market-tabs button{font-size:12px}.upgrade-card,.shop-card{padding:7px}.cart-stats b{font-size:11px}.wallet-pill{padding:5px 7px}}
+@media(orientation:landscape) and (max-height:500px){body #life .heart3d{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -311,13 +346,14 @@ body #stage.delivery-mode{background:radial-gradient(ellipse at 50% 85%,#186547,
     <button id="installGame" class="secondary" type="button" aria-expanded="false" aria-controls="installGuide" hidden>＋ התקנת המשחק לטלפון</button>
   </div>
   <p id="installGuide" role="status" hidden></p>
-  <section class="panel" id="leaderboard" aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">🏆 טבלת אלופים</h2><div class="board-actions"><button id="boardHome" class="text-btn" type="button">בית</button><button id="refresh" class="text-btn" type="button">רענון ↻</button></div></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
+  <details id="marketPanel" class="panel market-panel"><summary><span>🪙 חנות ושדרוגים</span><b class="wallet-pill"><span>מטבעות</span> <span id="walletBalance">—</span></b></summary><div class="market-body"><p id="marketOwner">התחילו משחק כדי לפתוח ארנק</p><div class="market-tabs"><button id="marketUpgrades" type="button" aria-pressed="true">שדרוג בונוסים</button><button id="marketCarts" type="button" aria-pressed="false">חנות עגלות</button></div><p id="marketNotice" role="status" hidden></p><div id="upgradePanel"><div class="upgrade-grid"><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerWide" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerWide" class="upgrade-level">רמה 1</span></div><strong>עגלה גדולה</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerWide-segment-1" class="level-segment filled"></span><span id="upgrade-powerWide-segment-2" class="level-segment"></span><span id="upgrade-powerWide-segment-3" class="level-segment"></span><span id="upgrade-powerWide-segment-4" class="level-segment"></span><span id="upgrade-powerWide-segment-5" class="level-segment"></span></div><small id="duration-powerWide">7 שנ׳</small><button id="buy-powerWide" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerSlow" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerSlow" class="upgrade-level">רמה 1</span></div><strong>האטת זמן</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerSlow-segment-1" class="level-segment filled"></span><span id="upgrade-powerSlow-segment-2" class="level-segment"></span><span id="upgrade-powerSlow-segment-3" class="level-segment"></span><span id="upgrade-powerSlow-segment-4" class="level-segment"></span><span id="upgrade-powerSlow-segment-5" class="level-segment"></span></div><small id="duration-powerSlow">6 שנ׳</small><button id="buy-powerSlow" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerClear" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerClear" class="upgrade-level">רמה 1</span></div><strong>ניקוי מכשולים</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerClear-segment-1" class="level-segment filled"></span><span id="upgrade-powerClear-segment-2" class="level-segment"></span><span id="upgrade-powerClear-segment-3" class="level-segment"></span><span id="upgrade-powerClear-segment-4" class="level-segment"></span><span id="upgrade-powerClear-segment-5" class="level-segment"></span></div><small id="duration-powerClear">5 שנ׳</small><button id="buy-powerClear" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerShield" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerShield" class="upgrade-level">רמה 1</span></div><strong>מגן</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerShield-segment-1" class="level-segment filled"></span><span id="upgrade-powerShield-segment-2" class="level-segment"></span><span id="upgrade-powerShield-segment-3" class="level-segment"></span><span id="upgrade-powerShield-segment-4" class="level-segment"></span><span id="upgrade-powerShield-segment-5" class="level-segment"></span></div><small id="duration-powerShield">6 שנ׳</small><button id="buy-powerShield" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerMagnet" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerMagnet" class="upgrade-level">רמה 1</span></div><strong>מגנט</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerMagnet-segment-1" class="level-segment filled"></span><span id="upgrade-powerMagnet-segment-2" class="level-segment"></span><span id="upgrade-powerMagnet-segment-3" class="level-segment"></span><span id="upgrade-powerMagnet-segment-4" class="level-segment"></span><span id="upgrade-powerMagnet-segment-5" class="level-segment"></span></div><small id="duration-powerMagnet">1 שנ׳</small><button id="buy-powerMagnet" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerSterile" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerSterile" class="upgrade-level">רמה 1</span></div><strong>שטח סטרילי</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerSterile-segment-1" class="level-segment filled"></span><span id="upgrade-powerSterile-segment-2" class="level-segment"></span><span id="upgrade-powerSterile-segment-3" class="level-segment"></span><span id="upgrade-powerSterile-segment-4" class="level-segment"></span><span id="upgrade-powerSterile-segment-5" class="level-segment"></span></div><small id="duration-powerSterile">8 שנ׳</small><button id="buy-powerSterile" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-delivery" width="80" height="80" aria-hidden="true"></canvas><span id="level-delivery" class="upgrade-level">רמה 1</span></div><strong>חלוקת חסד</strong><div class="level-track" aria-hidden="true"><span id="upgrade-delivery-segment-1" class="level-segment filled"></span><span id="upgrade-delivery-segment-2" class="level-segment"></span><span id="upgrade-delivery-segment-3" class="level-segment"></span><span id="upgrade-delivery-segment-4" class="level-segment"></span><span id="upgrade-delivery-segment-5" class="level-segment"></span></div><small id="duration-delivery">12 שנ׳</small><button id="buy-delivery" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article></div></div><div id="cartPanel" hidden><div class="shop-grid"><article id="shop-card-classic" class="shop-card selected" style="--cart-accent:#3289ff"><canvas id="shop-icon-classic" width="180" height="116" aria-hidden="true"></canvas><h3>העגלה הקלאסית</h3><small>העגלה המקורית של סח״י</small><div class="cart-stats"><div><span>גודל</span><b id="cart-size-classic">100%</b></div><div><span>מהירות</span><b id="cart-speed-classic">100%</b></div><div><span>קיבולת</span><b id="cart-capacity-classic">5</b></div></div><button id="cart-buy-classic" class="upgrade-buy" type="button" disabled>✓ העגלה שלך</button></article><article id="shop-card-swift" class="shop-card" style="--cart-accent:#42e5d6"><canvas id="shop-icon-swift" width="180" height="116" aria-hidden="true"></canvas><h3>שליח זריז</h3><small>קטנה וזריזה במיוחד</small><div class="cart-stats"><div><span>גודל</span><b id="cart-size-swift">90%</b></div><div><span>מהירות</span><b id="cart-speed-swift">115%</b></div><div><span>קיבולת</span><b id="cart-capacity-swift">4</b></div></div><button id="cart-buy-swift" class="upgrade-buy" type="button" disabled>45 מטבעות</button></article><article id="shop-card-cargo" class="shop-card" style="--cart-accent:#bc9bff"><canvas id="shop-icon-cargo" width="180" height="116" aria-hidden="true"></canvas><h3>לב רחב</h3><small>גדולה, עם קיבולת מוגברת</small><div class="cart-stats"><div><span>גודל</span><b id="cart-size-cargo">115%</b></div><div><span>מהירות</span><b id="cart-speed-cargo">97%</b></div><div><span>קיבולת</span><b id="cart-capacity-cargo">7</b></div></div><button id="cart-buy-cargo" class="upgrade-buy" type="button" disabled>70 מטבעות</button></article><article id="shop-card-gold" class="shop-card" style="--cart-accent:#ffd571"><canvas id="shop-icon-gold" width="180" height="116" aria-hidden="true"></canvas><h3>אלופת החסד</h3><small>עגלה מוזהבת ומאוזנת</small><div class="cart-stats"><div><span>גודל</span><b id="cart-size-gold">106%</b></div><div><span>מהירות</span><b id="cart-speed-gold">109%</b></div><div><span>קיבולת</span><b id="cart-capacity-gold">6</b></div></div><button id="cart-buy-gold" class="upgrade-buy" type="button" disabled>110 מטבעות</button></article></div><section class="cart-upgrade-panel"><h3 id="cartUpgradeTitle">שדרוג העגלה הקלאסית</h3><small>קיבולת קובעת כמה בתים אפשר לבקר בסבב חלוקת חסד.</small><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>גודל העגלה</strong><span id="cart-level-size">רמה 1</span><b id="stat-value-size"></b></div><div class="level-track" aria-hidden="true"><span id="cart-size-segment-1" class="level-segment filled"></span><span id="cart-size-segment-2" class="level-segment"></span><span id="cart-size-segment-3" class="level-segment"></span><span id="cart-size-segment-4" class="level-segment"></span><span id="cart-size-segment-5" class="level-segment"></span></div><button id="cart-upgrade-size" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>מהירות העגלה</strong><span id="cart-level-speed">רמה 1</span><b id="stat-value-speed"></b></div><div class="level-track" aria-hidden="true"><span id="cart-speed-segment-1" class="level-segment filled"></span><span id="cart-speed-segment-2" class="level-segment"></span><span id="cart-speed-segment-3" class="level-segment"></span><span id="cart-speed-segment-4" class="level-segment"></span><span id="cart-speed-segment-5" class="level-segment"></span></div><button id="cart-upgrade-speed" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>קיבולת חלוקה</strong><span id="cart-level-capacity">רמה 1</span><b id="stat-value-capacity"></b></div><div class="level-track" aria-hidden="true"><span id="cart-capacity-segment-1" class="level-segment filled"></span><span id="cart-capacity-segment-2" class="level-segment"></span><span id="cart-capacity-segment-3" class="level-segment"></span><span id="cart-capacity-segment-4" class="level-segment"></span><span id="cart-capacity-segment-5" class="level-segment"></span></div><button id="cart-upgrade-capacity" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article></section></div></div></details>
+  <section class="panel" id="leaderboard" aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">🏆 טבלת אלופים</h2><button id="refresh" class="text-btn" type="button">רענון ↻</button></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
   <details class="panel help-panel" id="achievements"><summary>🏅 ההישגים שלי <b id="achievementCount">0/6</b></summary><div class="help-body"><p id="achievementOwner"></p><div class="achievement-grid"><div id="ach-donations" class="achievement-card"><span class="achievement-icon">🤝</span><div class="achievement-info"><strong>לב של חסד</strong><small>אספו 100 תרומות</small><progress id="ach-bar-donations" max="100" value="0" aria-label="לב של חסד"></progress></div><span id="ach-value-donations" class="achievement-value">0/100</span></div><div id="ach-clean" class="achievement-card"><span class="achievement-icon">🛡️</span><div class="achievement-info"><strong>בלתי מנוצח</strong><small>סיימו הישרדות בלי לאבד לב</small><progress id="ach-bar-clean" max="1" value="0" aria-label="בלתי מנוצח"></progress></div><span id="ach-value-clean" class="achievement-value">0/1</span></div><div id="ach-kindness" class="achievement-card"><span class="achievement-icon">💙</span><div class="achievement-info"><strong>ערבות הדדית</strong><small>אספו 10 מעשי חסד</small><progress id="ach-bar-kindness" max="10" value="0" aria-label="ערבות הדדית"></progress></div><span id="ach-value-kindness" class="achievement-value">0/10</span></div><div id="ach-high" class="achievement-card"><span class="achievement-icon">🏆</span><div class="achievement-info"><strong>אלוף החסד</strong><small>הגיעו ל־1,000 נקודות במשחק אחד</small><progress id="ach-bar-high" max="1000" value="0" aria-label="אלוף החסד"></progress></div><span id="ach-value-high" class="achievement-value">0/1000</span></div><div id="ach-streak" class="achievement-card"><span class="achievement-icon">⚡</span><div class="achievement-info"><strong>זריזות של נתינה</strong><small>אספו 30 תרומות ברצף</small><progress id="ach-bar-streak" max="30" value="0" aria-label="זריזות של נתינה"></progress></div><span id="ach-value-streak" class="achievement-value">0/30</span></div><div id="ach-waves" class="achievement-card"><span class="achievement-icon">⭐</span><div class="achievement-info"><strong>סייר מצטיין</strong><small>סיימו 5 סיבובי הישרדות</small><progress id="ach-bar-waves" max="5" value="0" aria-label="סייר מצטיין"></progress></div><span id="ach-value-waves" class="achievement-value">0/5</span></div></div></div></details>
   <details class="panel help-panel"><summary>איך משחקים? · תרומות ובונוסים</summary><div class="help-body">
   <div class="rules" aria-label="כללי המשחק">
     <div class="rule"><canvas id="ruleFood" width="64" height="64" aria-hidden="true"></canvas><strong>אספו תרומות</strong><span class="small">מזון, בגדים וחפצים · +1</span></div>
     <div class="rule"><canvas id="ruleObstacle" width="64" height="64" aria-hidden="true"></canvas><strong>התחמקו ממכשולים</strong><span class="small">פגיעה מורידה לב</span></div>
-    <div class="rule bonus"><canvas id="ruleKindness" width="64" height="64" aria-hidden="true"></canvas><strong>מעשה חסד</strong><span class="small">מחזיר לב או +5 נק׳ כשהחיים מלאים</span></div>
+    <div class="rule bonus"><canvas id="ruleKindness" width="64" height="64" aria-hidden="true"></canvas><strong>מעשה חסד</strong><span class="small">מחזיר לב או +5 נק׳ כשהחיים מלאים</span></div><div class="rule bonus"><canvas id="ruleCoins" width="64" height="64" aria-hidden="true"></canvas><strong>שק מטבעות</strong><span class="small">2–10 מטבעות אקראיים</span></div><div class="rule bonus"><canvas id="ruleDelivery" width="64" height="64" aria-hidden="true"></canvas><strong>חלוקת חסד</strong><span class="small">פותח סיבוב מסירת תרומות</span></div>
   </div>
   <section class="panel power-guide" aria-label="כוחות מיוחדים">
     <h2>כוחות מיוחדים</h2>
@@ -331,7 +367,7 @@ body #stage.delivery-mode{background:radial-gradient(ellipse at 50% 85%,#186547,
     </div>
     <small style="margin-bottom:0">כל תרומה שנאספת ברצף מגדילה את הקומבו. פספוס תרומה או איבוד לב מאפסים אותו; הקומבו אינו משנה את הניקוד. הקצב עולה במהירות עד 50 נקודות וממשיך לעלות. פספוס תרומה מוריד לב, אלא בשטח סטרילי; פספוס בונוס לא. בשטח סטרילי אפשר לאסוף תרומות ובונוסים מהרצפה. מכשולים עדיין מסוכנים.</small>
   </section>
-  <div class="survival-rule delivery-rule"><strong>חלוקת חסד ב־20 נקודות (בדיקה), ולאחר מכן ב־350, 550 נקודות וכן הלאה</strong> · במשך 12 שניות הגיעו לבית המואר ועצרו לרגע. כל חלוקה מעניקה 2 נקודות, עד 5 חלוקות. אין מכשולים ואין אובדן לבבות.</div>
+  <div class="survival-rule delivery-rule"><strong>חלוקת חסד</strong> · אספו את בונוס הבית והגיעו לבית המואר. כל מסירה מעניקה 2 נקודות. זמן הסבב וקיבולת החלוקה ניתנים לשדרוג. אין מכשולים ואין איבוד לבבות.</div>
   <div class="survival-rule"><strong>סיבוב הישרדות בכל 100 נקודות</strong> · ספירה לאחור של 3 שניות ואז 12 שניות של מכשולים בלבד בסיבוב הראשון, ועוד 4 שניות בכל סיבוב נוסף. בכל סיבוב המכשולים מהירים וצפופים יותר!</div>
   </div></details>
 </section>
@@ -341,7 +377,7 @@ body #stage.delivery-mode{background:radial-gradient(ellipse at 50% 85%,#186547,
     <div class="stat"><span>נקודות</span><b id="score">0</b></div>
     <div class="stat"><span>חיים</span><b id="life" aria-label="3 מתוך 3 לבבות">❤️❤️❤️</b></div>
     <div class="stat"><span>שיא אישי</span><b id="best">0</b></div>
-    <div class="stat"><span>קצב</span><b id="pace">1.0×</b></div>
+    <div class="stat"><span>קצב</span><b id="pace">1.0×</b></div><div class="stat coin-stat"><span>מטבעות</span><b id="gameCoins">—</b></div>
   </div>
   <div id="stage">
     <canvas id="game" width="480" height="620" aria-label="זירת איסוף מצרכים"></canvas>
@@ -451,9 +487,10 @@ function drawModePreviews(){
  }
 }
 function repaintRules(){
- for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet'],['ruleSlow','powerSlow'],['ruleSterile','powerSterile']]){
+ for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet'],['ruleSlow','powerSlow'],['ruleSterile','powerSterile'],['ruleCoins','coins'],['ruleDelivery','delivery']]){
   const cv=document.getElementById(element);if(!cv)continue;const ctx=cv.getContext('2d');ctx.clearRect(0,0,64,64);paintIcon(ctx,icon,0,0,64);
  }
+ repaintMarket()
 }
 function loadAtlas(force=false){
  if(atlasReady||typeof Image!=='function'||(atlasImage&&!atlasFailed&&!force))return;
@@ -488,11 +525,11 @@ const itemColors={
  coat:'#86db96',blanket:'#ce8dff',towel:'#5de5e6',toothbrush:'#8ed5ff',backpack:'#ffa553',parcel:'#eec08a'
 };
 const classicItemColors={can:'#ff8585',soap:'#a0e5ed',salt:'#d0e6ff',sugar:'#f0ddfb',shirt:'#91ccfa',coat:'#9dd2aa',blanket:'#c8b0ef',towel:'#99e2e1',socks:'#96cfff',backpack:'#f2c37f',cereal:'#ffd375'};
-const bonusColors={powerWide:'#ffcb43',powerClear:'#ffda58',powerShield:'#39e6ff',powerSlow:'#b785ff',powerMagnet:'#cf65ff',powerSterile:'#54f8c6',kindness:'#37cfff'};
+const bonusColors={coins:'#ffd36a',delivery:'#92ffbd',powerWide:'#ffcb43',powerClear:'#ffda58',powerShield:'#39e6ff',powerSlow:'#b785ff',powerMagnet:'#cf65ff',powerSterile:'#54f8c6',kindness:'#37cfff'};
 const classicBonusColors={powerWide:'#91c8ff',powerSlow:'#7fc9ff',kindness:'#7af3a5'};
 function itemVisualColor(id,kind='food',mode=displayMode){
  if(kind==='obstacle')return '#ff526a';
- if(kind==='power'||kind==='kindness')return (mode==='2d'&&classicBonusColors[id])||bonusColors[id]||'#a8ddff';
+ if(kind==='power'||kind==='kindness'||kind==='coins'||kind==='delivery')return (mode==='2d'&&classicBonusColors[id])||bonusColors[id]||'#a8ddff';
  return (mode==='2d'&&classicItemColors[id])||itemColors[id]||'#ffdc85';
 }
 function rgbaHex(hex,alpha){
@@ -508,7 +545,7 @@ function spark4(cx,cy,r,color,alpha=1){
  g.save();g.globalAlpha=alpha;g.fillStyle=color;g.beginPath();g.moveTo(cx,cy-r);g.lineTo(cx+r*.22,cy-r*.22);g.lineTo(cx+r,cy);g.lineTo(cx+r*.22,cy+r*.22);g.lineTo(cx,cy+r);g.lineTo(cx-r*.22,cy+r*.22);g.lineTo(cx-r,cy);g.lineTo(cx-r*.22,cy-r*.22);g.closePath();g.fill();g.restore();
 }
 function drawFallingAura(a){
- const special=a.kind==='kindness'||a.kind==='power',danger=a.kind==='obstacle',id=a.t?.[0];
+ const special=['kindness','power','coins','delivery'].includes(a.kind),danger=a.kind==='obstacle',id=a.t?.[0];
  if(displayMode==='2d'&&!special&&!danger)return;
  const color=itemVisualColor(id,a.kind),cx=a.x,cy=a.y-28;
  const clock=reduceFX?0:elapsed*4+cx*.013, pulse=.87+.13*Math.sin(clock), r=special?63:danger?53:45;
@@ -530,9 +567,9 @@ function drawFallingAura(a){
 }
 function shieldShape(){
  const wide=activePower('powerWide'),three=displayMode==='3d'&&atlasReady;
- if(!three)return {cx:x-(wide?30:20),cy:H-94,rx:wide?108:76,ry:wide?73:63};
+ if(!three)return {cx:x-(wide?30:20),cy:H-94,rx:(wide?108:76)*currentCart().size,ry:(wide?73:63)*currentCart().size};
  const facing=x<W*.20?-1:x>W*.80?1:travelFacing;
- const w=218*(wide?1.42:1)*(reduceFX?1:1+cartPulse*.10),h=w*2/3,bob=!reduceFX&&dir?Math.sin(elapsed*19)*2.6:0;
+ const w=218*currentCart().size*(wide?1.42:1)*(reduceFX?1:1+cartPulse*.10),h=w*2/3,bob=!reduceFX&&dir?Math.sin(elapsed*19)*2.6:0;
  return {cx:x-facing*w*.18,cy:H-34+bob-h*.51,rx:w*.53+8,ry:h*.56+9};
 }
 function shieldArc(s,start,end,color,width,alpha=1,scale=1){
@@ -611,7 +648,7 @@ function drawSterileMat(){
  g.fillStyle='#caffea';g.font='bold 12px Arial';g.fillText('שטח סטרילי • אספו מהרצפה',W/2,H-111);g.restore()
 }
 function drawDeluxePlayer(){
- const size=(activePower('powerWide')?1.42:1)*survivalCartScale(), pulse=reduceFX?1:1+cartPulse*.10;
+ const size=(activePower('powerWide')?1.42:1)*survivalCartScale()*currentCart().size, pulse=reduceFX?1:1+cartPulse*.10;
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  // Cart opening centered on the original x collision coordinate. The volunteer
  // extends behind the basket; the illustrated basket is not a new hitbox.
@@ -626,8 +663,8 @@ function drawDeluxePlayer(){
  if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;
  g.translate(x+shake,bottom+bob);g.scale(facing,1);
  const girl=chosenCharacter==='girl';
- if(girl?girlHeroReady:heroReady)drawAnimatedHero(girl?girlHeroImage:heroImage,width,height);
- else {g.scale(survivalCartScale(),survivalCartScale());paintIconClassic(g,girl?'cartGirl':'cart',-100,-132,150);}
+ if(girl?girlHeroReady:heroReady)drawAnimatedHero(skinnedHero(girl?girlHeroImage:heroImage,currentCart().id),width,height);
+ else {g.scale(survivalCartScale()*currentCart().size,survivalCartScale()*currentCart().size);paintIconClassic(g,girl?'cartGirl':'cart',-100,-132,150);}
  g.restore();
 }
 function deluxeHUD(){
@@ -752,9 +789,22 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   line('M32 24 V39 M24.5 31.5 H39.5','#fff',4.7);highlight('M15 22 Q17 16 22 17');break;
  case 'parcel':
   p('M7 18 L32 7 L57 18 V47 L32 58 L7 47Z','#d7a064');p('M7 18 L32 29 L57 18 L32 7Z','#f6d29a');p('M32 29 L57 18 V47 L32 58Z','#c0874f');line('M32 29 V58','#976239',2);p('M20 12 L45 23 V35 L38 38 V27 L13 16Z','#fff1d1',null);break;
+ case 'coins':{
+  p('M23 5 H41 L38 15 Q53 24 55 44 Q56 57 44 59 H20 Q8 57 9 44 Q12 24 26 15Z','#c9923c','#714b24',2.3);
+  p('M21 5 H43 L38 16 H26Z','#f7d079','#8c5e22',2.5);line('M25 17 H39','#6f4524',3.4);
+  ell(32,38,12,12,'#ffe384','#a86518',2);ell(32,38,8,8,'#f8bb38','#f8e69d',1.1);line('M32 32 V44','#98601b',2.7);
+  ell(49,51,9,7,'#ffc541','#94621b',1.9);ell(15,53,8,6,'#ffda69','#a87320',1.7);highlight('M17 34 Q18 27 23 24');break;
+ }
+ case 'delivery':{
+  rr(10,25,44,29,4,'#a6eac6','#295c5c',2);
+  p('M6 26 L32 7 L58 26 L52 30 L32 16 L12 30Z','#44c58a','#255c57',2);
+  rr(27,33,12,21,2,'#327e7a','#1d4c56',1.8);rr(14,32,9,9,1,'#fff0ae',null);rr(42,32,9,9,1,'#fff0ae',null);
+  p('M32 43 L44 38 L57 43 V57 L43 62 L32 57Z','#f9d697','#73522e',1.7);
+  p('M32 43 L44 49 L57 43 L44 38Z','#fff0cd','#73522e',1.4);line('M44 49 V62 M39 40 L51 46 V52','#b48754',1.7);break;
+ }
  case 'cartGirl':
  case 'cart':{
-  const girl=id==='cartGirl';
+  const girl=id==='cartGirl',cart=ctx===g&&phase!=='home'?currentCart():ECONOMY.carts.classic;
   if(girl)p('M11 7 Q1 8 3 21 Q6 26 10 19 L15 11Z','#5d382a','#33263a',1.4);
   // Hair, warm face and small smile. The two volunteers share the same uniform.
   ell(15,13,8,9,'#f7c28d','#33263a',1.6);
@@ -769,12 +819,12 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   ctx.save();ctx.translate(swing,-liftA);p('M0 52 L7 51 L10 55 Q6 59 0 56Z','#edf3fc','#263c66',1.4);ctx.restore();
   ctx.save();ctx.translate(-swing,-liftB);p('M19 52 L25 52 L29 55 Q26 59 19 57Z','#edf3fc','#263c66',1.4);ctx.restore();
   line('M20 26 Q23 32 31 27','#f6be89',4.8);
-  line('M30 25 H36','#ffca3d',3.5);
-  line('M31 25 L36 48 H58','#2555ab',5);
+  line('M30 25 H36',cart.trim,3.5);
+  line('M31 25 L36 48 H58',cart.body,5);
   p('M40 30 L46 25 L53 29 L49 35Z','#dcab68','#916433',1.1);
   rr(51,23,6,13,2,'#efb63d','#8d651d',1.2);
-  p('M33 31 H63 L58 47 H38Z','#124bbd','#071f62',1.8);
-  line('M33 31 H63 M38 47 H58','#ffc63b',3.4);
+  p(cart.id==='swift'?'M33 33 L63 30 L57 47 H38Z':cart.id==='cargo'?'M33 29 H63 L59 47 H37Z':'M33 31 H63 L58 47 H38Z',cart.body,'#071f62',1.8);
+  line('M33 31 H63 M38 47 H58',cart.trim,3.4);if(cart.id==='cargo')line('M35 33 H61',cart.trim,1.4);if(cart.id==='swift')line('M36 44 L40 40 M55 43 L60 39',cart.trim,1.8);if(cart.id==='gold')line('M37 33 Q48 28 59 33 M40 45 Q49 49 57 45',cart.trim,1.4);
   // Use the original white organization emblem; retain a vector fallback until it loads.
   const crest=document.querySelector?.('.deluxe-brand img');
   if(crest?.complete&&crest.naturalWidth>0)ctx.drawImage(crest,38,34,22,11);
@@ -784,7 +834,7 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
    line('M48 38 L50 40','#2252a8',1);
   }
   ell(40,53,5.5,5.5,'#162c56','#6891ca',1.4);ell(56,53,5.5,5.5,'#162c56','#6891ca',1.4);
-  ell(40,53,2.7,2.7,'#ffcc42','#a67713',1);ell(56,53,2.7,2.7,'#ffcc42','#a67713',1);
+  ell(40,53,2.7,2.7,cart.trim,'#a67713',1);ell(56,53,2.7,2.7,cart.trim,'#a67713',1);
   if(animated){for(const cx of [40,56]){ctx.save();ctx.translate(cx,53);ctx.rotate(wheelPhase);for(let i=0;i<4;i++){line('M0 -2.1 V-4.8',i===0?'#fff1bf':'#9cb9e8',i===0?1.6:1.05);ctx.rotate(Math.PI/2)}ctx.restore()}}break;
  }
  default:
@@ -906,6 +956,173 @@ const powerList=[
  {id:'powerSterile',label:'שטח סטרילי',duration:8,color:'#a1ead3',message:'שטח סטרילי! אספו מהרצפה בלי לאבד לב על פספוס'}
 ];
 const powers=Object.fromEntries(powerList.map(p=>[p.id,0]));
+const ECONOMY_CATALOG={"max":5,"powerCosts":[12,24,42,65],"cartCosts":[18,32,50,75],"powers":{"powerWide":{"label":"עגלה גדולה","base":7,"step":1.5},"powerSlow":{"label":"האטת זמן","base":6,"step":1.5},"powerClear":{"label":"ניקוי מכשולים","base":5,"step":1.25},"powerShield":{"label":"מגן","base":6,"step":1.5},"powerMagnet":{"label":"מגנט","base":1,"step":0.5},"powerSterile":{"label":"שטח סטרילי","base":8,"step":2},"delivery":{"label":"חלוקת חסד","base":12,"step":2}},"carts":{"classic":{"label":"העגלה הקלאסית","desc":"העגלה המקורית של סח״י","price":0,"size":1,"speed":1,"capacity":5,"color":"#3289ff","body":"#124bbd","trim":"#ffc63b"},"swift":{"label":"שליח זריז","desc":"קטנה וזריזה במיוחד","price":45,"size":0.9,"speed":1.15,"capacity":4,"color":"#42e5d6","body":"#087f83","trim":"#9dfff1"},"cargo":{"label":"לב רחב","desc":"גדולה, עם קיבולת מוגברת","price":70,"size":1.15,"speed":0.97,"capacity":7,"color":"#bc9bff","body":"#6332ad","trim":"#e0c5ff"},"gold":{"label":"אלופת החסד","desc":"עגלה מוזהבת ומאוזנת","price":110,"size":1.06,"speed":1.09,"capacity":6,"color":"#ffd571","body":"#be8a27","trim":"#ffe8a1"}}};
+// Economy state is server-owned; the snapshot used by each match never changes mid-round.
+const defaultEconomy=()=>({coins:0,power_levels:{},owned_carts:['classic'],cart_levels:{},selected_cart:'classic',revision:0});
+let economyState=defaultEconomy(),economyOwner='',economyToken='',economyReady=false,marketBusy=false,marketTab='upgrades',matchLoadout=defaultEconomy(),coinSyncing=false,matchCoins=0;
+let ECONOMY=ECONOMY_CATALOG;
+const statLabels={size:'גודל',speed:'מהירות',capacity:'קיבולת'};
+const validLevel=n=>Math.max(1,Math.min(ECONOMY.max,Math.floor(Number(n)||1)));
+const powerLevel=(id,state=economyState)=>validLevel(state.power_levels?.[id]);
+const cartLevel=(id,stat,state=economyState)=>validLevel(state.cart_levels?.[id]?.[stat]);
+function durationFor(id,state=matchLoadout){const p=ECONOMY.powers[id];return p?p.base+(powerLevel(id,state)-1)*p.step:0}
+const secondsLabel=n=>Number(n.toFixed(2)).toString();
+function cartStats(id=matchLoadout.selected_cart,state=matchLoadout){
+ const cart=ECONOMY.carts[id]||ECONOMY.carts.classic;
+ return {...cart,id, size:cart.size+(cartLevel(id,'size',state)-1)*.035,
+  speed:cart.speed+(cartLevel(id,'speed',state)-1)*.035,capacity:cart.capacity+cartLevel(id,'capacity',state)-1}
+}
+function currentCart(){return cartStats(matchLoadout.selected_cart,matchLoadout)}
+function stateFor(raw){
+ if(!raw||!Number.isSafeInteger(raw.coins)||raw.coins<0)return null;
+ const owned=['classic',...Object.keys(ECONOMY.carts).filter(k=>k!=='classic'&&Array.isArray(raw.owned_carts)&&raw.owned_carts.includes(k))];
+ const powers={},carts={};for(const id of Object.keys(ECONOMY.powers))powers[id]=validLevel(raw.power_levels?.[id]);
+ for(const id of owned){carts[id]={};for(const stat of Object.keys(statLabels))carts[id][stat]=validLevel(raw.cart_levels?.[id]?.[stat])}
+ return {coins:raw.coins,power_levels:powers,owned_carts:owned,cart_levels:carts,selected_cart:owned.includes(raw.selected_cart)?raw.selected_cart:'classic',revision:Number.isSafeInteger(raw.revision)?raw.revision:0}
+}
+function setEconomy(name,token,data){
+ const state=stateFor(data);if(!state)return false;
+ if(economyOwner===name&&economyToken===token&&economyReady&&state.revision<economyState.revision)return true;
+ economyOwner=name;economyToken=token;economyState=state;economyReady=true;renderMarket();return true
+}
+function marketNotice(message=''){$('marketNotice').textContent=message;$('marketNotice').hidden=!message}
+function setLevelBars(prefix,level){for(let i=1;i<=ECONOMY.max;i++)$(prefix+'-segment-'+i).className=i<=level?'level-segment filled':'level-segment'}
+function showMarketTab(tab){
+ marketTab=tab;$('upgradePanel').hidden=tab!=='upgrades';$('cartPanel').hidden=tab!=='carts';
+ $('marketUpgrades').setAttribute('aria-pressed',String(tab==='upgrades'));$('marketCarts').setAttribute('aria-pressed',String(tab==='carts'));
+}
+function renderCoinBalance(){
+ const balance=economyReady?String(economyState.coins):'—';
+ $('walletBalance').textContent=balance;$('gameCoins').textContent=balance
+}
+function renderMarket(){
+ renderCoinBalance();
+ $('marketOwner').textContent=economyReady?'הארנק של '+economyOwner:'התחילו משחק עם הכינוי שלכם כדי לפתוח את הארנק';
+ const available=economyReady&&phase==='home'&&!marketBusy;
+ for(const [id,p] of Object.entries(ECONOMY.powers)){
+  const level=powerLevel(id),max=level>=ECONOMY.max,price=ECONOMY.powerCosts[level-1];
+  $('level-'+id).textContent=max?'MAX':'רמה '+level;
+  setLevelBars('upgrade-'+id,level);
+  $('duration-'+id).textContent=secondsLabel(durationFor(id,economyState))+' שנ׳'+(max?'':' ← '+secondsLabel(durationFor(id,economyState)+p.step)+' שנ׳');
+  const btn=$('buy-'+id);btn.textContent=max?'✓ MAX':price+' מטבעות';btn.disabled=!available||max||economyState.coins<price;
+ }
+ for(const [id,cart] of Object.entries(ECONOMY.carts)){
+  const owned=economyState.owned_carts.includes(id),selected=economyState.selected_cart===id,stats=cartStats(id,economyState);
+  $('shop-card-'+id).className='shop-card'+(selected?' selected':'');
+  $('cart-size-'+id).textContent=secondsLabel(stats.size*100)+'%';$('cart-speed-'+id).textContent=secondsLabel(stats.speed*100)+'%';$('cart-capacity-'+id).textContent=stats.capacity;
+  const btn=$('cart-buy-'+id);btn.textContent=selected?'✓ העגלה שלך':owned?'בחרו עגלה':cart.price+' מטבעות';btn.disabled=!available||selected||(!owned&&economyState.coins<cart.price);
+ }
+ const selected=economyState.selected_cart,stats=cartStats(selected,economyState);
+ $('cartUpgradeTitle').textContent='שדרוג '+stats.label;
+ for(const stat of Object.keys(statLabels)){
+  const level=cartLevel(selected,stat),max=level>=ECONOMY.max,price=ECONOMY.cartCosts[level-1];
+  $('cart-level-'+stat).textContent=max?'MAX':'רמה '+level;
+  $('stat-value-'+stat).textContent=stat==='capacity'?stats.capacity+' בתים':secondsLabel(stats[stat]*100)+'%';
+  setLevelBars('cart-'+stat,level);
+  const btn=$('cart-upgrade-'+stat);btn.textContent=max?'✓ MAX':price+' מטבעות';btn.disabled=!available||max||economyState.coins<price;
+ }
+}
+async function economyRequest(name,token,action,details={}){
+ const r=await fetch('/api/economy',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({name,device_token:token,action,...details})});
+ const data=await r.json();if(!r.ok||!data.ok){const err=Error(data.error||'unavailable');err.state=data.economy;err.status=r.status;throw err}return data
+}
+const marketErrors={insufficient_coins:'אין מספיק מטבעות',level_changed:'הרמה השתנתה, נסו שוב',max_level:'כבר הגעתם לרמה המרבית',cart_locked:'יש לרכוש את העגלה לפני השדרוג',nickname_not_owned:'התחברו עם הכינוי שלכם'};
+async function loadMarket(){
+ let name='',token='';try{name=localStorage.sahiNicknameV2||'';token=localStorage.sahiDeviceKeyV2||''}catch(e){}
+ if(!name||!/^[0-9a-f]{64}$/.test(token)){renderMarket();return}
+ try{
+  const data=await economyRequest(name,token,'read');
+  if(phase==='home'&&localStorage.sahiNicknameV2===name){setEconomy(name,token,data.economy);marketNotice();flushCoinClaims()}
+ }catch(err){if(phase==='home'&&!economyReady)marketNotice(err.status===403?'התחילו משחק כדי לפתוח ארנק חדש':'הארנק אינו זמין כרגע. נסו שוב בהמשך.')}
+}
+async function marketAction(action,details){
+ if(phase!=='home'||registering||!economyReady||marketBusy)return;
+ const name=economyOwner,token=economyToken;marketBusy=true;renderMarket();marketNotice('שומר…');
+ try{const data=await economyRequest(name,token,action,details);if(economyOwner===name&&economyToken===token){setEconomy(name,token,data.economy);marketNotice(action==='equip_cart'?'העגלה נבחרה!':'✓ השדרוג או הרכישה נשמרו')}}
+ catch(err){if(err.state&&economyOwner===name&&economyToken===token)setEconomy(name,token,err.state);marketNotice(marketErrors[err.message]||'לא הצלחנו לשמור. נסו שוב.')}
+ finally{marketBusy=false;renderMarket()}
+}
+const claimStorageKey=name=>'sahiPendingCoinsV1:'+encodeURIComponent(name.trim().toLowerCase());
+function readClaims(name){try{const q=JSON.parse(localStorage[claimStorageKey(name)]||'[]');return Array.isArray(q)?q.filter(v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{12,100}$/.test(v)):[]}catch(e){return []}}
+function writeClaims(name,claims){try{localStorage[claimStorageKey(name)]=JSON.stringify(claims)}catch(e){}}
+let claimCounter=0;
+function collectCoinBag(){
+ if(!economyReady||!economyOwner){showNotice('הארנק אינו זמין כרגע','warn',1.5);return}
+ const name=economyOwner,id="bag_claim_"+(typeof crypto.randomUUID==='function'?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'-'+(++claimCounter);
+ const claims=readClaims(name);claims.push(id);writeClaims(name,claims);
+ emitFX('power',x,H-125,'שק מטבעות!','#ffda70','coins');haptic('power');playEffect('kindness');
+ flushCoinClaims();
+}
+async function flushCoinClaims(){
+ if(coinSyncing||!economyReady||!economyOwner)return;
+ const name=economyOwner,token=economyToken;coinSyncing=true;
+ try{
+  while(economyOwner===name&&economyToken===token){
+   const claims=readClaims(name);if(!claims.length)break;
+   const id=claims[0];
+   try{
+    const data=await economyRequest(name,token,'claim',{claim_id:id});
+    writeClaims(name,readClaims(name).filter(v=>v!==id));
+    if(economyOwner===name&&economyToken===token){
+     setEconomy(name,token,data.economy);
+     if(!data.duplicate&&phase==='playing'){matchCoins+=data.awarded;emitFX('kindness',x,H-115,'+'+data.awarded+' מטבעות','#ffd86a','coins');showNotice('+'+data.awarded+' מטבעות!','good',1.2)}
+    }
+   }catch(err){
+    if(err.status===400){writeClaims(name,readClaims(name).filter(v=>v!==id));continue}
+    if(phase==='home')marketNotice('מטבעות ממתינים לסנכרון.');else if(phase==='playing')showNotice('המטבעות יסתנכרנו כשהחיבור יחזור','power',1.5);
+    break
+   }
+  }
+ }finally{coinSyncing=false}
+}
+function initializeMarket(){
+ $('marketUpgrades').onclick=()=>showMarketTab('upgrades');$('marketCarts').onclick=()=>showMarketTab('carts');
+ for(const id of Object.keys(ECONOMY.powers))$('buy-'+id).onclick=()=>marketAction('upgrade_power',{item:id,expected_level:powerLevel(id)});
+ for(const id of Object.keys(ECONOMY.carts))$('cart-buy-'+id).onclick=()=>marketAction(economyState.owned_carts.includes(id)?'equip_cart':'buy_cart',{item:id});
+ for(const stat of Object.keys(statLabels))$('cart-upgrade-'+stat).onclick=()=>marketAction('upgrade_cart',{item:economyState.selected_cart,stat,expected_level:cartLevel(economyState.selected_cart,stat)});
+ window.addEventListener('online',()=>{if(phase==='home')loadMarket();else flushCoinClaims()});
+ showMarketTab('upgrades');renderMarket();repaintMarket();loadMarket();
+}
+// Distinct, compact illustrated cart silhouettes for the store.
+function paintShopCart(ctx,id){
+ const t=ECONOMY.carts[id];ctx.clearRect(0,0,180,116);ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ const shape=(d,fill,stroke,w=3)=>{const p=new Path2D(d);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(stroke){ctx.lineWidth=w;ctx.strokeStyle=stroke;ctx.stroke(p)}};
+ const ell=(x,y,rx,ry,color,stroke=null)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.lineWidth=3;ctx.strokeStyle=stroke;ctx.stroke()}};
+ ell(93,102,70,8,'#0006');const top=id==='cargo'?20:id==='swift'?42:31;
+ shape('M18 21 H34 L49 87 H149',null,t.trim,7);
+ shape('M41 '+top+' L166 '+(top+3)+' L151 79 L52 79 Z',t.body,t.trim,3.5);
+ if(id==='cargo'){shape('M43 34 H164 M49 48 H160',null,t.trim,2.5);shape('M101 24 V76',null,t.trim,2)}
+ if(id==='swift'){shape('M49 63 L74 48 L60 69 L87 55',null,t.trim,3)}
+ if(id==='gold'){shape('M53 38 Q101 18 157 40 M57 73 Q100 89 149 70',null,t.trim,2.5)}
+ shape('M48 '+(top+1)+' H164 M52 79 H151',null,t.trim,5);
+ const crest=document.querySelector?.('.deluxe-brand img');if(crest?.complete&&crest.naturalWidth>0)ctx.drawImage(crest,78,top+9,59,42);
+ else{shape('M102 42 L116 47 V61 L102 72 L88 61 V47Z','#fff3', '#fff',2);shape('M92 52 L98 58 L111 49',null,'#fff',2.6)}
+ for(const cx of [63,143]){ell(cx,93,13,13,'#162c51',t.color);ell(cx,93,6.5,6.5,t.trim,'#11244a');}
+ ctx.restore()
+}
+function repaintMarket(){
+ for(const id of Object.keys(ECONOMY.powers)){const cv=$('upgrade-icon-'+id),ctx=cv.getContext?.('2d');if(ctx){ctx.clearRect(0,0,80,80);paintIcon(ctx,id,0,0,80)}}
+ for(const id of Object.keys(ECONOMY.carts)){const ctx=$('shop-icon-'+id).getContext?.('2d');if(ctx)paintShopCart(ctx,id)}
+}
+const heroSkinCache=new WeakMap();
+function skinnedHero(img,id){
+ if(!img||id==='classic')return img;
+ try{
+  let cache=heroSkinCache.get(img);if(!cache){cache={};heroSkinCache.set(img,cache)}if(cache[id])return cache[id];
+  const cv=document.createElement('canvas');cv.width=768;cv.height=512;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,768,512);
+  const frame=ctx.getImageData(0,0,768,512),d=frame.data;
+  // The character is left of the chassis. Recolor only saturated blue cart paint,
+  // preserving gold metal, white Sahi emblem, skin, cloth and the original shadows.
+  for(let yy=0;yy<512;yy++)for(let xx=320;xx<768;xx++){
+   const i=(yy*768+xx)*4,r=d[i],g=d[i+1],b=d[i+2];if(!d[i+3]||b<35||b<r*1.22||b<g*1.12)continue;
+   if(id==='swift'){d[i]=Math.min(255,r*.69+b*.09);d[i+1]=Math.min(255,g*.57+b*.70);d[i+2]=Math.min(255,b*.78+g*.11)}
+   else if(id==='cargo'){d[i]=Math.min(255,r*.62+b*.43);d[i+1]=Math.min(255,g*.7);d[i+2]=Math.min(255,b*.98+r*.12)}
+   else{d[i]=Math.min(255,b*.93+r*.46);d[i+1]=Math.min(255,b*.63+g*.54);d[i+2]=Math.min(255,b*.24+r*.43)}
+  }
+  ctx.putImageData(frame,0,0);cache[id]=cv;return cv
+ }catch(e){return img}
+}
+
 const STERILE_GROUND_DURATION=4;
 // Short, lightweight effects; cap the count even during dense survival waves.
 const reduceFX=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches||false;
@@ -1083,21 +1300,20 @@ function drawFX(){
 
 let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
-let delivery=null,deliveryQueue=[],lastDeliveryMilestone=0,matchDeliveries=0;
-const DELIVERY_DURATION=12,DELIVERY_GOAL=5,DELIVERY_POINTS=2,DELIVERY_HOLD=.45;
-// Temporary early access to the first delivery round for playtesting.
-const FIRST_DELIVERY_SCORE=20;
+let delivery=null,deliveryQueue=[],matchDeliveries=0;
+const DELIVERY_POINTS=2,DELIVERY_HOLD=.45;
+const bonusOrder=['kindness','coins','power','delivery','kindness','power','coins','power','kindness','power','delivery','kindness','power','coins','kindness','power'];
 const deliveryLanes=[84,240,396];
 const specialActive=()=>!!(wave||delivery);
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=3,BASE_SPEED=225;
 const BASE_CART_SPEED=480,MAX_CART_SPEED=1100;
 const waveDuration=level=>WAVE_BASE_DURATION+WAVE_EXTRA_DURATION*(level-1);
 const waveLanes=[52,146,240,334,428];
-function resetWaves(){wave=null;waveQueue=[];lastWaveMilestone=0;delivery=null;deliveryQueue=[];lastDeliveryMilestone=0;updateWaveStatus()}
+function resetWaves(){wave=null;waveQueue=[];lastWaveMilestone=0;delivery=null;deliveryQueue=[];updateWaveStatus()}
 function queueWave(milestone){
  if(milestone>lastWaveMilestone){lastWaveMilestone=milestone;waveQueue.push(milestone)}
 }
-function queueDelivery(milestone){if(milestone>lastDeliveryMilestone){lastDeliveryMilestone=milestone;deliveryQueue.push(milestone)}}
+function queueDelivery(){if(!delivery&&deliveryQueue.length===0)deliveryQueue.push(score)}
 function updateWaveStatus(){
  const el=$('waveStatus'),countdown=$('waveCountdown'),stage=$('stage'),round=wave||delivery;
  if(wave)stage.classList.add('wave-mode');else stage.classList.remove('wave-mode');
@@ -1112,7 +1328,7 @@ function updateWaveStatus(){
  }
  el.hidden=round.intro>0;
  const label=wave?'סיבוב הישרדות · '+wave.milestone+' נק׳ | '+Math.ceil(wave.remaining)+' שנ׳':
-  'חלוקת חסד · '+delivery.delivered+'/'+DELIVERY_GOAL+' בתים · '+Math.ceil(delivery.remaining)+' שנ׳';
+  'חלוקת חסד · '+delivery.delivered+'/'+delivery.goal+' בתים · '+Math.ceil(delivery.remaining)+' שנ׳';
  if(el.textContent!==label)el.textContent=label;
  el.className=delivery?'delivery-status':'survival-status'
 }
@@ -1128,7 +1344,7 @@ function chooseDeliveryLane(exclude){
 function startDelivery(){
  if(specialActive()||!deliveryQueue.length||phase!=='playing')return false;
  const milestone=deliveryQueue.shift();
- delivery={milestone,intro:WAVE_INTRO,remaining:DELIVERY_DURATION,delivered:0,target:chooseDeliveryLane(Math.round((x-84)/156)),hold:0};
+ delivery={milestone,intro:WAVE_INTRO,remaining:durationFor('delivery'),goal:currentCart().capacity,delivered:0,target:chooseDeliveryLane(Math.round((x-84)/156)),hold:0};
  items=[];flights=[];spawn=0;resetFX();haptic('deliveryStart');updatePowerStatus();updateWaveStatus();updatePace();return true
 }
 function finishDelivery(){
@@ -1151,7 +1367,7 @@ function tickDelivery(dt){
   if(score>best){best=score;try{localStorage.sahiBestV2=best}catch(e){}}
   awardProgress({high:score});addMilestones(prior);hud();
   emitFX('kindness',targetX,H-164,'+'+DELIVERY_POINTS,'#92ffd1','parcel');haptic('delivery');playEffect('kindness');
-  if(delivery.delivered>=DELIVERY_GOAL){finishDelivery();return}
+  if(delivery.delivered>=delivery.goal){finishDelivery();return}
   delivery.target=chooseDeliveryLane(delivery.target);delivery.hold=0
  }
  updateWaveStatus()
@@ -1228,7 +1444,7 @@ function tickWave(dt){
 // Drop plans are composed in balanced batches of 20; no adjacent obstacles.
 function makeDropPlan(seconds,rng=Math.random){
  const plan=Array(20).fill('food');
- for(const i of [4,10,16])plan[i]='bonus';
+ for(const i of [4,6,10,16])plan[i]='bonus';
  const groups=[[2,3],[7,8],[12,13],[17,18]];
  const obstacleCount=seconds<30?3:seconds<60?4:5;
  const omit=obstacleCount===3?Math.floor(rng()*groups.length):-1;
@@ -1251,9 +1467,9 @@ function gameTempo(seconds,slow=false,points=score){
 // Keep horizontal response in step with falling speed. Slow-time remains a
 // real advantage: it slows items, not the cart. Both visual modes share this.
 function movementSpeed(){
- if(delivery)return BASE_CART_SPEED;
+ if(delivery)return BASE_CART_SPEED*currentCart().speed;
  const tempo=wave?waveTempo():gameTempo(elapsed,false);
- return Math.min(MAX_CART_SPEED,BASE_CART_SPEED+Math.max(0,tempo.speed-BASE_SPEED)*1.08);
+ return Math.min(MAX_CART_SPEED,BASE_CART_SPEED+Math.max(0,tempo.speed-BASE_SPEED)*1.08)*currentCart().speed;
 }
 function movementTap(base){return base*Math.min(1.8,movementSpeed()/BASE_CART_SPEED)}
 function updatePace(){
@@ -1280,16 +1496,16 @@ function updatePowerStatus(){
  for(const p of powerList){
   const chip=$('timer-'+p.id),left=powers[p.id];
   chip.hidden=left<=0;if(left<=0)continue;
-  const label=specialActive()?'Ⅱ '+Math.ceil(left)+' שנ׳':(p.duration===1?left.toFixed(1):Math.ceil(left))+' שנ׳';
+  const max=durationFor(p.id);const label=specialActive()?'Ⅱ '+Math.ceil(left)+' שנ׳':(max<=3?left.toFixed(1):Math.ceil(left))+' שנ׳';
   const counter=$('time-'+p.id);if(counter.textContent!==label)counter.textContent=label;
-  $('bar-'+p.id).setAttribute('value',String(Math.max(0,Math.min(p.duration,left))));
+  $('bar-'+p.id).setAttribute('max',String(max));$('bar-'+p.id).setAttribute('value',String(Math.max(0,Math.min(max,left))));
  }
 
 }
 // Slightly narrower during obstacle-only rounds; normal donation reach is unchanged.
 const SURVIVAL_CART_SCALE=.90;
 function survivalCartScale(){return wave?SURVIVAL_CART_SCALE:1}
-function catchRadius(){return (activePower('powerWide')?87:58)*survivalCartScale()}
+function catchRadius(){return (activePower('powerWide')?87:58)*survivalCartScale()*currentCart().size}
 function removeItem(a){const i=items.indexOf(a);if(i!==-1)items.splice(i,1);return i!==-1}
 function magnetCollect(){
  for(const a of items.slice()){
@@ -1299,7 +1515,7 @@ function magnetCollect(){
 }
 function activatePower(id){
  const p=powerList.find(v=>v.id===id);if(!p)return;
- powers[id]=p.duration;emitFX('power',x,H-135,p.label+'!',itemVisualColor(p.id,'power'),p.id);showNotice(p.message,'power',2.3);updatePowerStatus();
+ powers[id]=durationFor(id);emitFX('power',x,H-135,p.label+'!',itemVisualColor(p.id,'power'),p.id);showNotice(p.label+'! '+secondsLabel(powers[id])+' שניות'+(id==='powerWide'?' · ×2 נקודות':''),'power',2.3);updatePowerStatus();
  if(id==='powerClear'){for(const a of items)if(a.kind==='obstacle')emitFX('blocked',a.x,a.y,'','#ffe0a0');items=items.filter(a=>a.kind!=='obstacle')}
  if(id==='powerMagnet')magnetCollect();
 }
@@ -1334,7 +1550,7 @@ function showNotice(text,kind='warn',duration=3.1){
 function noticeTick(dt){if(noticeTimer<=0)return;noticeTimer-=dt;if(noticeTimer<=0){$('toast').hidden=true;noticeKind='';if(messageQueue.length){const n=messageQueue.shift();showNotice(n.text,n.kind,n.duration)}}}
 function resetNotice(){noticeTimer=0;noticeKind='';messageQueue=[];$('toast').hidden=true}
 function openHome(showBoard=false){
- phase='home';stopVibration();resetProgressionMatch();renderAchievements();resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;setSetupStep(1);window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
+ phase='home';stopVibration();resetProgressionMatch();renderAchievements();renderMarket();loadMarket();resetFX();stopSpeech();stopMusic(true);stopEffects();resetWaves();resetPowers();stopInput();resetNotice();$('play').hidden=true;$('home').hidden=false;document.body.classList.remove('in-game');$('player').disabled=false;setSetupStep(1);window.scrollTo(0,0);board();if(showBoard)requestAnimationFrame(()=>$('leaderboard').scrollIntoView({block:'start',behavior:'smooth'}))
 }
 function getDeviceToken(){
  let token=localStorage.sahiDeviceKeyV2;
@@ -1351,7 +1567,7 @@ function nameError(message){
  setSetupStep(1);const el=$('nameError');el.textContent=message;el.hidden=false;$('player').focus();
 }
 async function newMatch(){
- if(registering||(phase!=='home'&&phase!=='ended'))return;
+ if(registering||marketBusy||(phase!=='home'&&phase!=='ended'))return;
  if(!chosenCharacter){setSetupStep(2,true);return;}
  if(displayMode==='3d'&&!deluxeReady()){updateModeControls();loadAtlas(atlasFailed);loadHero(heroFailed);return;}
  const initialPhase=phase;
@@ -1362,13 +1578,13 @@ async function newMatch(){
  $('start').textContent='בודק כינוי…';$('again').textContent='בודק כינוי…';$('nameError').hidden=true;
  // Unlock audio during the actual click before waiting for the database.
  audioUnlock();
- let result=null,message='';
+ let result=null,message='',walletData=null;
  try{
   const r=await fetch('/api/players',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,device_token:deviceToken}),cache:'no-store'});
   if(r.status===409)message='השם הזה כבר תפוס. בחרו שם או כינוי אחר.';
   else if(r.status===400)message='הכינוי אינו תקין. יש להזין 1–24 תווים.';
   else if(!r.ok)message='בדיקת הכינוי לא זמינה כרגע. נסו שוב בעוד רגע.';
-  else{const data=await r.json();if(data.ok&&typeof data.name==='string')result=data.name;else message='בדיקת הכינוי נכשלה. נסו שוב.'}
+  else{const data=await r.json();if(data.ok&&typeof data.name==='string'){result=data.name;walletData=data.economy;}else message='בדיקת הכינוי נכשלה. נסו שוב.'}
  }catch(e){message='לא ניתן להתחבר לטבלת השיאים. בדקו את החיבור ונסו שוב.'}
  finally{
   registering=false;$('styleBack').disabled=false;$('style2d').disabled=false;$('style3d').disabled=false;$('start').disabled=false;$('again').disabled=false;$('player').disabled=false;
@@ -1377,12 +1593,14 @@ async function newMatch(){
  if(phase!==initialPhase)return;
  if(!result){nameError(message);return}
  playerName=result;loadAchievements(result);$('player').value=result;
+ if(!setEconomy(result,deviceToken,walletData)){economyReady=false;economyOwner=result;economyToken=deviceToken;economyState=defaultEconomy()}
+ matchLoadout=stateFor(economyState)||defaultEconomy();matchCoins=0;renderCoinBalance();flushCoinClaims();
  try{localStorage.sahiNicknameV2=playerName}catch(e){}
  resetFX();saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetProgressionMatch();resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('controls').hidden=false;$('gameHint').hidden=false;$('play').classList.remove('result-mode');$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
 }
 $('startForm').addEventListener('submit',e=>{e.preventDefault();advanceSetup()});
 $('player').addEventListener('input',()=>{$('nameError').hidden=true});
-$('again').onclick=newMatch;$('back').onclick=()=>openHome(true);$('endHome').onclick=()=>openHome();$('boardHome').onclick=()=>window.scrollTo(0,0);$('exit').onclick=()=>openHome();
+$('again').onclick=newMatch;$('back').onclick=()=>openHome(true);$('endHome').onclick=()=>openHome();$('exit').onclick=()=>openHome();
 function pause(){if(phase!=='playing')return;phase='paused';stopVibration();stopSpeech(true);stopMusic();stopEffects();stopInput();$('pauseOverlay').hidden=false;$('pause').disabled=true}
 function resume(){if(phase!=='paused')return;last=0;phase='playing';$('pauseOverlay').hidden=true;$('pause').disabled=false;audioUnlock();resumeSpeech()}
 $('pause').onclick=pause;$('resume').onclick=resume;
@@ -1421,35 +1639,39 @@ async function saveScore(){
  catch(e){if(matchID===payload.game_id){$('saveStatus').textContent='השמירה לא הצליחה. ';const retry=document.createElement('button');retry.textContent='נסו שוב';retry.onclick=()=>{saved=false;saveScore()};$('saveStatus').append(retry)}}
 }
 function finish(){
- phase='ended';$('controls').hidden=true;$('gameHint').hidden=true;$('play').classList.add('result-mode');$('matchProgress').textContent='תרומות: '+matchDonations+' · שיא קומבו: '+bestCombo+'×'+(matchDeliveries?' · חלוקות: '+matchDeliveries:'')+(matchUnlocks?' · הישגים חדשים: '+matchUnlocks:'');stopMusic(true);resetWaves();resetPowers();stopInput();resetNotice();$('result').textContent=score;$('pause').disabled=true;$('endOverlay').hidden=false;saveScore()
+ phase='ended';$('controls').hidden=true;$('gameHint').hidden=true;$('play').classList.add('result-mode');$('matchProgress').textContent='תרומות: '+matchDonations+' · שיא קומבו: '+bestCombo+'×'+(matchCoins?' · מטבעות: +'+matchCoins:'')+(matchDeliveries?' · חלוקות: '+matchDeliveries:'')+(matchUnlocks?' · הישגים חדשים: '+matchUnlocks:'');stopMusic(true);resetWaves();resetPowers();stopInput();resetNotice();$('result').textContent=score;$('pause').disabled=true;$('endOverlay').hidden=false;saveScore()
 }
 function spawnItem(){
  spawnCount++;
  if(!dropPlan.length)dropPlan=makeDropPlan(elapsed);
  let kind=dropPlan.shift();
- if(kind==='bonus')kind=bonusCursor++%2===0?'kindness':'power';
+ if(kind==='bonus')kind=bonusOrder[bonusCursor++%bonusOrder.length];
  if(kind==='obstacle'&&activePower('powerClear'))kind='food';
  const pool=kind==='obstacle'?obstacles:foods;
  const p=kind==='power'?powerList[powerCursor++%powerList.length]:null;
- const t=kind==='kindness'?['kindness','מעשה חסד']:p?[p.id,p.label]:pool[Math.floor(Math.random()*pool.length)];
+ const t=kind==='kindness'?['kindness','מעשה חסד']:kind==='coins'?['coins','שק מטבעות']:kind==='delivery'?['delivery','חלוקת חסד']:p?[p.id,p.label]:pool[Math.floor(Math.random()*pool.length)];
  items.push({x:spawnX(kind),y:-30,kind,t});
 }
 function itemOutcome(kind,caught,currentLives,protectedLife=false,doubleDonation=false){
  if(kind==='kindness')return {lives:caught?Math.min(MAX_LIVES,currentLives+1):currentLives,points:caught&&currentLives===MAX_LIVES?5:0};
- if(kind==='power')return {lives:currentLives,points:0};
+ if(['power','coins','delivery'].includes(kind))return {lives:currentLives,points:0};
  if(kind==='food')return {lives:caught||protectedLife?currentLives:Math.max(0,currentLives-1),points:caught?(doubleDonation?2:1):0};
  return {lives:caught&&!protectedLife?Math.max(0,currentLives-1):currentLives,points:0};
 }
 function addMilestones(previousScore){
- if(previousScore<FIRST_DELIVERY_SCORE&&score>=FIRST_DELIVERY_SCORE)queueDelivery(FIRST_DELIVERY_SCORE);
  for(let i=Math.floor(previousScore/50)+1;i<=Math.floor(score/50);i++){
   const quote=milestones[(i-1)%milestones.length];
   emitFX('milestone',W/2,H*.30,i*50+' נקודות!');
   showNotice(quote,'milestone',Math.max(4,quote.length/12+1.5));
-  if(i%2===0)queueWave(i*50);else if(i>=7&&(i-7)%4===0)queueDelivery(i*50)
+  if(i%2===0)queueWave(i*50)
  }
 }
 function resolveItem(a,caught,withSound=true){
+ if(a.kind==='coins'||a.kind==='delivery'){
+  if(!caught){emitFX('expire',a.x,H-50);return}
+  if(a.kind==='coins'){collectCoinBag();return}
+  queueDelivery();haptic('power');playEffect('kindness');showNotice('חלוקת חסד!','good',1.6);startSpecialRound();return
+ }
  if(wave&&a.kind==='obstacle'&&caught){
   if(wave.hitCooldown>0){emitFX('dodge',a.x,a.y);return}
   wave.hitCooldown=.55; // No double life loss from overlapping obstacles in the same row.
@@ -1522,8 +1744,8 @@ function update(dt){
 function capsule(label,xx,yy,kind){
  g.font=displayMode==='3d'?(wave?'bold 11px Arial':'bold 13px Arial'):(wave?'bold 12px Arial':'bold 15px Arial');const maxWidth=wave?88:W-14,labelWidth=Math.min(maxWidth,g.measureText(label).width+(displayMode==='3d'?12:18));
  const center=clamp(xx,7+labelWidth/2,W-7-labelWidth/2);
- g.fillStyle=kind==='kindness'?'#1c583fef':kind==='obstacle'?'#6d313cef':kind==='power'?'#584383f5':'#132b4bea';
- g.beginPath();g.roundRect(center-labelWidth/2,yy-(displayMode==='3d'?14:17),labelWidth,displayMode==='3d'?19:24,8);g.fill();g.fillStyle=kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':kind==='power'?'#f1dfff':'#fff';g.fillText(label,center,yy,maxWidth-8);
+ g.fillStyle=kind==='coins'?'#715125ed':kind==='delivery'?'#1a553ceb':kind==='kindness'?'#1c583fef':kind==='obstacle'?'#6d313cef':kind==='power'?'#584383f5':'#132b4bea';
+ g.beginPath();g.roundRect(center-labelWidth/2,yy-(displayMode==='3d'?14:17),labelWidth,displayMode==='3d'?19:24,8);g.fill();g.fillStyle=kind==='coins'?'#ffdf8f':kind==='delivery'?'#baffd5':kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':kind==='power'?'#f1dfff':'#fff';g.fillText(label,center,yy,maxWidth-8);
 }
 function draw(){
  if(phase==='home')return;
@@ -1547,7 +1769,7 @@ function draw(){
  for(const a of groundItems){
   // Miniature item with a visible countdown bar; fades during its last half-second.
   g.save();g.globalAlpha=Math.min(1,.45+a.groundLeft);
-  if(a.kind==='kindness'||a.kind==='power')radialGlow(a.x,a.y-19,37,itemVisualColor(a.t?.[0],a.kind),.40);
+  if(['kindness','power','coins','delivery'].includes(a.kind))radialGlow(a.x,a.y-19,37,itemVisualColor(a.t?.[0],a.kind),.40);
   paintIcon(g,a.t[0],a.x-24,a.y-43,48);
   capsule(a.t[1],a.x,a.y+15,a.kind);
   const barX=clamp(a.x-22,3,W-47);g.fillStyle='#102c34';g.fillRect(barX,a.y+23,44,4);
@@ -1572,7 +1794,7 @@ function draw(){
  if(activePower('powerShield'))drawShieldBack();
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  const pulse=reduceFX?1:1+cartPulse*.12;
- if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse);if(wave){g.translate(0,40);g.scale(survivalCartScale(),survivalCartScale());g.translate(0,-40)}g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
+ if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*currentCart().size*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse*currentCart().size);if(wave){g.translate(0,40);g.scale(survivalCartScale(),survivalCartScale());g.translate(0,-40)}g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
  if(activePower('powerShield'))drawShieldFront();
  if(!(wave?.intro>0||delivery?.intro>0))drawFX();
 }
@@ -1582,6 +1804,7 @@ requestAnimationFrame(frame);
 initializeModes();
 initializeSetup();
 renderAchievements($('player').value);
+initializeMarket();
 </script>
 <script>
 (()=> {
