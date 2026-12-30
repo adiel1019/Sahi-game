@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1e40">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/app-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מרוץ החסד">
 <title>סח״י – מרוץ החסד</title>
 <style>
 :root{color-scheme:dark;--navy:#0d1e40;--panel:#1a3158;--ink:#f7f9ff;--muted:#b8c9e4;--gold:#ffd36a;--green:#8ce8ad;--stroke:#ffffff20}
@@ -56,6 +62,7 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
 @keyframes hud-good{0%{color:#fff;transform:scale(1)}35%{color:#b9ffd1;transform:scale(1.18);text-shadow:0 0 10px #79e7a8}100%{transform:scale(1)}}@keyframes hud-bad{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px);color:#ff939b}65%{transform:translateX(3px);color:#ff939b}}
 .fx-good{animation:hud-good .4s ease-out}.fx-bad{animation:hud-bad .38s ease-out}
 @media(prefers-reduced-motion:reduce){.fx-good,.fx-bad{animation:none}}
+#installGame{width:100%;margin-top:8px;color:#ffd36a;background:#20395e;border:1px solid #ffd36a66;min-height:48px}#installGuide{margin:10px 0 0;line-height:1.6;color:#dce9ff;font-size:14px}
 </style>
 </head>
 <body>
@@ -69,6 +76,8 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
     <p id="nameError" role="alert" hidden>יש להזין שם או כינוי כדי להתחיל.</p>
     <button id="start" class="primary" type="submit">▶ מתחילים לשחק</button>
     <button id="homeSound" class="sound-toggle" type="button">♪ סאונד</button>
+    <button id="installGame" class="secondary" type="button" aria-expanded="false" aria-controls="installGuide" hidden>＋ התקנת המשחק לטלפון</button>
+    <p id="installGuide" role="status" hidden></p>
   </form>
   <div class="rules" aria-label="כללי המשחק">
     <div class="rule"><canvas id="ruleFood" width="64" height="64" aria-hidden="true"></canvas><strong>אספו תרומות</strong><span class="small">מזון, בגדים וחפצים · +1</span></div>
@@ -787,6 +796,29 @@ requestAnimationFrame(frame);
 for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet'],['ruleSlow','powerSlow'],['ruleSterile','powerSterile']]){
  const cv=$(element);paintIcon(cv.getContext('2d'),icon,0,0,64);
 }
+</script>
+<script>
+(()=> {
+ const button=document.getElementById('installGame'), guide=document.getElementById('installGuide');
+ let deferred=null;
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const nativeShell=/SahiNative\//.test(navigator.userAgent);
+ function sync(){button.hidden=standalone()||nativeShell;if(button.hidden)guide.hidden=true;}
+ sync();
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;sync()});
+ addEventListener('appinstalled',()=>{deferred=null;button.hidden=true;guide.hidden=true});
+ matchMedia('(display-mode: standalone)').addEventListener?.('change',sync);
+ button.addEventListener('click',async()=>{
+  if(deferred){const prompt=deferred;deferred=null;try{await prompt.prompt();const result=await prompt.userChoice;if(result.outcome==='accepted'){button.hidden=true;guide.hidden=true;}return;}catch{}}
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+   guide.textContent='באייפון: פתחו את המשחק ב-Safari, לחצו על שיתוף, בחרו ״הוספה למסך הבית״, הפעילו ״פתיחה כיישום אינטרנט״ אם האפשרות מופיעה, ואז ״הוסף״.';
+  }else{
+   guide.textContent='פתחו את תפריט הדפדפן (⋮), בחרו ״התקנה״ או ״הוספה למסך הבית״. מומלץ להשתמש ב-Chrome. המשחק דורש חיבור לאינטרנט.';
+  }
+  guide.hidden=!guide.hidden;button.setAttribute('aria-expanded',String(!guide.hidden));
+ });
+ if('serviceWorker' in navigator&&!nativeShell)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{}));
+})();
 </script>
 </body>
 </html>
