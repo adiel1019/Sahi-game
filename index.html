@@ -585,7 +585,7 @@ function drawSterileMat(){
  g.fillStyle='#caffea';g.font='bold 12px Arial';g.fillText('שטח סטרילי • אספו מהרצפה',W/2,H-111);g.restore()
 }
 function drawDeluxePlayer(){
- const size=activePower('powerWide')?1.42:1, pulse=reduceFX?1:1+cartPulse*.10;
+ const size=(activePower('powerWide')?1.42:1)*survivalCartScale(), pulse=reduceFX?1:1+cartPulse*.10;
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  // Cart opening centered on the original x collision coordinate. The volunteer
  // extends behind the basket; the illustrated basket is not a new hitbox.
@@ -601,7 +601,7 @@ function drawDeluxePlayer(){
  g.translate(x+shake,bottom+bob);g.scale(facing,1);
  const girl=chosenCharacter==='girl';
  if(girl?girlHeroReady:heroReady)drawAnimatedHero(girl?girlHeroImage:heroImage,width,height);
- else paintIconClassic(g,girl?'cartGirl':'cart',-100,-132,150);
+ else {g.scale(survivalCartScale(),survivalCartScale());paintIconClassic(g,girl?'cartGirl':'cart',-100,-132,150);}
  g.restore();
 }
 function deluxeHUD(){
@@ -1176,7 +1176,10 @@ function updatePowerStatus(){
  }
 
 }
-function catchRadius(){return activePower('powerWide')?87:58}
+// Slightly narrower during obstacle-only rounds; normal donation reach is unchanged.
+const SURVIVAL_CART_SCALE=.90;
+function survivalCartScale(){return wave?SURVIVAL_CART_SCALE:1}
+function catchRadius(){return (activePower('powerWide')?87:58)*survivalCartScale()}
 function removeItem(a){const i=items.indexOf(a);if(i!==-1)items.splice(i,1);return i!==-1}
 function magnetCollect(){
  for(const a of items.slice()){
@@ -1456,7 +1459,7 @@ function draw(){
  if(activePower('powerShield'))drawShieldBack();
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  const pulse=reduceFX?1:1+cartPulse*.12;
- if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse);g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
+ if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse);if(wave){g.translate(0,40);g.scale(survivalCartScale(),survivalCartScale());g.translate(0,-40)}g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
  if(activePower('powerShield'))drawShieldFront();
  drawFX();
 }
