@@ -81,6 +81,46 @@ body[data-visual="3d"] .stat #life{color:white}
 body[data-visual="3d"] #controls .move{background:linear-gradient(180deg,#fff096 0%,#ffd34a 20%,#f7b927 68%,#d99112 100%);border:1px solid #ffdb79;box-shadow:0 3px 0 #805513,0 4px 7px #060e29,inset 0 2px 1px #fff6bd; color:#112749;text-shadow:0 1px #fff4a2}
 body[data-visual="3d"] #controls .move:active{transform:translateY(2px);box-shadow:0 1px 0 #805513,inset 0 1px 2px #9d6d20}
 @media(max-width:350px){.style-name{font-size:13px}.style-card small{font-size:9px}}
+/* Deep sapphire and metallic gold, visually matching the approved concept. */
+.deluxe-brand,.preview-button{display:none}
+body[data-visual="3d"] .preview-button{display:block;width:100%;min-height:36px;margin-top:8px;color:#ffe398;background:#10254b;border:1px solid #b58c3f80}
+body[data-visual="3d"].in-game{background:radial-gradient(ellipse at 50% 12%,#123ca0 0,#031550 45%,#020c32 100%)}
+body[data-visual="3d"] #app{padding-inline:8px;max-width:600px}
+body[data-visual="3d"] #play{gap:7px}
+body[data-visual="3d"] .game-header{position:relative;min-height:77px;display:flex;justify-content:center}
+body[data-visual="3d"] .game-header>h1{display:none}
+body[data-visual="3d"] .deluxe-brand{display:flex;flex-direction:column;align-items:center;position:relative;width:min(62%,280px);gap:0;filter:drop-shadow(0 3px 8px #0008)}
+body[data-visual="3d"] .deluxe-brand img{display:block;width:76%;height:auto;max-height:52px;object-fit:contain;z-index:2;margin-bottom:-7px}
+body[data-visual="3d"] .deluxe-brand h1{background:linear-gradient(180deg,#fff299 1%,#ffd741 18%,#ffb400 68%,#c77b05 100%);border:1px solid #ffe690;border-radius:8px 8px 15px 15px;padding:5px 16px;color:#071841;text-shadow:0 1px 0 #fff0a1;font-weight:950;font-size:clamp(20px,5.6vw,32px);line-height:1.1;white-space:nowrap;box-shadow:0 3px 0 #93600b,inset 0 2px 1px #ffffcf8a;transform:rotate(-1deg)}
+body[data-visual="3d"] .game-header .header-actions{position:absolute;right:0;top:6px;flex-direction:column;gap:4px}
+body[data-visual="3d"] #pause{font-size:0;min-width:39px;height:39px;padding:0;background:linear-gradient(#fff199,#ffc21e,#dc8703);border:1px solid #ffe6a4;color:#081746;box-shadow:0 3px 0 #8e4d05,0 3px 6px #0008}
+body[data-visual="3d"] #pause::before{content:'Ⅱ';font-size:26px;font-weight:1000}
+body[data-visual="3d"] #gameSound{font-size:10px;min-height:24px;padding:3px 5px;background:#18376b;color:#e5ebff;border:1px solid #6e8cc550}
+body[data-visual="3d"] .hud{grid-template-columns:1fr 1.2fr .95fr .58fr;gap:0;padding:6px 3px;border:2px solid #ffce54;border-radius:23px;background:linear-gradient(180deg,#244fbc 0%,#0c2374 13%,#061a51 60%,#061240 100%);box-shadow:0 2px 0 #b67508,0 4px 10px #0009,inset 0 1px 1px #fff5a6}
+body[data-visual="3d"] .stat:not(:last-child){border-inline-end:1px solid #f9bc4680}
+body[data-visual="3d"] .stat span{color:#fff;font-size:10px;font-weight:700;margin:0 0 2px;text-shadow:0 1px 2px #0009}
+body[data-visual="3d"] .stat b{color:#ffca39;text-shadow:0 2px 1px #9d6410,0 4px 6px #0009;font-size:clamp(18px,5.7vw,28px)}
+body[data-visual="3d"] #life{display:flex;direction:ltr;align-items:center;justify-content:center;gap:0;min-height:29px}
+body[data-visual="3d"] #life .heart3d{display:inline-block;width:clamp(19px,6.7vw,32px);height:clamp(19px,6.7vw,32px);margin:0;background-image:url('/assets/deluxe-atlas.webp?v=2');background-size:800% 800%;background-position:100% 57.142857%;filter:drop-shadow(0 2px 3px #1103138c)}
+body[data-visual="3d"] #life .heart3d.spent{filter:grayscale(.65);opacity:.30}
+body[data-visual="3d"] #pace{font-size:clamp(12px,3.8vw,17px)}
+body[data-visual="3d"] #stage{border:0;border-radius:12px;background:radial-gradient(ellipse at 50% 93%,#1559d7 0,transparent 31%),radial-gradient(ellipse at 50% 35%,#0e2e92 0,#081b61 45%,#020c31 100%);box-shadow:inset 0 0 30px #03081891;overflow:hidden}
+body[data-visual="3d"] #game{background:transparent}
+body[data-visual="3d"] #stage::before{content:'';position:absolute;z-index:-1;inset:0;background:url('/assets/deluxe-crest.webp?v=2') center 46% / 68% auto no-repeat;opacity:.19;pointer-events:none}
+body[data-visual="3d"] #stage.wave-mode{background:radial-gradient(ellipse at 50% 84%,#582455,#260a29 72%);box-shadow:inset 0 0 0 2px #ff546b, inset 0 0 35px #dd153e66}
+body[data-visual="3d"] #controls{gap:10px}
+body[data-visual="3d"] #controls .move{min-height:62px;border-radius:30px;font-size:clamp(19px,5.5vw,26px);font-weight:950;letter-spacing:-.5px;background:linear-gradient(180deg,#ffed98 0%,#ffdc31 21%,#ffbf05 55%,#f0a006 86%,#cf7d02);border:2px solid #ffe993;box-shadow:0 4px 0 #a26004,0 6px 12px #0009,inset 0 3px 2px #fffbd7,inset 0 -2px 1px #cf8807;color:#05153b;text-shadow:0 1px #fff6a0;padding-block:4px}
+body[data-visual="3d"] #controls .move span{font-size:0;display:inline-flex}
+body[data-visual="3d"] #left span::before{content:'⬅';font-size:29px}
+body[data-visual="3d"] #right span::before{content:'➡';font-size:29px}
+body[data-visual="3d"] #controls .move.pressed,body[data-visual="3d"] #controls .move:active{transform:translateY(3px);box-shadow:0 1px 0 #89550a,inset 0 1px 5px #9a5a16}
+body[data-visual="3d"] #toast{box-shadow:0 3px 16px #0008;font-size:clamp(13px,4vw,17px);border-radius:14px}
+body[data-visual="3d"] #toast.milestone{background:linear-gradient(#fff0ab,#ffc43f);color:#0a1c50;border:1px solid #fff1ac;text-shadow:0 1px #fff5bd}
+body.visual-preview #controls .move:disabled{opacity:1;cursor:default}
+#previewBack{background:#ffd35e;color:#11233f;padding:9px 12px;min-height:38px;font-size:13px}
+@media(max-height:650px){body[data-visual="3d"] .game-header{min-height:60px}body[data-visual="3d"] .deluxe-brand img{max-height:35px}body[data-visual="3d"] .deluxe-brand h1{font-size:21px;padding-block:3px}body[data-visual="3d"] #controls .move{min-height:47px}body[data-visual="3d"] .hud{padding-block:4px}body[data-visual="3d"] #play{gap:5px}}
+@media(orientation:landscape) and (max-height:500px){body[data-visual="3d"] .game-header{min-height:34px}body[data-visual="3d"] .deluxe-brand img{display:none}body[data-visual="3d"] .deluxe-brand h1{font-size:17px}body[data-visual="3d"] .game-header .header-actions{top:0;flex-direction:row}body[data-visual="3d"] #pause{height:32px;min-height:32px}body[data-visual="3d"] #controls .move{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -96,9 +136,9 @@ body[data-visual="3d"] #controls .move:active{transform:translateY(2px);box-shad
       <legend>בחרו סגנון משחק</legend>
       <div class="style-options">
         <label class="style-choice" for="style2d"><input id="style2d" type="radio" name="visualStyle" value="2d" checked><span class="style-card"><canvas id="stylePreview2d" width="210" height="94" aria-hidden="true"></canvas><span class="style-name">קלאסי <b dir="ltr">2D</b></span><small>איורים דו־ממדיים</small></span></label>
-        <label class="style-choice" for="style3d"><input id="style3d" type="radio" name="visualStyle" value="3d"><span class="style-card"><canvas id="stylePreview3d" width="210" height="94" aria-hidden="true"></canvas><span class="style-name">תלת־ממד <b dir="ltr">3D</b></span><small>דמויות ומצרכים מוארים</small></span></label>
+        <label class="style-choice" for="style3d"><input id="style3d" type="radio" name="visualStyle" value="3d"><span class="style-card"><canvas id="stylePreview3d" width="210" height="94" aria-hidden="true"></canvas><span class="style-name">תלת־ממד <b dir="ltr">3D</b></span><small>דמויות מפורטות ואפקטים</small></span></label>
       </div>
-      <p id="styleStatus" role="status" hidden></p>
+      <p id="styleStatus" role="status" hidden></p><button id="visualPreview" type="button" class="preview-button">תצוגה מקדימה של 3D</button>
     </fieldset>
     <button id="start" class="primary" type="submit">▶ מתחילים לשחק</button>
     <button id="homeSound" class="sound-toggle" type="button">♪ סאונד</button>
@@ -126,7 +166,7 @@ body[data-visual="3d"] #controls .move:active{transform:translateY(2px);box-shad
   <section class="panel" id="leaderboard" aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">🏆 טבלת אלופים</h2><button id="refresh" class="text-btn" type="button">רענון ↻</button></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
 </section>
 <section id="play" hidden aria-label="מסך המשחק">
-  <header class="row game-header"><h1>סח״י – מרוץ החסד</h1><div class="header-actions"><button id="gameSound" class="sound-toggle" type="button">♪ סאונד</button><button id="pause" class="secondary" type="button" aria-label="השהה משחק">Ⅱ השהה</button></div></header>
+  <header class="row game-header"><h1>סח״י – מרוץ החסד</h1><div class="deluxe-brand"><img src="/assets/deluxe-crest.webp?v=2" alt="סמל סח״י"><h1>מרוץ החסד</h1></div><div class="header-actions"><button id="previewBack" hidden type="button">חזרה</button><button id="gameSound" class="sound-toggle" type="button">♪ סאונד</button><button id="pause" class="secondary" type="button" aria-label="השהה משחק">Ⅱ השהה</button></div></header>
   <div class="hud">
     <div class="stat"><span>נקודות</span><b id="score">0</b></div>
     <div class="stat"><span>חיים</span><b id="life" aria-label="3 מתוך 3 לבבות">❤️❤️❤️</b></div>
@@ -147,9 +187,9 @@ body[data-visual="3d"] #controls .move:active{transform:translateY(2px);box-shad
 <script>
 // The 3D option uses a pre-rendered atlas of original Blender models.
 // The existing simulation, collision sizes, scoring and audio do not depend on the view.
-const atlasIDs=['flour','rice','oil','can','pasta','juice','beans','potato','carrot','salt','apple','bread','soap','milk','eggs','sugar','oats','tomato','cucumber','cereal','shirt','pants','socks','shoes','coat','blanket','towel','toothbrush','backpack','kindness','powerWide','powerClear','powerShield','powerSlow','powerMagnet','powerSterile','obstacleBase','cart'];
+const atlasIDs=["flour","rice","oil","can","pasta","juice","beans","potato","carrot","salt","apple","bread","soap","milk","eggs","sugar","oats","tomato","cucumber","cereal","shirt","pants","socks","shoes","coat","blanket","towel","toothbrush","backpack","kindness","powerWide","powerClear","powerShield","powerSlow","powerMagnet","powerSterile","obstacleBase","cart","parcel","lifeHeart","warning","anger","noTeam","indifference","impatience","giveUp","waste","noListening","irresponsible","procrastination","selfishness","dishonesty","insensitive","disrespect","gossip","judgment","envy"];
 const atlasIndex=Object.fromEntries(atlasIDs.map((id,i)=>[id,i]));
-const ATLAS_CELL=192,ATLAS_COLS=7;
+const ATLAS_CELL=192,ATLAS_COLS=8;
 let displayMode='2d',atlasReady=false,atlasFailed=false,atlasImage=null;
 try{if(localStorage.sahiVisualMode==='3d')displayMode='3d'}catch{}
 function sprite3D(ctx,id,left,top,size){
@@ -171,10 +211,11 @@ function updateModeControls(){
  if(classic)classic.checked=displayMode==='2d';
  if(dimensional)dimensional.checked=displayMode==='3d';
  if(document.body.dataset)document.body.dataset.visual=displayMode;
+ const preview=document.getElementById('visualPreview');if(preview)preview.disabled=displayMode==='3d'&&!deluxeReady();
  if(status){
-  const loading=displayMode==='3d'&&!atlasReady;
+  const loading=displayMode==='3d'&&!deluxeReady();
   status.hidden=!loading;
-  status.textContent=atlasFailed?'לא הצלחנו לטעון את הגרפיקה בתלת־ממד. בחרו 2D או לחצו על 3D כדי לנסות שוב.':loading?'טוען את הגרפיקה בתלת־ממד…':'';
+  status.textContent=(atlasFailed||heroFailed)?'לא הצלחנו לטעון את הגרפיקה בתלת־ממד. בחרו 2D או לחצו על 3D כדי לנסות שוב.':loading?'טוען את הגרפיקה בתלת־ממד…':'';
  }
 }
 function drawModePreviews(){
@@ -194,22 +235,91 @@ function repaintRules(){
 function loadAtlas(force=false){
  if(atlasReady||typeof Image!=='function'||(atlasImage&&!atlasFailed&&!force))return;
  atlasFailed=false;atlasImage=new Image();atlasImage.decoding='async';
- atlasImage.onload=()=>{atlasReady=atlasImage.naturalWidth===1344&&atlasImage.naturalHeight===1152;atlasFailed=!atlasReady;updateModeControls();drawModePreviews();repaintRules();};
+ atlasImage.onload=()=>{atlasReady=atlasImage.naturalWidth===1536&&atlasImage.naturalHeight===1536;atlasFailed=!atlasReady;updateModeControls();drawModePreviews();repaintRules();};
  atlasImage.onerror=()=>{atlasFailed=true;atlasReady=false;updateModeControls();drawModePreviews();};
- atlasImage.src='/assets/3d-atlas.webp?v=1'+(force?'&retry='+Date.now():'');
+ atlasImage.src='/assets/deluxe-atlas.webp?v=2'+(force?'&retry='+Date.now():'');
 }
 function selectVisualMode(mode){
  if(mode!=='2d'&&mode!=='3d')return;
  displayMode=mode;try{localStorage.sahiVisualMode=mode}catch{}
- if(mode==='3d'&&atlasFailed)loadAtlas(true);else if(mode==='3d')loadAtlas();
+ if(mode==='3d'){loadAtlas(atlasFailed);loadHero(heroFailed)}
  updateModeControls();repaintRules();drawModePreviews();
 }
+// Deluxe visual layer. All game rules and collision math remain shared.
+let heroImage=null,heroReady=false,heroFailed=false;
+function loadHero(force=false){
+ if(heroReady||typeof Image!=='function'||(heroImage&&!heroFailed&&!force))return;
+ heroFailed=false;heroImage=new Image();heroImage.decoding='async';
+ heroImage.onload=()=>{heroReady=heroImage.naturalWidth===768&&heroImage.naturalHeight===512;heroFailed=!heroReady;updateModeControls();drawModePreviews()};
+ heroImage.onerror=()=>{heroFailed=true;heroReady=false;updateModeControls()};
+ heroImage.src='/assets/deluxe-hero.webp?v=2'+(force?'&r='+Date.now():'');
+}
+function deluxeReady(){return atlasReady&&heroReady}
+function deluxeTrail(a){
+ const p=a.kind==='obstacle'?'255,55,70':a.kind==='kindness'?'37,204,255':a.kind==='power'?a.t[0]==='powerMagnet'||a.t[0]==='powerSlow'?'168,75,255':'50,225,255':'255,201,95';
+ const cx=a.x,cy=a.y-25;
+ g.save();
+ if(typeof g.createRadialGradient==='function'){
+  const halo=g.createRadialGradient(cx,cy,4,cx,cy,50);
+  if(halo){halo.addColorStop(0,'rgba('+p+',.20)');halo.addColorStop(.45,'rgba('+p+',.13)');halo.addColorStop(1,'rgba('+p+',0)');g.fillStyle=halo;g.fillRect(cx-51,cy-51,102,102)}
+ }
+ if(!reduceFX){
+  const length=a.kind==='food'?78:104;
+  const streak=g.createLinearGradient(cx,cy-length,cx,cy+3);
+  if(streak){streak.addColorStop(0,'rgba('+p+',0)');streak.addColorStop(.55,'rgba('+p+',.13)');streak.addColorStop(1,'rgba('+p+',.50)');g.fillStyle=streak;g.fillRect(cx-16,cy-length,6,length);g.fillRect(cx-3,cy-length*.80,8,length*.80);g.fillRect(cx+13,cy-length*.95,3,length*.95)}
+  if(a.kind!=='food'){g.fillStyle='rgba('+p+',.70)';const k=elapsed*5+cx*.12;for(let j=0;j<3;j++){const xx=cx+Math.sin(k+j*2.1)*37,yy=cy+Math.cos(k*.8+j*2.1)*35;g.beginPath();g.arc(xx,yy,1.2+j*.35,0,Math.PI*2);g.fill()}}
+ }
+ g.restore();
+}
+function drawDeluxePlayer(){
+ const size=activePower('powerWide')?1.42:1, pulse=reduceFX?1:1+cartPulse*.10;
+ const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
+ // Cart opening centered on the original x collision coordinate. The volunteer
+ // extends behind the basket; the illustrated basket is not a new hitbox.
+ const facing=x<W*.20?-1:x>W*.80?1:dir<0?-1:1;
+ const width=218*size*pulse, height=width*2/3;
+ const bob=!reduceFX&&dir?Math.sin(elapsed*19)*2.6:0;
+ const bottom=H-34;
+ g.save();g.globalAlpha=.50;const shadow=g.createRadialGradient(x,bottom-3,3,x,bottom-3,66*size);
+ if(shadow){shadow.addColorStop(0,'#01051cba');shadow.addColorStop(1,'#01051c00');g.fillStyle=shadow;g.fillRect(x-80*size,bottom-16,160*size,25)}
+ g.restore();
+ g.save();
+ if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;
+ g.translate(x+shake,bottom+bob);g.scale(facing,1);
+ if(heroReady)g.drawImage(heroImage,-width*.68,-height,width,height);
+ else paintIcon(g,'cart',-100,-132,150);
+ g.restore();
+}
+function deluxeHUD(){
+ if(displayMode!=='3d')return;
+ const life=$('life');life.textContent='';
+ for(let i=0;i<MAX_LIVES;i++){const el=document.createElement('span');el.className='heart3d'+(i>=lives?' spent':'');el.setAttribute('aria-hidden','true');life.append(el)}
+}
+let previewActive=false;
+function showVisualPreview(){
+ if(phase!=='home'||(displayMode==='3d'&&!deluxeReady()))return;
+ previewActive=true;phase='preview';x=W*.52;items=[];resetFX();resetWaves();resetPowers();resetNotice();stopInput();
+ document.body.classList.add('in-game','visual-preview');$('play').hidden=false;$('home').hidden=true;
+ $('previewBack').hidden=false;$('pause').hidden=true;$('gameSound').hidden=true;
+ $('left').disabled=true;$('right').disabled=true;
+ $('score').textContent='0';$('best').textContent=best;$('life').textContent='❤️❤️❤️';$('life').setAttribute('aria-label','3 מתוך 3 לבבות');$('pace').textContent='1.0×';
+ if(displayMode==='3d'){const oldLives=lives;lives=3;deluxeHUD();lives=oldLives}
+ resize();
+ const layouts=[['kindness','מעשה חסד','kindness',.16,.16],['oil','שמן','food',.48,.12],['anger','כעס','obstacle',.82,.17],['flour','קמח','food',.33,.34],['powerMagnet','מגנט','power',.66,.39],['irresponsible','חוסר אחריות','obstacle',.13,.49],['rice','אורז','food',.86,.51],['shirt','חולצה','food',.39,.59],['powerShield','הגנה','power',.16,.70],['parcel','חבילת תרומה','food',.77,.72]];
+ const height=Math.max(130,H-174);items=layouts.map(([id,label,kind,fx,fy])=>({t:[id,label],kind,x:W*fx,y:60+height*fy}));
+ draw();window.scrollTo(0,0);
+}
+function closeVisualPreview(){
+ if(!previewActive)return;previewActive=false;items=[];$('previewBack').hidden=true;$('pause').hidden=false;$('gameSound').hidden=false;$('left').disabled=false;$('right').disabled=false;
+ document.body.classList.remove('visual-preview');openHome();
+}
+
 function initializeModes(){
  const a=document.getElementById('style2d'), b=document.getElementById('style3d');
  a?.addEventListener('change',()=>selectVisualMode('2d'));
  b?.addEventListener('change',()=>selectVisualMode('3d'));
- b?.addEventListener('click',()=>{if(atlasFailed)loadAtlas(true);});
- updateModeControls();drawModePreviews();repaintRules();loadAtlas();
+ b?.addEventListener('click',()=>{if(atlasFailed)loadAtlas(true);if(heroFailed)loadHero(true);});
+ updateModeControls();drawModePreviews();repaintRules();loadAtlas();loadHero();document.getElementById('visualPreview')?.addEventListener('click',showVisualPreview);document.getElementById('previewBack')?.addEventListener('click',closeVisualPreview);
 }
 
 // Original vector-style 2D game illustrations. A consistent 64-unit coordinate grid.
@@ -239,7 +349,7 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   p('M32 3 L56 15 V34 Q56 49 32 61 Q8 49 8 34 V15Z','#a93f4e','#4c223b',2.5);
   p('M32 9 L50 19 V33 Q50 44 32 53 Q14 44 14 33 V19Z','#ef726d','#ffc7a8',1.8);
  }
- ell(32,59,23,3,'#07142b48',null);
+ if(!threeBadge)ell(32,59,23,3,'#07142b48',null);
  switch(id){
  case 'flour':sack('#ffe8bd','#d45a59','קמח');break;
  case 'rice':sack('#f7f0cc','#517cbd','אורז');grain(27,22,-.55);grain(34,21,.45);grain(39,24,.8);break;
@@ -319,6 +429,8 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   ell(32,31,28,28,'#1c6453','#7ef0a0',2.4);
   heart('#77e6a0','#185d4e');
   line('M32 24 V39 M24.5 31.5 H39.5','#fff',4.7);highlight('M15 22 Q17 16 22 17');break;
+ case 'parcel':
+  p('M7 18 L32 7 L57 18 V47 L32 58 L7 47Z','#d7a064');p('M7 18 L32 29 L57 18 L32 7Z','#f6d29a');p('M32 29 L57 18 V47 L32 58Z','#c0874f');line('M32 29 V58','#976239',2);p('M20 12 L45 23 V35 L38 38 V27 L13 16Z','#fff1d1',null);break;
  case 'cart':
   // volunteer in blue shirt behind the basket, then the cart.
   ell(13,12,8,8,'#f4bb86');p('M4 10 Q4 1 14 2 Q22 3 22 11 L19 9 H4Z','#365a8b');p('M5 22 Q12 17 20 22 L25 39 H6Z','#5b97cf');line('M20 25 L27 29 L33 27','#e9b184',5);line('M10 39 L9 53 M18 39 L21 53','#203b62',6);line('M5 54 H12 M17 54 H24','#142640',4);
@@ -431,7 +543,7 @@ function toggleSound(){
 $('homeSound').onclick=toggleSound;$('gameSound').onclick=toggleSound;soundButtons();
 
 try{best=Math.max(0,Number(localStorage.sahiBestV2)||0);$('player').value=localStorage.sahiNicknameV2||''}catch(e){}
-const foods=[['flour','קמח'],['rice','אורז'],['oil','שמן'],['can','שימורים'],['pasta','פסטה'],['juice','מיץ'],['beans','קטניות'],['potato','תפוחי אדמה'],['carrot','גזר'],['salt','מלח'],['apple','תפוח'],['bread','לחם'],['soap','סבון'],['milk','חלב'],['eggs','ביצים'],['sugar','סוכר'],['oats','שיבולת שועל'],['tomato','עגבנייה'],['cucumber','מלפפון'],['cereal','דגנים'],['shirt','חולצה'],['pants','מכנסיים'],['socks','גרביים'],['shoes','נעליים'],['coat','מעיל'],['blanket','שמיכה'],['towel','מגבת'],['toothbrush','מברשת ומשחה'],['backpack','תיק']];
+const foods=[['flour','קמח'],['rice','אורז'],['oil','שמן'],['can','שימורים'],['pasta','פסטה'],['juice','מיץ'],['beans','קטניות'],['potato','תפוחי אדמה'],['carrot','גזר'],['salt','מלח'],['apple','תפוח'],['bread','לחם'],['soap','סבון'],['milk','חלב'],['eggs','ביצים'],['sugar','סוכר'],['oats','שיבולת שועל'],['tomato','עגבנייה'],['cucumber','מלפפון'],['cereal','דגנים'],['shirt','חולצה'],['pants','מכנסיים'],['socks','גרביים'],['shoes','נעליים'],['coat','מעיל'],['blanket','שמיכה'],['towel','מגבת'],['toothbrush','מברשת ומשחה'],['backpack','תיק'],['parcel','חבילת תרומה']];
 const obstacles=[['indifference','אדישות'],['selfishness','אנוכיות'],['noTeam','חוסר שיתוף פעולה'],['impatience','חוסר סבלנות'],['dishonesty','חוסר יושרה'],['waste','בזבוז'],['irresponsible','חוסר אחריות'],['insensitive','חוסר רגישות'],['disrespect','זלזול'],['gossip','רכילות'],['judgment','שיפוטיות'],['procrastination','דחיינות'],['envy','קנאה'],['anger','כעס'],['noListening','חוסר הקשבה'],['giveUp','ויתור עצמי']];
 const comfort=['לא נורא, ממשיכים לעשות טוב!','העיקר הרצון להשתנות','נפלת? קמים וממשיכים!','כל יום הוא הזדמנות להשתנות','אל תוותר, אתה יכול!','גם טעות היא הזדמנות לצמוח','ממשיכים יחד, לא עוצרים!'];
 const milestones=['אני אחיך אל תשכח','הדבר הכי טוב בעולם זה לעשות טוב למישהו','טובה הארץ מאוד','כל אחד יכול לעשות טוב','ביחד אנחנו כוח של נתינה','חסד קטן יכול לשנות עולם'];
@@ -630,7 +742,7 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const catchTop=()=>H-96,catchBottom=()=>H-41,groundY=()=>H-49;
 const isGrounded=a=>a.groundLeft!==undefined;
 function hud(){
- $('score').textContent=score;$('life').textContent='❤️'.repeat(lives)+'🖤'.repeat(MAX_LIVES-lives);$('life').setAttribute('aria-label',lives+' מתוך '+MAX_LIVES+' לבבות');$('best').textContent=best;updatePace();
+ $('score').textContent=score;$('life').textContent='❤️'.repeat(lives)+'🖤'.repeat(MAX_LIVES-lives);$('life').setAttribute('aria-label',lives+' מתוך '+MAX_LIVES+' לבבות');$('best').textContent=best;deluxeHUD();updatePace();
 }
 function stopInput(){dir=0;heldPointer=null;$('left').classList.remove('pressed');$('right').classList.remove('pressed')}
 function resize(){
@@ -674,7 +786,7 @@ function nameError(message){
 }
 async function newMatch(){
  if(registering||(phase!=='home'&&phase!=='ended'))return;
- if(displayMode==='3d'&&!atlasReady){updateModeControls();if(atlasFailed)loadAtlas(true);return;}
+ if(displayMode==='3d'&&!deluxeReady()){updateModeControls();loadAtlas(atlasFailed);loadHero(heroFailed);return;}
  const initialPhase=phase;
  const name=$('player').value.trim();
  if(!name){nameError('יש להזין שם או כינוי כדי להתחיל.');return}
@@ -852,7 +964,11 @@ function draw(){
   g.save();g.fillStyle='#36bf992b';g.fillRect(0,H-105,W,80);g.strokeStyle='#a1ead399';g.lineWidth=2;g.beginPath();g.moveTo(0,H-105);g.lineTo(W,H-105);g.stroke();
   g.fillStyle='#caffea';g.font='bold 12px Arial';g.fillText('שטח סטרילי • אספו מהרצפה',W/2,H-111);g.restore()
  }
- g.fillStyle='#0a1b39af';g.fillRect(0,floor,W,25);g.strokeStyle='#ffffff44';g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();
+ if(displayMode==='3d'){
+  const glow=g.createRadialGradient(x,floor-10,5,x,floor-10,Math.min(W*.7,230));
+  if(glow){glow.addColorStop(0,'#6bafff75');glow.addColorStop(.5,'#174ac24d');glow.addColorStop(1,'#061b6000');g.fillStyle=glow;g.fillRect(0,floor-42,W,67)}
+  g.strokeStyle='#80aaff48';g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();
+ }else{g.fillStyle='#0a1b39af';g.fillRect(0,floor,W,25);g.strokeStyle='#ffffff44';g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();}
  g.fillStyle='#c8d8f3';g.font='bold 13px Arial';g.fillText(wave?'התחמקו מכל המכשולים':'יחד עושים חסד',W/2,H-8);
  for(const a of groundItems){
   // Miniature item with a visible countdown bar; fades during its last half-second.
@@ -864,12 +980,12 @@ function draw(){
  }
  for(const a of items){
   if(isGrounded(a))continue;
-  // Color-coded short motion trails are purely visual in the 3D theme.
-  if(displayMode==='3d'&&atlasReady&&!reduceFX){
-   g.save();g.globalAlpha=.10;g.fillStyle=a.kind==='obstacle'?'#ff525c':a.kind==='power'||a.kind==='kindness'?'#8beaff':'#ffd36a';
-   g.fillRect(a.x-8,a.y-83,4,24);g.fillRect(a.x+6,a.y-90,3,29);g.restore();
-  }
-  paintIcon(g,a.t[0],a.x-32,a.y-60,64);capsule(a.t[1],a.x,a.y+20,a.kind)
+  if(displayMode==='3d'&&atlasReady){
+   deluxeTrail(a);
+   // A larger, crisp silhouette; all collisions still use the same coordinates.
+   paintIcon(g,a.t[0],a.x-40,a.y-69,80);
+   capsule(a.t[1],a.x,a.y+13,a.kind);
+  }else{paintIcon(g,a.t[0],a.x-32,a.y-60,64);capsule(a.t[1],a.x,a.y+20,a.kind)}
  }
  for(const f of flights){
   const t=Math.min(1,f.age/.3),ease=t*t;const fx=f.x+(x-f.x)*ease,fy=f.y+(catchTop()-f.y)*ease;
@@ -886,7 +1002,7 @@ function draw(){
  }
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  const pulse=reduceFX?1:1+cartPulse*.12;
- g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88);g.scale((activePower('powerWide')?1.5:1)*pulse,pulse);g.translate(0,-(H-88));paintIcon(g,'cart',-67,H-136,96);g.restore();g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText('נער סח״י',x,H-27);
+ if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88);g.scale((activePower('powerWide')?1.5:1)*pulse,pulse);g.translate(0,-(H-88));paintIcon(g,'cart',-67,H-136,96);g.restore();g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText('נער סח״י',x,H-27);}
  drawFX();
 }
 function frame(t){const dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(phase==='playing'){update(dt);draw()}requestAnimationFrame(frame)}
