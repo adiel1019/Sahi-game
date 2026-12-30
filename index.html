@@ -42,7 +42,7 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
 .power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .power-card{text-align:center;font-size:12px;line-height:1.3;min-width:0}.power-card canvas{width:45px;height:45px;display:block;margin:0 auto 5px}.power-card strong{display:block}.power-card small{margin:3px 0;font-size:10.5px}
 /* Five balanced power-ups and a compact live pace meter. */
-.power-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.power-card canvas{width:42px;height:42px}.power-card small{font-size:10px}
+.power-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}.power-card canvas{width:42px;height:42px}.power-card small{font-size:10px}
 .hud{grid-template-columns:1fr 1.35fr 1fr .8fr}
 #pace{font-size:clamp(15px,4.3vw,20px);color:#b8c9e4;direction:ltr;display:block}
 #pace.slow-pace{color:#9cdefa}
@@ -80,8 +80,9 @@ body.in-game{overflow:hidden;height:100vh;height:100dvh;overscroll-behavior:none
       <div class="power-card"><canvas id="ruleClear" width="64" height="64" aria-hidden="true"></canvas><strong>ניקוי מכשולים</strong><small>5 שניות</small></div>
       <div class="power-card"><canvas id="ruleShield" width="64" height="64" aria-hidden="true"></canvas><strong>הגנה</strong><small>6 שניות</small></div>
       <div class="power-card"><canvas id="ruleMagnet" width="64" height="64" aria-hidden="true"></canvas><strong>מגנט</strong><small>שנייה אחת</small></div>
+      <div class="power-card"><canvas id="ruleSterile" width="64" height="64" aria-hidden="true"></canvas><strong>שטח סטרילי</strong><small>8 שניות<br>4 שניות לאיסוף מהרצפה</small></div>
     </div>
-    <small style="margin-bottom:0">הקצב עולה במהירות עד 50 נקודות וממשיך לעלות. פספוס תרומה מוריד לב; פספוס בונוס לא.</small>
+    <small style="margin-bottom:0">הקצב עולה במהירות עד 50 נקודות וממשיך לעלות. פספוס תרומה מוריד לב, אלא בשטח סטרילי; פספוס בונוס לא. בשטח סטרילי אפשר לאסוף תרומות ובונוסים מהרצפה. מכשולים עדיין מסוכנים.</small>
   </section>
   <div class="survival-rule"><strong>סיבוב הישרדות בכל 100 נקודות</strong> · 12 שניות של מכשולים בלבד בסיבוב הראשון, ועוד 4 שניות בכל סיבוב נוסף. בכל סיבוב המכשולים מהירים וצפופים יותר!</div>
   <section class="panel" id="leaderboard" aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">🏆 טבלת אלופים</h2><button id="refresh" class="text-btn" type="button">רענון ↻</button></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
@@ -199,6 +200,15 @@ function paintIcon(ctx,id,left,top,size){
   line('M32 21 V33 L23 39','#356c9a',3.6);ell(32,33,3,3,'#517ca7',null);rr(25,6,14,7,2,'#bfeeff','#234c70',1.9);line('M11 16 L7 23 M8 23 L15 23','#fff',2.5);break;
  case 'powerMagnet':
   ell(32,32,29,29,'#7554a6','#e1c9fc',2.5);p('M13 21 H24 V35 Q24 43 32 43 Q40 43 40 35 V21 H51 V35 Q51 55 32 55 Q13 55 13 35Z','#e9767d','#523b77',2);rr(13,19,11,10,2,'#f3e9e9');rr(40,19,11,10,2,'#f3e9e9');line('M28 13 L32 6 L36 13 M32 13 V20','#fce3a6',2.5);break;
+ case 'powerSterile':
+  ell(32,32,29,29,'#237d75','#b2ffe2',2.5);
+  // Clean teal collection mat with a package and small sparkles.
+  p('M9 40 L46 36 L56 48 L18 53Z','#a1ead3','#164f53',2);
+  line('M16 45 L48 42 M24 49 L54 46','#3da391',1.8);
+  rr(19,22,25,22,3,'#ffe2a5','#5c674d',2);p('M19 22 L31 15 L44 22 L31 29Z','#fff1c7','#5c674d',1.8);
+  line('M31 29 V43','#b99053',2);line('M26 19 L37 26','#b99053',2);
+  p('M49 10 L51 16 L57 18 L51 20 L49 26 L47 20 L41 18 L47 16Z','#e9fff0',null);
+  line('M13 13 V23 M8 18 H18','#e9fff0',2.4);break;
  case 'kindness':
   ell(32,31,28,28,'#1c6453','#7ef0a0',2.4);
   heart('#77e6a0','#185d4e');
@@ -323,9 +333,11 @@ const powerList=[
  {id:'powerSlow',label:'האטת זמן',duration:6,color:'#9cdefa',message:'האטת זמן! 6 שניות של קצב איטי'},
  {id:'powerClear',label:'ניקוי מכשולים',duration:5,color:'#ffe0a0',message:'דרך פנויה! 5 שניות בלי מכשולים'},
  {id:'powerShield',label:'הגנה',duration:6,color:'#9bf3df',message:'הגנה! 6 שניות בלי איבוד חיים'},
- {id:'powerMagnet',label:'מגנט',duration:1,color:'#dcc3ff',message:'מגנט! כל התרומות נמשכות לעגלה'}
+ {id:'powerMagnet',label:'מגנט',duration:1,color:'#dcc3ff',message:'מגנט! כל התרומות נמשכות לעגלה'},
+ {id:'powerSterile',label:'שטח סטרילי',duration:8,color:'#a1ead3',message:'שטח סטרילי! אספו מהרצפה בלי לאבד לב על פספוס'}
 ];
 const powers=Object.fromEntries(powerList.map(p=>[p.id,0]));
+const STERILE_GROUND_DURATION=4;
 let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=1.5,BASE_SPEED=225;
@@ -449,7 +461,8 @@ function activatePower(id){
 }
 
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
-const catchTop=()=>H-96,catchBottom=()=>H-41;
+const catchTop=()=>H-96,catchBottom=()=>H-41,groundY=()=>H-49;
+const isGrounded=a=>a.groundLeft!==undefined;
 function hud(){
  $('score').textContent=score;$('life').textContent='❤️'.repeat(lives)+'🖤'.repeat(MAX_LIVES-lives);$('life').setAttribute('aria-label',lives+' מתוך '+MAX_LIVES+' לבבות');$('best').textContent=best;updatePace();
 }
@@ -458,7 +471,7 @@ function resize(){
  if(phase==='home')return;
  const r=c.getBoundingClientRect();if(r.width<=0||r.height<=0)return;
  const nextH=W*r.height/r.width; if(Number.isFinite(nextH)&&nextH>0){
-  if(nextH!==H&&items.length){for(const a of items)a.y=a.y/H*nextH}
+  if(nextH!==H&&items.length){for(const a of items)a.y=isGrounded(a)?nextH-49:a.y/H*nextH}
   H=nextH;
  }
  const dpr=Math.min(3,window.devicePixelRatio||1);
@@ -553,7 +566,8 @@ function resolveItem(a,caught,withSound=true){
   wave.hitCooldown=.55; // No double life loss from overlapping obstacles in the same row.
  }
  const previous=lives,previousScore=score,shield=activePower('powerShield');
- const out=itemOutcome(a.kind,caught,lives,shield,activePower('powerWide'));lives=out.lives;score+=out.points;
+ const sterileMiss=!caught&&a.kind==='food'&&(activePower('powerSterile')||isGrounded(a));
+ const out=itemOutcome(a.kind,caught,lives,shield||sterileMiss,activePower('powerWide'));lives=out.lives;score+=out.points;
  if(caught&&withSound)playEffect(a.kind==='power'?'kindness':a.kind);
  if(a.kind==='power'&&caught){activatePower(a.t[0]);hud();return}
  if(a.kind==='kindness'&&caught){
@@ -574,10 +588,19 @@ function moveFalling(dt,baseSpeed){
  for(const a of items.slice().reverse()){
   if(phase!=='playing')break;
   if(!items.includes(a))continue;
-  const oldY=a.y;a.y+=speed*dt;
-  if(a.y>=catchTop()&&oldY<=catchBottom()&&Math.abs(a.x-x)<catchRadius()){
-   removeItem(a);resolveItem(a,true)
-  }else if(a.y>H+16){removeItem(a);resolveItem(a,false)}
+  if(isGrounded(a)){
+   // Each saved item has an independent grace timer, even after the power expires.
+   if(Math.abs(a.x-x)<catchRadius()){removeItem(a);resolveItem(a,true)}
+   else {a.groundLeft=Math.max(0,a.groundLeft-dt);if(a.groundLeft<=0)removeItem(a)}
+  }else{
+   const oldY=a.y;a.y+=speed*dt;
+   if(a.y>=catchTop()&&oldY<=catchBottom()&&Math.abs(a.x-x)<catchRadius()){
+    removeItem(a);resolveItem(a,true)
+   }else if(a.kind!=='obstacle'&&activePower('powerSterile')&&a.y>=catchBottom()){
+    // Donations, kindness and bonus drops all land on the mat. Obstacles remain dangerous.
+    a.y=groundY();a.groundLeft=STERILE_GROUND_DURATION;
+   }else if(a.y>H+16){removeItem(a);resolveItem(a,false)}
+  }
   if(!wave&&waveQueue.length)break;
  }
 }
@@ -610,9 +633,24 @@ function draw(){
   g.strokeStyle='#f28a8aaa';g.lineWidth=3;g.strokeRect(2,2,W-4,H-4);g.restore()
  }
  const floor=H-25;
+ const groundItems=items.filter(isGrounded);
+ if(activePower('powerSterile')||groundItems.length){
+  // A distinct mint collection strip makes the floor power easy to recognize.
+  g.save();g.fillStyle='#36bf992b';g.fillRect(0,H-105,W,80);g.strokeStyle='#a1ead399';g.lineWidth=2;g.beginPath();g.moveTo(0,H-105);g.lineTo(W,H-105);g.stroke();
+  g.fillStyle='#caffea';g.font='bold 12px Arial';g.fillText('שטח סטרילי • אספו מהרצפה',W/2,H-111);g.restore()
+ }
  g.fillStyle='#0a1b39af';g.fillRect(0,floor,W,25);g.strokeStyle='#ffffff44';g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();
  g.fillStyle='#c8d8f3';g.font='bold 13px Arial';g.fillText(wave?'התחמקו מכל המכשולים':'יחד עושים חסד',W/2,H-8);
+ for(const a of groundItems){
+  // Miniature item with a visible countdown bar; fades during its last half-second.
+  g.save();g.globalAlpha=Math.min(1,.45+a.groundLeft);
+  paintIcon(g,a.t[0],a.x-24,a.y-43,48);
+  capsule(a.t[1],a.x,a.y+15,a.kind);
+  const barX=clamp(a.x-22,3,W-47);g.fillStyle='#102c34';g.fillRect(barX,a.y+23,44,4);
+  g.fillStyle='#91f5c6';g.fillRect(barX,a.y+23,44*a.groundLeft/STERILE_GROUND_DURATION,4);g.restore()
+ }
  for(const a of items){
+  if(isGrounded(a))continue;
   // Each falling item is drawn with a custom 2D icon, no platform-dependent food emoji.
   paintIcon(g,a.t[0],a.x-32,a.y-60,64);capsule(a.t[1],a.x,a.y+20,a.kind)
  }
@@ -630,7 +668,7 @@ function draw(){
 function frame(t){const dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(phase==='playing'){update(dt);draw()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
-for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet'],['ruleSlow','powerSlow']]){
+for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet'],['ruleSlow','powerSlow'],['ruleSterile','powerSterile']]){
  const cv=$(element);paintIcon(cv.getContext('2d'),icon,0,0,64);
 }
 </script>
