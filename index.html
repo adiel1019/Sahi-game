@@ -331,7 +331,7 @@ body #stage.delivery-mode{background:radial-gradient(ellipse at 50% 85%,#186547,
     </div>
     <small style="margin-bottom:0">כל תרומה שנאספת ברצף מגדילה את הקומבו. פספוס תרומה או איבוד לב מאפסים אותו; הקומבו אינו משנה את הניקוד. הקצב עולה במהירות עד 50 נקודות וממשיך לעלות. פספוס תרומה מוריד לב, אלא בשטח סטרילי; פספוס בונוס לא. בשטח סטרילי אפשר לאסוף תרומות ובונוסים מהרצפה. מכשולים עדיין מסוכנים.</small>
   </section>
-  <div class="survival-rule delivery-rule"><strong>חלוקת חסד ב־150, 350, 550 נקודות וכן הלאה</strong> · במשך 12 שניות הגיעו לבית המואר ועצרו לרגע. כל חלוקה מעניקה 2 נקודות, עד 5 חלוקות. אין מכשולים ואין אובדן לבבות.</div>
+  <div class="survival-rule delivery-rule"><strong>חלוקת חסד ב־20 נקודות (בדיקה), ולאחר מכן ב־350, 550 נקודות וכן הלאה</strong> · במשך 12 שניות הגיעו לבית המואר ועצרו לרגע. כל חלוקה מעניקה 2 נקודות, עד 5 חלוקות. אין מכשולים ואין אובדן לבבות.</div>
   <div class="survival-rule"><strong>סיבוב הישרדות בכל 100 נקודות</strong> · ספירה לאחור של 3 שניות ואז 12 שניות של מכשולים בלבד בסיבוב הראשון, ועוד 4 שניות בכל סיבוב נוסף. בכל סיבוב המכשולים מהירים וצפופים יותר!</div>
   </div></details>
 </section>
@@ -1085,6 +1085,8 @@ let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
 let delivery=null,deliveryQueue=[],lastDeliveryMilestone=0,matchDeliveries=0;
 const DELIVERY_DURATION=12,DELIVERY_GOAL=5,DELIVERY_POINTS=2,DELIVERY_HOLD=.45;
+// Temporary early access to the first delivery round for playtesting.
+const FIRST_DELIVERY_SCORE=20;
 const deliveryLanes=[84,240,396];
 const specialActive=()=>!!(wave||delivery);
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=3,BASE_SPEED=225;
@@ -1439,11 +1441,12 @@ function itemOutcome(kind,caught,currentLives,protectedLife=false,doubleDonation
  return {lives:caught&&!protectedLife?Math.max(0,currentLives-1):currentLives,points:0};
 }
 function addMilestones(previousScore){
+ if(previousScore<FIRST_DELIVERY_SCORE&&score>=FIRST_DELIVERY_SCORE)queueDelivery(FIRST_DELIVERY_SCORE);
  for(let i=Math.floor(previousScore/50)+1;i<=Math.floor(score/50);i++){
   const quote=milestones[(i-1)%milestones.length];
   emitFX('milestone',W/2,H*.30,i*50+' נקודות!');
   showNotice(quote,'milestone',Math.max(4,quote.length/12+1.5));
-  if(i%2===0)queueWave(i*50);else if(i>=3&&(i-3)%4===0)queueDelivery(i*50)
+  if(i%2===0)queueWave(i*50);else if(i>=7&&(i-7)%4===0)queueDelivery(i*50)
  }
 }
 function resolveItem(a,caught,withSound=true){
