@@ -198,6 +198,16 @@ body .preview-button{display:block;width:100%;min-height:40px;margin-top:10px;co
 @media(max-width:360px){#startForm{padding:12px}.character-card{min-height:138px}.character-card img{height:95px}.home-actions{grid-template-columns:1fr 1.4fr}.hero h1{min-width:0}.step-actions{grid-template-columns:1fr 2.4fr}}
 @media(prefers-reduced-motion:reduce){.setup-step{animation:none}}
 
+
+/* Touch feedback follows the rounded controls instead of the browser's rectangular overlay. */
+html,body,button,input,label,summary,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button,summary,.style-choice,.character-card,#controls{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+button:focus,input:focus,summary:focus,#greeting:focus,#styleHeading:focus{outline:none}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 3px #ffe4a1,0 0 12px #ffcf6855}
+.style-choice input:focus-visible+.style-card{outline:none;box-shadow:0 0 0 3px #ffe4a1,0 0 12px #ffcf6855}
+.help-panel summary{border-radius:21px}
+@media(pointer:coarse){button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}}
+
 </style>
 </head>
 <body>
