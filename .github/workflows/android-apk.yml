@@ -31,9 +31,9 @@ jobs:
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
           gradle -p native/generated/android assembleDebug
-          cp native/generated/android/app/build/outputs/apk/debug/app-debug.apk sahi-race-debug.apk
+          cp native/generated/android/app/build/outputs/apk/debug/app-debug.apk sahi-race-v1.1.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: sahi-race-android-test
-          path: sahi-race-debug.apk
+          name: sahi-race-android-v1-1
+          path: sahi-race-v1.1.apk
           retention-days: 14
