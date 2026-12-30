@@ -126,9 +126,9 @@ body.visual-preview #controls .move:disabled{opacity:1;cursor:default}
 /* One sapphire-and-gold identity across the menu, both visual styles and results. */
 :root{--navy:#040c34;--panel:#0b2058;--ink:#fff;--muted:#c0cfee;--gold:#ffda71;--green:#90f0bf;--stroke:#365b9b;--gold-edge:#e3b44a;--gold-fill:linear-gradient(180deg,#fff5b1 0%,#ffdc51 20%,#ffc325 57%,#e7990a 100%)}
 html,body{background:#040c34}body{background:radial-gradient(ellipse at 50% 0%,#1848ad 0%,#0a215e 35%,#040c34 77%);background-attachment:fixed}
-#app,body #app{max-width:580px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+#app,body #app{max-width:580px;padding-inline:max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-left))}
 #home{gap:12px;padding-top:max(14px,env(safe-area-inset-top))}
-.hero{min-height:0;padding:9px 8px 13px;display:grid;gap:7px;justify-items:center;text-align:center;background:none;border:none;border-radius:0;overflow:visible}
+.hero{min-height:0;padding:9px 8px 13px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;justify-content:center;justify-items:center;text-align:center;background:none;border:none;border-radius:0;overflow:visible}
 .hero-logo{width:clamp(74px,23vw,100px);height:auto;border-radius:24%;filter:drop-shadow(0 6px 12px #0008)}
 .hero-crest{width:min(52%,196px);height:auto;max-height:62px;object-fit:contain;filter:drop-shadow(0px 3px 4px #001136)}
 .hero h1{margin:0;display:inline-block;min-width:min(270px,90vw);padding:8px 24px 10px;background:var(--gold-fill);border:2px solid #fff0a7;border-radius:15px 15px 23px 23px;color:#071843;line-height:1.02;font-size:clamp(28px,8vw,41px);font-weight:950;text-shadow:0 1px #fff4ba;box-shadow:0 4px 0 #98600b,0 9px 22px #0007,inset 0 2px 1px #fff9c9;letter-spacing:-1px}
@@ -329,7 +329,7 @@ function setSetupStep(step,focus=false){
  $('greeting').textContent=$('player').value.trim()?'היי '+$('player').value.trim()+'!':'איזו דמות תרצו לשחק?';
  $('setupSummary').textContent=($('player').value.trim()||'')+' · '+(chosenCharacter==='girl'?'נערת סח״י':'נער סח״י');
  syncCharacterChoice();
- if(focus){if(step===1)$('player').focus();else $(step===2?'greeting':'styleHeading').focus();}
+ if(focus){if(step===1)$('player').focus();else $(step===2?'greeting':'styleHeading').focus({preventScroll:true});}
 }
 function advanceSetup(){
  if(registering)return;
@@ -465,7 +465,7 @@ function drawFallingAura(a){
 }
 function shieldShape(){
  const wide=activePower('powerWide'),three=displayMode==='3d'&&atlasReady;
- if(!three)return {cx:x-(wide?24:16),cy:H-88,rx:wide?96:68,ry:wide?66:57};
+ if(!three)return {cx:x-(wide?30:20),cy:H-94,rx:wide?108:76,ry:wide?73:63};
  const facing=x<W*.20?-1:x>W*.80?1:dir<0?-1:1;
  const w=218*(wide?1.42:1)*(reduceFX?1:1+cartPulse*.10),h=w*2/3,bob=!reduceFX&&dir?Math.sin(elapsed*19)*2.6:0;
  return {cx:x-facing*w*.18,cy:H-34+bob-h*.51,rx:w*.53+8,ry:h*.56+9};
@@ -729,10 +729,14 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   rr(51,23,6,13,2,'#efb63d','#8d651d',1.2);
   p('M33 31 H63 L58 47 H38Z','#124bbd','#071f62',1.8);
   line('M33 31 H63 M38 47 H58','#ffc63b',3.4);
-  // Compact white winged crest on the blue basket.
-  p('M47 35 L51 35 L51 42 L49 44 L47 42Z','#fff',null);
-  line('M47 36 L39 35 L42 38 L47 39 M51 36 L59 35 L56 38 L51 39','#fff',1.4);
-  line('M48 38 L50 40','#2252a8',1);
+  // Use the original white organization emblem; retain a vector fallback until it loads.
+  const crest=document.querySelector?.('.deluxe-brand img');
+  if(crest?.complete&&crest.naturalWidth>0)ctx.drawImage(crest,38,34,22,11);
+  else{
+   p('M47 35 L51 35 L51 42 L49 44 L47 42Z','#fff',null);
+   line('M47 36 L39 35 L42 38 L47 39 M51 36 L59 35 L56 38 L51 39','#fff',1.4);
+   line('M48 38 L50 40','#2252a8',1);
+  }
   ell(40,53,5.5,5.5,'#162c56','#6891ca',1.4);ell(56,53,5.5,5.5,'#162c56','#6891ca',1.4);
   ell(40,53,2.7,2.7,'#ffcc42','#a67713',1);ell(56,53,2.7,2.7,'#ffcc42','#a67713',1);break;
  }
@@ -1312,7 +1316,7 @@ function draw(){
  if(activePower('powerShield'))drawShieldBack();
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  const pulse=reduceFX?1:1+cartPulse*.12;
- if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88);g.scale((activePower('powerWide')?1.5:1)*pulse,pulse);g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-67,H-136,96);g.restore();g.font='bold 14px Arial';g.fillStyle='#fff';g.fillText(chosenCharacter==='girl'?'נערת סח״י':'נער סח״י',x,H-27);}
+ if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88);g.scale((activePower('powerWide')?1.5:1)*pulse,pulse);g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
  if(activePower('powerShield'))drawShieldFront();
  drawFX();
 }
