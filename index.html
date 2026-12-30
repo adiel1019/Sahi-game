@@ -305,7 +305,7 @@ function showVisualPreview(){
  $('score').textContent='0';$('best').textContent=best;$('life').textContent='❤️❤️❤️';$('life').setAttribute('aria-label','3 מתוך 3 לבבות');$('pace').textContent='1.0×';
  if(displayMode==='3d'){const oldLives=lives;lives=3;deluxeHUD();lives=oldLives}
  resize();
- const layouts=[['kindness','מעשה חסד','kindness',.16,.16],['oil','שמן','food',.48,.12],['anger','כעס','obstacle',.82,.17],['flour','קמח','food',.33,.34],['powerMagnet','מגנט','power',.66,.39],['irresponsible','חוסר אחריות','obstacle',.13,.49],['rice','אורז','food',.86,.51],['shirt','חולצה','food',.39,.59],['powerShield','הגנה','power',.16,.70],['parcel','חבילת תרומה','food',.77,.72]];
+ const layouts=[['kindness','מעשה חסד','kindness',.16,.16],['oil','שמן','food',.48,.12],['anger','כעס','obstacle',.82,.17],['flour','קמח','food',.33,.34],['powerMagnet','מגנט','power',.66,.39],['irresponsible','חוסר אחריות','obstacle',.13,.49],['rice','אורז','food',.86,.51],['shirt','חולצה','food',.39,.59],['powerShield','הגנה','power',.13,.81],['parcel','חבילת תרומה','food',.77,.72]];
  const height=Math.max(130,H-174);items=layouts.map(([id,label,kind,fx,fy])=>({t:[id,label],kind,x:W*fx,y:60+height*fy}));
  draw();window.scrollTo(0,0);
 }
@@ -943,10 +943,10 @@ function update(dt){
  startNextWave()
 }
 function capsule(label,xx,yy,kind){
- g.font=wave?'bold 12px Arial':'bold 15px Arial';const maxWidth=wave?88:W-14,labelWidth=Math.min(maxWidth,g.measureText(label).width+18);
+ g.font=displayMode==='3d'?(wave?'bold 11px Arial':'bold 13px Arial'):(wave?'bold 12px Arial':'bold 15px Arial');const maxWidth=wave?88:W-14,labelWidth=Math.min(maxWidth,g.measureText(label).width+(displayMode==='3d'?12:18));
  const center=clamp(xx,7+labelWidth/2,W-7-labelWidth/2);
  g.fillStyle=kind==='kindness'?'#1c583fef':kind==='obstacle'?'#6d313cef':kind==='power'?'#584383f5':'#132b4bea';
- g.beginPath();g.roundRect(center-labelWidth/2,yy-17,labelWidth,24,8);g.fill();g.fillStyle=kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':kind==='power'?'#f1dfff':'#fff';g.fillText(label,center,yy,maxWidth-8);
+ g.beginPath();g.roundRect(center-labelWidth/2,yy-(displayMode==='3d'?14:17),labelWidth,displayMode==='3d'?19:24,8);g.fill();g.fillStyle=kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':kind==='power'?'#f1dfff':'#fff';g.fillText(label,center,yy,maxWidth-8);
 }
 function draw(){
  if(phase==='home')return;
