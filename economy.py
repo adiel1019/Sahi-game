@@ -42,16 +42,34 @@ CLAIMS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS sahi_coin_claims (
     nickname_key TEXT NOT NULL REFERENCES sahi_wallets(nickname_key) ON DELETE CASCADE,
     claim_id TEXT NOT NULL,
-    amount INTEGER NOT NULL CHECK (amount BETWEEN 2 AND 10),
+    amount INTEGER NOT NULL CONSTRAINT sahi_coin_claims_amount_v2_check CHECK (amount BETWEEN 1 AND 10),
     claimed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (nickname_key, claim_id)
 )
 """
 SELECT = """SELECT coins,power_levels,owned_carts,cart_levels,selected_cart,revision
 FROM sahi_wallets WHERE nickname_key=%s"""
+# Expand the historical claim constraint without touching past balances or
+# claims (old coin bags legitimately awarded up to 10).
+CLAIMS_MIGRATION = """
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'sahi_coin_claims'::regclass
+          AND conname = 'sahi_coin_claims_amount_check'
+    ) THEN
+        ALTER TABLE sahi_coin_claims
+          DROP CONSTRAINT sahi_coin_claims_amount_check,
+          ADD CONSTRAINT sahi_coin_claims_amount_v2_check CHECK (amount BETWEEN 1 AND 10);
+    END IF;
+END;
+$$;
+"""
 def initialize(conn):
     conn.execute(SCHEMA)
     conn.execute(CLAIMS_SCHEMA)
+    conn.execute(CLAIMS_MIGRATION)
 
 def wallet(conn, key, lock=False):
     conn.execute("INSERT INTO sahi_wallets(nickname_key) VALUES (%s) ON CONFLICT (nickname_key) DO NOTHING", (key,))
@@ -91,7 +109,9 @@ def action(conn, key, doc):
                                 (key, claim_id)).fetchone()
         if existing:
             return 200, response(state, awarded=int(existing[0]), duplicate=True)
-        amount = secrets.randbelow(9) + 2
+        # Client-generated claim IDs are durable for retry; server determines
+        # the reward, never a caller-supplied amount. Gameplay is client-side.
+        amount = 1 if claim_id.startswith("combo_claim_") else secrets.randbelow(5) + 1
         conn.execute("INSERT INTO sahi_coin_claims(nickname_key,claim_id,amount) VALUES (%s,%s,%s)",
                      (key, claim_id, amount))
         state["coins"] += amount

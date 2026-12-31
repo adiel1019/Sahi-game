@@ -299,6 +299,17 @@ body .hud .stat span{font-size:10px}body .hud .stat b{font-size:clamp(14px,4.4vw
 @media(max-width:350px){.market-tabs button{font-size:12px}.upgrade-card,.shop-card{padding:7px}.cart-stats b{font-size:11px}.wallet-pill{padding:5px 7px}}
 @media(orientation:landscape) and (max-height:500px){body #life .heart3d{width:19px;height:19px}}
 </style>
+<style>
+/* Color-coded radial countdowns: the icon stays readable as the ring drains. */
+#powerStatus{gap:5px;align-items:flex-start;flex:0 1 auto;margin:auto}
+.power-timer{display:flex;align-items:center;flex-direction:column;gap:2px;min-width:0;max-width:none;flex:0 0 47px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff}
+.timer-ring{width:47px;height:47px;position:relative;display:grid;place-items:center;border-radius:50%;background:conic-gradient(from 0deg,var(--boost,#a8ddff) var(--remaining,0%),#253650 var(--remaining,0%));box-shadow:0 0 10px color-mix(in srgb,var(--boost,#a8ddff) 38%,transparent),0 2px 7px #010914a8}
+.timer-center{width:39px;height:39px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#20395d,#081732);display:grid;place-items:center}
+.timer-center canvas{display:block;width:34px;height:34px;filter:drop-shadow(0 1px 2px #0008)}
+.timer-seconds{font-size:11px;font-weight:900;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;color:#f3f7ff;text-shadow:0 1px 5px #06152f}
+.timer-paused .timer-ring{opacity:.68;box-shadow:none}
+@media(max-width:360px){#powerStatus{gap:3px}.power-timer{flex-basis:43px}.timer-ring{width:43px;height:43px}.timer-center{width:35px;height:35px}.timer-center canvas{width:31px;height:31px}}
+</style>
 </head>
 <body>
 <main id="app">
@@ -353,7 +364,7 @@ body .hud .stat span{font-size:10px}body .hud .stat b{font-size:clamp(14px,4.4vw
   <div class="rules" aria-label="כללי המשחק">
     <div class="rule"><canvas id="ruleFood" width="64" height="64" aria-hidden="true"></canvas><strong>אספו תרומות</strong><span class="small">מזון, בגדים וחפצים · +1</span></div>
     <div class="rule"><canvas id="ruleObstacle" width="64" height="64" aria-hidden="true"></canvas><strong>התחמקו ממכשולים</strong><span class="small">פגיעה מורידה לב</span></div>
-    <div class="rule bonus"><canvas id="ruleKindness" width="64" height="64" aria-hidden="true"></canvas><strong>מעשה חסד</strong><span class="small">מחזיר לב או +5 נק׳ כשהחיים מלאים</span></div><div class="rule bonus"><canvas id="ruleCoins" width="64" height="64" aria-hidden="true"></canvas><strong>שק מטבעות</strong><span class="small">2–10 מטבעות אקראיים</span></div><div class="rule bonus"><canvas id="ruleDelivery" width="64" height="64" aria-hidden="true"></canvas><strong>חלוקת חסד</strong><span class="small">פותח סיבוב מסירת תרומות</span></div>
+    <div class="rule bonus"><canvas id="ruleKindness" width="64" height="64" aria-hidden="true"></canvas><strong>מעשה חסד</strong><span class="small">מחזיר לב או +5 נק׳ כשהחיים מלאים</span></div><div class="rule bonus"><canvas id="ruleCoins" width="64" height="64" aria-hidden="true"></canvas><strong>שק מטבעות</strong><span class="small">1–5 מטבעות אקראיים · כל קומבו של 10 תרומות מעניק מטבע נוסף</span></div><div class="rule bonus"><canvas id="ruleDelivery" width="64" height="64" aria-hidden="true"></canvas><strong>חלוקת חסד</strong><span class="small">פותח סיבוב מסירת תרומות</span></div>
   </div>
   <section class="panel power-guide" aria-label="כוחות מיוחדים">
     <h2>כוחות מיוחדים</h2>
@@ -381,7 +392,7 @@ body .hud .stat span{font-size:10px}body .hud .stat b{font-size:clamp(14px,4.4vw
   </div>
   <div id="stage">
     <canvas id="game" width="480" height="620" aria-label="זירת איסוף מצרכים"></canvas>
-    <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="liveBoosts"><div id="comboStatus" class="combo-chip" hidden></div><div id="powerStatus" hidden><div id="timer-powerWide" class="power-timer" style="--boost:#80c5ff" hidden><div class="timer-label"><b>עגלה ×2</b><span id="time-powerWide"></span></div><progress id="bar-powerWide" max="7" value="0" aria-label="זמן נותר: עגלה ×2"></progress></div><div id="timer-powerSlow" class="power-timer" style="--boost:#a5e3fa" hidden><div class="timer-label"><b>האטה</b><span id="time-powerSlow"></span></div><progress id="bar-powerSlow" max="6" value="0" aria-label="זמן נותר: האטה"></progress></div><div id="timer-powerClear" class="power-timer" style="--boost:#ffda81" hidden><div class="timer-label"><b>ניקוי</b><span id="time-powerClear"></span></div><progress id="bar-powerClear" max="5" value="0" aria-label="זמן נותר: ניקוי"></progress></div><div id="timer-powerShield" class="power-timer" style="--boost:#91f8df" hidden><div class="timer-label"><b>מגן</b><span id="time-powerShield"></span></div><progress id="bar-powerShield" max="6" value="0" aria-label="זמן נותר: מגן"></progress></div><div id="timer-powerMagnet" class="power-timer" style="--boost:#e4c2ff" hidden><div class="timer-label"><b>מגנט</b><span id="time-powerMagnet"></span></div><progress id="bar-powerMagnet" max="1" value="0" aria-label="זמן נותר: מגנט"></progress></div><div id="timer-powerSterile" class="power-timer" style="--boost:#94f8b9" hidden><div class="timer-label"><b>שטח סטרילי</b><span id="time-powerSterile"></span></div><progress id="bar-powerSterile" max="8" value="0" aria-label="זמן נותר: שטח סטרילי"></progress></div></div></div><div id="achievementNotice" role="status" hidden></div></div><div id="waveCountdown" hidden><span id="waveTitle">סיבוב הישרדות</span><strong id="waveNumber">3</strong><small id="waveInstruction">התחמקו מכל המכשולים!</small></div>
+    <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="liveBoosts"><div id="comboStatus" class="combo-chip" hidden></div><div id="powerStatus" hidden><div id="timer-powerWide" class="power-timer" hidden title="עגלה ×2"><div id="bar-powerWide" class="timer-ring" role="progressbar" aria-label="זמן נותר: עגלה ×2" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerWide" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerWide" class="timer-seconds"></span></div><div id="timer-powerSlow" class="power-timer" hidden title="האטה"><div id="bar-powerSlow" class="timer-ring" role="progressbar" aria-label="זמן נותר: האטה" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSlow" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSlow" class="timer-seconds"></span></div><div id="timer-powerClear" class="power-timer" hidden title="ניקוי"><div id="bar-powerClear" class="timer-ring" role="progressbar" aria-label="זמן נותר: ניקוי" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerClear" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerClear" class="timer-seconds"></span></div><div id="timer-powerShield" class="power-timer" hidden title="מגן"><div id="bar-powerShield" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגן" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerShield" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerShield" class="timer-seconds"></span></div><div id="timer-powerMagnet" class="power-timer" hidden title="מגנט"><div id="bar-powerMagnet" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגנט" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerMagnet" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerMagnet" class="timer-seconds"></span></div><div id="timer-powerSterile" class="power-timer" hidden title="שטח סטרילי"><div id="bar-powerSterile" class="timer-ring" role="progressbar" aria-label="זמן נותר: שטח סטרילי" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSterile" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSterile" class="timer-seconds"></span></div><div id="timer-delivery" class="power-timer" hidden title="חלוקת חסד"><div id="bar-delivery" class="timer-ring" role="progressbar" aria-label="זמן נותר: חלוקת חסד" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-delivery" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-delivery" class="timer-seconds"></span></div></div></div><div id="achievementNotice" role="status" hidden></div></div><div id="waveCountdown" hidden><span id="waveTitle">סיבוב הישרדות</span><strong id="waveNumber">3</strong><small id="waveInstruction">התחמקו מכל המכשולים!</small></div>
     <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="gameSound" class="secondary sound-toggle" type="button" aria-pressed="true">♪ סאונד: פעיל</button><button id="gameVibrate" class="secondary sound-toggle" type="button" aria-pressed="true">רטט: פעיל</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
     <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>נקודות שצברת</p><div id="matchProgress"></div><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button><button id="endHome" class="secondary" type="button">מסך הבית</button></div></div>
   </div>
@@ -490,7 +501,7 @@ function repaintRules(){
  for(const [element,icon] of [['ruleFood','flour'],['ruleObstacle','irresponsible'],['ruleKindness','kindness'],['ruleWide','powerWide'],['ruleClear','powerClear'],['ruleShield','powerShield'],['ruleMagnet','powerMagnet'],['ruleSlow','powerSlow'],['ruleSterile','powerSterile'],['ruleCoins','coins'],['ruleDelivery','delivery']]){
   const cv=document.getElementById(element);if(!cv)continue;const ctx=cv.getContext('2d');ctx.clearRect(0,0,64,64);paintIcon(ctx,icon,0,0,64);
  }
- repaintMarket()
+ repaintMarket();repaintBonusTimers()
 }
 function loadAtlas(force=false){
  if(atlasReady||typeof Image!=='function'||(atlasImage&&!atlasFailed&&!force))return;
@@ -1046,13 +1057,15 @@ const claimStorageKey=name=>'sahiPendingCoinsV1:'+encodeURIComponent(name.trim()
 function readClaims(name){try{const q=JSON.parse(localStorage[claimStorageKey(name)]||'[]');return Array.isArray(q)?q.filter(v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{12,100}$/.test(v)):[]}catch(e){return []}}
 function writeClaims(name,claims){try{localStorage[claimStorageKey(name)]=JSON.stringify(claims)}catch(e){}}
 let claimCounter=0;
-function collectCoinBag(){
+function queueCoinReward(source){
  if(!economyReady||!economyOwner){showNotice('הארנק אינו זמין כרגע','warn',1.5);return}
- const name=economyOwner,id="bag_claim_"+(typeof crypto.randomUUID==='function'?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'-'+(++claimCounter);
+ const name=economyOwner,id=(source==='combo'?'combo_claim_':'bag_claim_')+(typeof crypto.randomUUID==='function'?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))+'-'+(++claimCounter);
  const claims=readClaims(name);claims.push(id);writeClaims(name,claims);
- emitFX('power',x,H-125,'שק מטבעות!','#ffda70','coins');haptic('power');playEffect('kindness');
+ if(source==='bag'){emitFX('power',x,H-125,'שק מטבעות!','#ffda70','coins');haptic('power');playEffect('kindness')}
+ else emitFX('combo',x,H-148,'קומבו · מטבע!','#ffd86a','coins');
  flushCoinClaims();
 }
+function collectCoinBag(){queueCoinReward('bag')}
 async function flushCoinClaims(){
  if(coinSyncing||!economyReady||!economyOwner)return;
  const name=economyOwner,token=economyToken;coinSyncing=true;
@@ -1065,7 +1078,7 @@ async function flushCoinClaims(){
     writeClaims(name,readClaims(name).filter(v=>v!==id));
     if(economyOwner===name&&economyToken===token){
      setEconomy(name,token,data.economy);
-     if(!data.duplicate&&phase==='playing'){matchCoins+=data.awarded;emitFX('kindness',x,H-115,'+'+data.awarded+' מטבעות','#ffd86a','coins');showNotice('+'+data.awarded+' מטבעות!','good',1.2)}
+     if(!data.duplicate&&phase==='playing'){matchCoins+=data.awarded;const label=data.awarded===1?'+1 מטבע':'+'+data.awarded+' מטבעות';emitFX('kindness',x,H-115,label,'#ffd86a','coins');if(!id.startsWith('combo_claim_'))showNotice(label+'!','good',1.2)}
     }
    }catch(err){
     if(err.status===400){writeClaims(name,readClaims(name).filter(v=>v!==id));continue}
@@ -1073,7 +1086,7 @@ async function flushCoinClaims(){
     break
    }
   }
- }finally{coinSyncing=false}
+ }finally{coinSyncing=false;if((economyOwner!==name||economyToken!==token)&&economyReady&&readClaims(economyOwner).length)flushCoinClaims()}
 }
 function initializeMarket(){
  $('marketUpgrades').onclick=()=>showMarketTab('upgrades');$('marketCarts').onclick=()=>showMarketTab('carts');
@@ -1180,7 +1193,7 @@ function renderCombo(){
 function breakCombo(){if(combo){combo=0;comboFlash=0;renderCombo()}}
 function collectCombo(){
  combo++;matchDonations++;bestCombo=Math.max(bestCombo,combo);
- if(combo%10===0){comboFlash=.75;haptic('combo')}
+ if(combo%10===0){comboFlash=.75;haptic('combo');queueCoinReward('combo')}
  renderCombo();
  awardProgress({donations:(progress.donations||0)+1,streak:bestCombo,high:score})
 }
@@ -1306,7 +1319,7 @@ const bonusOrder=['kindness','coins','power','delivery','kindness','power','coin
 const deliveryLanes=[84,240,396];
 const specialActive=()=>!!(wave||delivery);
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=3,BASE_SPEED=225;
-const BASE_CART_SPEED=480,MAX_CART_SPEED=1100;
+const BASE_CART_SPEED=480;
 const waveDuration=level=>WAVE_BASE_DURATION+WAVE_EXTRA_DURATION*(level-1);
 const waveLanes=[52,146,240,334,428];
 function resetWaves(){wave=null;waveQueue=[];lastWaveMilestone=0;delivery=null;deliveryQueue=[];updateWaveStatus()}
@@ -1357,8 +1370,8 @@ function finishDelivery(){
 }
 function tickDelivery(dt){
  if(!delivery)return;
- if(delivery.intro>0){delivery.intro=Math.max(0,delivery.intro-dt);updateWaveStatus();if(delivery.intro===0)haptic('start');return}
- delivery.remaining=Math.max(0,delivery.remaining-dt);
+ if(delivery.intro>0){delivery.intro=Math.max(0,delivery.intro-dt);updateWaveStatus();updatePowerStatus();if(delivery.intro===0)haptic('start');return}
+ delivery.remaining=Math.max(0,delivery.remaining-dt);updatePowerStatus();
  if(delivery.remaining<=0){finishDelivery();return}
  const targetX=deliveryLanes[delivery.target];
  if(Math.abs(x-targetX)<=34)delivery.hold+=dt;else delivery.hold=0;
@@ -1464,14 +1477,9 @@ function gameTempo(seconds,slow=false,points=score){
  return {speed:(BASE_SPEED+260*early+190*late+85*time)*factor,
   interval:(.98-.49*early-.15*late-.06*time)/factor};
 }
-// Keep horizontal response in step with falling speed. Slow-time remains a
-// real advantage: it slows items, not the cart. Both visual modes share this.
-function movementSpeed(){
- if(delivery)return BASE_CART_SPEED*currentCart().speed;
- const tempo=wave?waveTempo():gameTempo(elapsed,false);
- return Math.min(MAX_CART_SPEED,BASE_CART_SPEED+Math.max(0,tempo.speed-BASE_SPEED)*1.08)*currentCart().speed;
-}
-function movementTap(base){return base*Math.min(1.8,movementSpeed()/BASE_CART_SPEED)}
+// Cart movement depends only on its equipped model and purchased speed level.
+function movementSpeed(){return BASE_CART_SPEED*currentCart().speed}
+function movementTap(base){return base*currentCart().speed}
 function updatePace(){
  const b=$('pace'),slow=activePower('powerSlow'),ratio=(wave?waveTempo():gameTempo(elapsed,slow)).speed/BASE_SPEED;
  const text=delivery?'חסד':ratio.toFixed(1)+'×';if(b.textContent!==text)b.textContent=text;
@@ -1480,7 +1488,7 @@ function updatePace(){
 function spawnX(kind){
  const left=52,right=W-52;
  if(kind!=='food')return left+Math.random()*(right-left);
- // Preserve the existing donation spacing; the adaptive cart gains reaction room.
+ // Preserve donation spacing while the equipped cart keeps its fixed speed.
  const maxTravel=Math.min(W,Math.max(145,gameTempo(elapsed,activePower('powerSlow')).interval*420*.9));
  const lo=lastDonationX===null?left:Math.max(left,lastDonationX-maxTravel);
  const hi=lastDonationX===null?right:Math.min(right,lastDonationX+maxTravel);
@@ -1490,17 +1498,28 @@ function spawnX(kind){
 function resetPowers(){for(const p of powerList)powers[p.id]=0;flights=[];updatePowerStatus()}
 function activePower(id){return !specialActive()&&powers[id]>0}
 function tickPowers(dt){if(specialActive())return;for(const p of powerList){const before=powers[p.id];powers[p.id]=Math.max(0,before-dt);if(before>0&&powers[p.id]===0)emitFX('expire',x,H-110,p.label+' הסתיים',itemVisualColor(p.id,'power'),p.id)}for(const f of flights)f.age+=dt;flights=flights.filter(f=>f.age<.3);updatePowerStatus()}
-function updatePowerStatus(){
- const active=powerList.filter(p=>powers[p.id]>0);
- $('powerStatus').hidden=!active.length;
- for(const p of powerList){
-  const chip=$('timer-'+p.id),left=powers[p.id];
-  chip.hidden=left<=0;if(left<=0)continue;
-  const max=durationFor(p.id);const label=specialActive()?'Ⅱ '+Math.ceil(left)+' שנ׳':(max<=3?left.toFixed(1):Math.ceil(left))+' שנ׳';
-  const counter=$('time-'+p.id);if(counter.textContent!==label)counter.textContent=label;
-  $('bar-'+p.id).setAttribute('max',String(max));$('bar-'+p.id).setAttribute('value',String(Math.max(0,Math.min(max,left))));
+function repaintBonusTimers(){
+ for(const id of [...powerList.map(p=>p.id),'delivery']){
+  const cv=$('timer-icon-'+id),ctx=cv?.getContext('2d');if(!ctx)continue;
+  ctx.clearRect(0,0,64,64);paintIcon(ctx,id,0,0,64);
  }
-
+}
+function updatePowerStatus(){
+ const active=powerList.some(p=>powers[p.id]>0)||!!delivery;
+ $('powerStatus').hidden=!active;
+ for(const p of [...powerList,{id:'delivery',label:'חלוקת חסד'}]){
+  const isDelivery=p.id==='delivery',chip=$('timer-'+p.id),left=isDelivery?(delivery?.remaining||0):powers[p.id];
+  chip.hidden=left<=0;if(left<=0)continue;
+  const max=durationFor(p.id),paused=isDelivery?delivery.intro>0:specialActive(),remaining=Math.max(0,Math.min(max,left));
+  const label=(paused?'Ⅱ ':'')+(max<=3?left.toFixed(1):Math.ceil(left))+' שנ׳',counter=$('time-'+p.id);
+  if(counter.textContent!==label)counter.textContent=label;
+  const ring=$('bar-'+p.id);
+  ring.style.setProperty('--remaining',(remaining/max*100).toFixed(2)+'%');
+  ring.style.setProperty('--boost',itemVisualColor(p.id,isDelivery?'delivery':'power'));
+  ring.setAttribute('aria-valuemax',String(max));ring.setAttribute('aria-valuenow',String(Math.round(remaining*100)/100));
+  ring.setAttribute('aria-valuetext',label);
+  chip.classList.toggle('timer-paused',paused);
+ }
 }
 // Slightly narrower during obstacle-only rounds; normal donation reach is unchanged.
 const SURVIVAL_CART_SCALE=.90;
