@@ -30,6 +30,14 @@ CREATE TABLE IF NOT EXISTS sahi_players (
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 )
 """
+CRUSH_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sahi_crush_progress (
+  nickname_key TEXT NOT NULL REFERENCES sahi_players(nickname_key) ON DELETE CASCADE,
+  level INTEGER NOT NULL CHECK (level BETWEEN 1 AND 12),
+  stars INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 3),
+  PRIMARY KEY (nickname_key, level)
+)
+"""
 DB_URL = os.environ.get("DATABASE_URL")
 
 # Public PWA assets (generated from original icon artwork).
@@ -93,6 +101,7 @@ def initialize():
         conn.execute(SCHEMA)
         conn.execute(PLAYERS_SCHEMA)
         economy.initialize(conn)
+        conn.execute(CRUSH_SCHEMA)
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -127,7 +136,7 @@ class Handler(SimpleHTTPRequestHandler):
             "/manifest.webmanifest": "hub-manifest.webmanifest",
         }
         art = hub_icons.get(path)
-        if art is None and re.fullmatch(r"/assets/hub-(?:cover|bg-(?:graffiti|retro|future|ocean)|cart-(?:classic|swift|cargo|gold))\.webp", path):
+        if art is None and re.fullmatch(r"/assets/hub-(?:cover|bg-(?:graffiti|retro|future|ocean)|cart-(?:classic|swift|cargo|gold|sprites))\.webp", path):
             art = path.rsplit("/", 1)[1]
         if art is not None:
             asset = ROOT / "hub-assets" / art
@@ -177,7 +186,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlsplit(self.path).path
-        if path not in ("/api/players", "/api/scores", "/api/economy"):
+        if path not in ("/api/players", "/api/scores", "/api/economy", "/api/crush"):
             return self.reply(404, {"error": "not_found"})
         # Limit requests and use parameterized SQL; never log the device token.
         try:
@@ -189,6 +198,11 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("invalid request")
             name = canonical_name(doc["name"])
             digest = owner_hash(doc["device_token"])
+            if path == "/api/crush":
+                level, stars = doc.get("level"), doc.get("stars")
+                if level is not None or stars is not None:
+                    if type(level) is not int or not 1 <= level <= 12 or type(stars) is not int or not 1 <= stars <= 3:
+                        raise ValueError("invalid progress")
             if path == "/api/scores":
                 score = doc["score"]
                 if type(score) is not int or not 0 <= score <= 100000:
@@ -200,6 +214,25 @@ class Handler(SimpleHTTPRequestHandler):
                 if path == "/api/players":
                     registered = register_name(conn, name, digest)
                     state = economy.wallet(conn, registered.casefold()) if registered else None
+                elif path == "/api/crush":
+                    registered = owned_name(conn, name.casefold(), digest)
+                    if registered is None:
+                        return self.reply(403, {"error": "nickname_not_owned"})
+                    key = registered.casefold()
+                    if level is not None:
+                        if level > 1 and not conn.execute(
+                            "SELECT 1 FROM sahi_crush_progress WHERE nickname_key=%s AND level=%s",
+                            (key, level - 1)
+                        ).fetchone():
+                            return self.reply(409, {"error": "level_locked"})
+                        conn.execute("""
+                            INSERT INTO sahi_crush_progress(nickname_key,level,stars)
+                            VALUES (%s,%s,%s)
+                            ON CONFLICT(nickname_key,level) DO UPDATE SET stars=EXCLUDED.stars
+                            WHERE sahi_crush_progress.stars < EXCLUDED.stars
+                        """, (key,level,stars))
+                    rows = conn.execute("SELECT level,stars FROM sahi_crush_progress WHERE nickname_key=%s", (key,)).fetchall()
+                    result = {"ok": True, "progress": {str(l): n for l,n in rows}}
                 elif path == "/api/economy":
                     registered = owned_name(conn, name.casefold(), digest)
                     if registered is None:
@@ -213,6 +246,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(200, {"ok": True, "name": registered, "economy": state})
             if path == "/api/economy":
                 return self.reply(status, result)
+            if path == "/api/crush":
+                return self.reply(200, result)
             if not saved:
                 return self.reply(403, {"error": "nickname_not_owned"})
             return self.reply(201, {"ok": True})

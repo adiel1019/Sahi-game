@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="מרוץ החסד">
-<title>סח״י – מרוץ החסד</title>
+<title>סח״י – משחקי החסד</title>
 <style>
 :root{color-scheme:dark;--navy:#0d1e40;--panel:#1a3158;--ink:#f7f9ff;--muted:#b8c9e4;--gold:#ffd36a;--green:#8ce8ad;--stroke:#ffffff20}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--navy);color:var(--ink);font-family:Arial,sans-serif}body{overscroll-behavior-y:none}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:14px;font-weight:bold}button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}button[disabled]{opacity:.5;cursor:default}[hidden]{display:none!important}button:active{transform:translateY(1px)}
@@ -299,6 +299,87 @@ body .hud .stat span{font-size:10px}body .hud .stat b{font-size:clamp(14px,4.4vw
 #gameCoins{color:#ffdb77!important;text-shadow:0 1px 5px #f8a63f70}
 @media(max-width:350px){.market-tabs button{font-size:12px}.upgrade-card,.shop-card{padding:7px}.cart-stats b{font-size:11px}.wallet-pill{padding:5px 7px}}
 @media(orientation:landscape) and (max-height:500px){body #life .heart3d{width:19px;height:19px}}
+/* Two-game start screen and the original neighborhood puzzle. */
+#home[data-screen="welcomeScreen"]{margin-inline:0}
+#welcomeScreen.game-hall{min-height:100svh;padding:18px 14px 26px;background:radial-gradient(ellipse at 50% 10%,#244d93,#071733 66%);display:flex;flex-direction:column;gap:16px}
+.game-hall .hall-brand{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 0}
+.hall-brand img{width:83px;height:83px;border-radius:21px;border:1px solid #efcb78;box-shadow:0 5px 19px #020920b3}
+.hall-brand h1{font-size:38px;line-height:1;margin:0;color:#ffe4a7;letter-spacing:-1px}
+.hall-brand p{font-size:13px;margin:8px 0 0;color:#d1e4ff;line-height:1.4}
+.hall-cover{border:1px solid #6984ad;border-radius:22px;height:clamp(160px,29svh,250px);background:linear-gradient(180deg,#08152f00,#07173112),url('/assets/hub-cover.webp') center 49%/cover no-repeat;box-shadow:0 10px 25px #0005}
+.game-hall h2{font-size:22px;margin:0;text-align:right;padding:0 3px;color:#f4f8ff}
+.hall-options{display:grid;gap:12px}
+body .hall-button{min-height:116px;padding:12px;display:flex;align-items:center;gap:12px;text-align:right;background:linear-gradient(125deg,#193e77,#10294e);border:1px solid #728fd2;border-radius:19px;box-shadow:0 4px 0 #020e27;position:relative;overflow:hidden}
+body .hall-button.hall-crush{background:linear-gradient(125deg,#135758,#163b57);border-color:#65c5b0}
+.hall-button .hall-art{width:104px;height:90px;flex:0 0 104px;display:grid;place-items:center}
+.hall-button .hall-art img{width:100%;height:100%;object-fit:contain;border-radius:13px}
+.hall-button .hall-art canvas{width:100px;height:90px}
+.hall-button .hall-desc{min-width:0;flex:1;display:grid;gap:6px}
+.hall-button b{font-size:24px;line-height:1.05;color:#ffdf93}
+.hall-button small{font-size:13px;color:#d9eaff;line-height:1.4}
+.hall-chevron{font-size:30px;color:#ffdf93}
+#home[data-screen="dashboard"] .hub-top{grid-template-columns:47px minmax(0,1fr) auto}
+#crushMap,#crushPlay,#crushResult{min-width:0}
+.crush-banner{padding:20px 16px;border-radius:20px;border:1px solid #568fc2;background:radial-gradient(ellipse at 75% 0%,#276a83,#112f54 65%);display:flex;align-items:center;gap:12px}
+.crush-banner img{width:85px;height:85px;border-radius:16px;object-fit:contain}
+.crush-banner h1{font-size:27px;color:#ffe4a7;margin:0 0 6px}
+.crush-banner p{font-size:13px;color:#d5eafa;margin:0;line-height:1.5}
+.crush-map-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crush-map-stats>div,.crush-hud>div{border:1px solid #496c9a;background:#11294b;border-radius:14px;padding:10px;text-align:center;display:grid;gap:2px}
+.crush-map-stats small,.crush-hud small{font-size:11px;color:#bcd4ec}
+.crush-map-stats b,.crush-hud b{font-size:22px;color:#ffe098;line-height:1.1}
+#crushHouses{display:grid;gap:10px;position:relative}
+body .crush-house{min-height:74px;display:flex;gap:12px;align-items:center;padding:10px 11px;text-align:right;background:linear-gradient(110deg,#142e52,#10233e);border:1px solid #45688d;border-radius:16px;box-shadow:none}
+.crush-house.current{border:2px solid #ffce69;background:linear-gradient(110deg,#224d72,#153b55)}
+.crush-house.complete{border-color:#4cae96}
+.crush-house:disabled{opacity:.53;filter:saturate(.5)}
+.crush-house-icon{width:46px;height:46px;background:linear-gradient(140deg,#256782,#163654);border:1px solid #81e5c1;border-radius:13px;display:grid;place-items:center;color:#d1ffe8;font-size:29px;flex-shrink:0}
+.crush-house-desc{display:grid;gap:4px;flex:1;min-width:0}
+.crush-house-desc b{font-size:16px;color:#f5f8ff}
+.crush-house-desc small{font-size:12px;color:#bfd1e8}
+.crush-stars{font-size:20px;color:#ffe094;letter-spacing:1px;white-space:nowrap}
+.crush-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#crushLevelTitle{font-size:20px;color:#f3f7ff;margin:0}
+.crush-request{border:1px solid #507cac;border-radius:15px;padding:9px;background:#112a4c;display:grid;gap:7px}
+.crush-request>div:first-child{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:#cce6ff}
+#crushGoals{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;min-height:44px}
+.crush-goal{display:grid;grid-template-columns:32px auto;align-items:center;border:1px solid #537ea2;background:#0a1c36;padding:3px 5px;border-radius:9px;gap:2px;color:#ffe1a4;font-size:13px}
+.crush-goal canvas{width:32px;height:32px}
+.crush-goal.done{border-color:#5bc8a0;background:#173f3b;color:#91f5c6}
+.crush-goal-track{height:6px;background:#08182f;border-radius:6px;overflow:hidden}
+#crushGoalProgress{height:100%;width:0;background:linear-gradient(90deg,#6aefca,#ffda82);transition:width .2s}
+#crushBoard{direction:ltr;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:#05152e;border:2px solid #628ec4;border-radius:15px;padding:5px;touch-action:none;user-select:none;max-width:min(100%,57svh);width:100%;margin:auto;box-shadow:0 8px 18px #0005}
+body #crushBoard .crush-cell{min-width:0;min-height:0;height:auto;padding:0;aspect-ratio:1;border-radius:9px;border:1px solid #6e8cb36b;background:radial-gradient(ellipse at 50% 38%,#35577b,#122c50);position:relative;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 1px #ffffff22;touch-action:none}
+#crushBoard .crush-cell canvas{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 2px 1px #0006)}
+#crushBoard .crush-cell.crate{background:linear-gradient(155deg,#a5763d,#654522);border:1px solid #d5af73}
+#crushBoard .crush-cell.special{background:radial-gradient(ellipse,#9970e4,#313974);border:2px solid #ffdb85;box-shadow:inset 0 0 9px #ffdd92}
+#crushBoard .crush-cell.selected,#crushBoard .crush-cell.hint{outline:2px solid #ffe49b;outline-offset:-2px;background:#557496;box-shadow:inset 0 0 13px #ffdc6f}
+.crush-mark{position:absolute;bottom:1px;right:2px;pointer-events:none;font-size:clamp(8px,2.8vw,14px);font-weight:900;color:#fff4bc;text-shadow:0 1px 2px #111}
+.crush-pop{animation:crush-pop .17s both}.crate-hit{animation:crush-hit .17s both}
+@keyframes crush-pop{50%{transform:scale(.8);filter:brightness(2)}100%{opacity:.3;transform:scale(.7)}}@keyframes crush-hit{50%{transform:rotate(-7deg);filter:brightness(1.7)}}
+#crushStatus{margin:0;text-align:center;color:#ffe2a0;font-size:14px;min-height:20px;line-height:1.25}
+.crush-bottom{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.crush-bottom small{font-size:12px;color:#bcd2ef;line-height:1.35}
+.crush-bottom button{min-height:40px}
+.crush-result-card{display:grid;gap:16px;text-align:center;align-content:center;min-height:calc(100svh - 115px);padding:16px;background:radial-gradient(ellipse at 50% 35%,#1b5074,transparent 70%);border-radius:20px}
+.crush-result-card h1{font-size:29px;color:#ffe09a;margin:0}
+.crush-result-card p{font-size:15px;color:#d5e9ff;margin:0;line-height:1.5}
+#crushResultStars{font-size:58px;color:#ffd878;text-shadow:0 4px #965c32}
+#crushResultArt{width:118px;height:118px;margin:auto;border-radius:26px}
+#crushSaveNote{color:#9fe4c0;font-size:13px}
+@media(max-width:360px){.hall-button .hall-art{width:82px;flex-basis:82px}.hall-button b{font-size:21px}.crush-house{gap:6px}.crush-house-desc b{font-size:14px}.crush-stars{font-size:16px}#crushBoard{gap:2px;padding:3px}.crush-goal{grid-template-columns:25px auto;padding:2px}.crush-goal canvas{width:25px;height:25px}}
+/* Keep purchased art throughout special rounds. Only the color grading changes. */
+body #stage[data-background]{--stage-tint:linear-gradient(#08152f50,#04122870)}
+body #stage[data-background].wave-mode{--stage-tint:linear-gradient(#9f122d65,#8f082b83)}
+body #stage[data-background].delivery-mode{--stage-tint:linear-gradient(#08774954,#07522a80)}
+body #stage[data-background="graffiti"]{background:var(--stage-tint),url('/assets/hub-bg-graffiti.webp') center/cover no-repeat}
+body #stage[data-background="retro"]{background:var(--stage-tint),url('/assets/hub-bg-retro.webp') center/cover no-repeat}
+body #stage[data-background="future"]{background:var(--stage-tint),url('/assets/hub-bg-future.webp') center/cover no-repeat}
+body #stage[data-background="ocean"]{background:var(--stage-tint),url('/assets/hub-bg-ocean.webp') center/cover no-repeat}
+body #stage[data-background]:not([data-background="original"])::before{opacity:0}
+body #stage[data-background="original"].wave-mode,body #stage[data-background="original"].delivery-mode{background:var(--stage-tint),radial-gradient(ellipse at 50% 93%,#1559d7 0,transparent 31%),radial-gradient(ellipse at 50% 35%,#0e2e92 0,#081b61 45%,#020c31 100%)}
+body #stage[data-background="original"].delivery-mode::before{filter:sepia(1) saturate(2) hue-rotate(80deg)}
+
 </style>
 <style>
 /* Color-coded radial countdowns: the icon stays readable as the ring drains. */
@@ -451,10 +532,10 @@ body #play>.overlay .dialog button{min-height:50px;width:100%}
 <main id="app">
 <section id="home" data-screen="loadingScreen">
  <div id="loadingScreen" class="cover-screen loading-screen" aria-label="מסך טעינה">
-   <div class="cover-visual"></div><div class="cover-brand"><img src="/app-icon-192.png?v=4" alt="סמל סח״י"><h1>מרוץ <span>החסד</span></h1><p>סח״י · סיירת חסד ייחודית</p></div>
+   <div class="cover-visual"></div><div class="cover-brand"><img src="/app-icon-192.png?v=4" alt="סמל סח״י"><h1>משחקי <span>החסד</span></h1><p>סח״י · סיירת חסד ייחודית</p></div>
    <div class="loading-content"><div class="loading-track"><div></div></div><p>טוען את המשחק…</p></div>
  </div>
- <div id="welcomeScreen" class="cover-screen" hidden><div class="cover-visual"></div><div class="cover-brand"><img src="/app-icon-192.png?v=4" alt="סמל סח״י"><h1>מרוץ <span>החסד</span></h1><p>סח״י · סיירת חסד ייחודית</p></div><div class="welcome-actions"><button id="welcomePlay" class="primary hub-primary" type="button">▶ שחק עכשיו</button></div></div>
+ <div id="welcomeScreen" class="game-hall" hidden><div class="hall-brand"><img src="/app-icon-192.png?v=4" alt="סמל סח״י"><div><h1>סח״י משחקים</h1><p>סיירת חסד ייחודית</p></div></div><div class="hall-cover" role="img" aria-label="נער ונערת סח״י עם עגלת תרומות"></div><h2>בחרו משחק</h2><div class="hall-options"><button id="welcomePlay" class="hall-button" type="button"><span class="hall-art"><img src="/assets/hub-cart-classic.webp" alt=""></span><span class="hall-desc"><b>מרוץ סח״י</b><small>אספו תרומות, שדרגו עגלות ושברו שיאים.</small></span><span class="hall-chevron" aria-hidden="true">‹</span></button><button id="crushPlayLink" class="hall-button hall-crush" type="button"><span class="hall-art"><canvas id="hallPuzzleArt" width="120" height="100" aria-hidden="true"></canvas></span><span class="hall-desc"><b>סח״י קראש</b><small>חברו מצרכים, פתחו קרטונים ועזרו לבתים בשכונה.</small></span><span class="hall-chevron" aria-hidden="true">‹</span></button></div></div>
  <header id="hubTop" class="hub-top" hidden><button id="navBack" type="button" aria-label="חזרה" class="hub-back">❯</button><div id="hubTitle">מרוץ החסד</div><div id="hubWallet" class="wallet-pill"><span aria-hidden="true">🪙</span> <b id="walletBalance">—</b></div></header>
  <div id="setupScreen" class="hub-screen setup-screen" hidden>
    <div class="setup-emblem"><img src="/app-icon-192.png?v=4" alt="סח״י"></div>
@@ -474,6 +555,24 @@ body #play>.overlay .dialog button{min-height:50px;width:100%}
       <div class="step-actions"><button id="characterBack" class="secondary" type="button">חזרה</button><button id="characterNext" class="primary" type="submit" disabled>כניסה למשחק ←</button></div>
     </section></form>
  </div>
+ <section id="crushMap" class="hub-screen" hidden>
+   <div class="crush-banner"><img src="/app-icon-192.png?v=4" alt="סח״י"><div><h1>סח״י קראש</h1><p>השלימו חבילות תרומה ופתחו את הבית הבא.</p></div></div>
+   <div class="crush-map-stats"><div><small>בתים שקיבלו תרומות</small><b id="crushCompleted">0 / 12</b></div><div><small>כוכבי חסד</small><b id="crushStars">0</b></div></div>
+   <div id="crushHouses" aria-label="בתי החלוקה"></div><button id="crushMapHome" class="secondary" type="button">חזרה למשחקי סח״י</button>
+ </section>
+ <section id="crushPlay" class="hub-screen" hidden>
+   <h1 id="crushLevelTitle">בית 1</h1>
+   <div class="crush-hud"><div><small>מהלכים</small><b id="crushMoves">18</b></div><div><small>קרטונים נותרו</small><b id="crushBoxes">4</b></div><div><small>ניקוד</small><b id="crushScore">0</b></div></div>
+   <div class="crush-request"><div><span>המצרכים שהבית צריך</span><span>התקדמות החלוקה</span></div><div id="crushGoals"></div><div class="crush-goal-track"><div id="crushGoalProgress"></div></div></div>
+   <p id="crushStatus" role="status">פתחו קרטונים בהתאמות שלידם</p>
+   <div id="crushBoard" role="group" aria-label="לוח מצרכים"></div>
+   <div class="crush-bottom"><small>החליקו או בחרו 2 מצרכים סמוכים. 3 זהים פותחים קרטונים לידם. 4 או 5 יוצרים כוח; לחצו עליו להפעלה.</small><button id="crushHint" class="secondary" type="button">רמז</button></div>
+ </section>
+ <section id="crushResult" class="hub-screen" hidden><div class="crush-result-card">
+   <img id="crushResultArt" src="/app-icon-192.png?v=4" alt="סח״י"><h1 id="crushResultTitle">החלוקה הושלמה!</h1><div id="crushResultStars">☆☆☆</div><p id="crushResultText"></p><small id="crushSaveNote"></small>
+   <button id="crushNext" class="primary hub-primary" type="button">לבית הבא ←</button><button id="crushRetry" class="secondary" type="button">שחקו שוב</button><button id="crushResultMap" class="secondary" type="button">למפת הבתים</button>
+ </div></section>
+
  <section id="dashboard" class="hub-screen dashboard" hidden>
    <div class="profile-bar"><img id="dashAvatar" src="/assets/deluxe-hero.webp?v=2" alt=""><div><small>ברוך הבא למרוץ החסד</small><h2 id="dashName">שלום!</h2></div><span class="profile-style" id="dashMode">3D</span></div>
    <div class="dashboard-hero"><div class="dashboard-wordmark">מרוץ <span>החסד</span></div><div class="dashboard-art"></div><div class="dashboard-play"><button id="start" class="primary hub-primary" type="button">▶ שחק עכשיו</button><p id="homeNotice" role="status" hidden></p></div></div>
@@ -588,9 +687,9 @@ function syncCharacterChoice(){
  $('characterNext').disabled=!chosenCharacter;
 }
 // Full-screen route navigation, independent of game simulation.
-const HUB_SCREENS=['loadingScreen','welcomeScreen','setupScreen','dashboard','marketPanel','leaderboard','achievements','helpScreen','styleScreen','settingsScreen'];
+const HUB_SCREENS=['loadingScreen','welcomeScreen','setupScreen','dashboard','marketPanel','leaderboard','achievements','helpScreen','styleScreen','settingsScreen','crushMap','crushPlay','crushResult'];
 let activeScreen='loadingScreen',profileVerified=false;
-const routeTitles={setupScreen:'כניסה למרוץ',dashboard:'מרוץ החסד',marketPanel:'חנות',leaderboard:'טבלת אלופים',achievements:'הישגים',helpScreen:'איך משחקים?',styleScreen:'סגנון משחק',settingsScreen:'הגדרות'};
+const routeTitles={setupScreen:'כניסה למרוץ',dashboard:'מרוץ החסד',marketPanel:'חנות',leaderboard:'טבלת אלופים',achievements:'הישגים',helpScreen:'איך משחקים?',styleScreen:'סגנון משחק',settingsScreen:'הגדרות',crushMap:'סח״י קראש',crushPlay:'חלוקת תרומות',crushResult:'סיכום החלוקה'};
 function showScreen(screen){
  if(!HUB_SCREENS.includes(screen))return;
  activeScreen=screen;
@@ -599,14 +698,16 @@ function showScreen(screen){
  const cover=screen==='loadingScreen'||screen==='welcomeScreen';
  $('hubTop').hidden=cover;
  $('hubTitle').textContent=routeTitles[screen]||'מרוץ החסד';
- $('navBack').hidden=screen==='dashboard';
- $('hubWallet').hidden=screen==='setupScreen';
+ $('navBack').hidden=false;
+ $('hubWallet').hidden=screen==='setupScreen'||screen.startsWith('crush');
  if(screen==='marketPanel'){showMarketTab('hub');renderMarket();loadMarket()}
  if(screen==='leaderboard')board();
  if(screen==='achievements')renderAchievements();
  if(screen==='styleScreen'){updateModeControls();drawModePreviews()}
  if(screen==='settingsScreen')syncSettings();
  if(screen==='dashboard'){renderDashboard();$('homeNotice').hidden=true}
+ if(screen==='crushMap')renderCrushMap();
+ if(screen==='welcomeScreen')paintHall();
  window.scrollTo(0,0)
 }
 function renderDashboard(){
@@ -638,8 +739,10 @@ function goBack(){
  if(registering||marketBusy)return;
  if(activeScreen==='setupScreen'){
   if(setupStep===2)setSetupStep(1,true);
-  else showScreen(profileVerified?'dashboard':'welcomeScreen');
- }else if(activeScreen==='marketPanel'&&marketTab!=='hub'){showMarketTab('hub');marketNotice()}
+  else showScreen('welcomeScreen');
+ }else if(activeScreen==='dashboard'||activeScreen==='crushMap')showScreen('welcomeScreen');
+ else if(activeScreen==='crushPlay'||activeScreen==='crushResult')exitCrush();
+ else if(activeScreen==='marketPanel'&&marketTab!=='hub'){showMarketTab('hub');marketNotice()}
  else showScreen(profileVerified?'dashboard':'welcomeScreen');
 }
 function syncSettings(){
@@ -656,7 +759,8 @@ function initializeSetup(){
  syncCharacterChoice();loadGirl()
 }
 function initializeHub(){
- $('welcomePlay').onclick=()=>setSetupStep(1,true);
+ $('welcomePlay').onclick=()=>chooseGame('race');
+ initCrush();loadShopSprites();
  $('navBack').onclick=goBack;
  for(const [id,route] of [['navShop','marketPanel'],['navBoard','leaderboard'],['navStyle','styleScreen'],['navAchievements','achievements'],['navHelp','helpScreen'],['navSettings','settingsScreen']])$(id).onclick=()=>showScreen(route);
  $('styleBack').onclick=()=>showScreen('dashboard');
@@ -714,7 +818,7 @@ function repaintRules(){
 function loadAtlas(force=false){
  if(atlasReady||typeof Image!=='function'||(atlasImage&&!atlasFailed&&!force))return;
  atlasFailed=false;atlasImage=new Image();atlasImage.decoding='async';
- atlasImage.onload=()=>{atlasReady=atlasImage.naturalWidth===1536&&atlasImage.naturalHeight===1536;atlasFailed=!atlasReady;updateModeControls();drawModePreviews();repaintRules();};
+ atlasImage.onload=()=>{atlasReady=atlasImage.naturalWidth===1536&&atlasImage.naturalHeight===1536;atlasFailed=!atlasReady;updateModeControls();drawModePreviews();repaintRules();paintHall();if(activeScreen==='crushPlay')renderCrushBoard();};
  atlasImage.onerror=()=>{atlasFailed=true;atlasReady=false;updateModeControls();drawModePreviews();};
  atlasImage.src='/assets/deluxe-atlas.webp?v=2'+(force?'&retry='+Date.now():'');
 }
@@ -866,6 +970,38 @@ function drawSterileMat(){
  if(!reduceFX){const yy=top+((elapsed*32)%80);g.fillStyle=rgbaHex(c,.21);g.fillRect(0,yy,W,2)}
  g.fillStyle='#caffea';g.font='bold 12px Arial';g.fillText('שטח סטרילי • אספו מהרצפה',W/2,H-111);g.restore()
 }
+// Original shop cart designs rendered as transparent sprites, composited with the
+// existing animated volunteer. Same physics/hitbox and cart stats as before.
+let shopSprite=null,shopSpriteReady=false;
+const shopFrames={
+ classic:{r:[65,46,520,532],wheels:[[268,505,22],[470,482,21]]},
+ swift:{r:[670,42,539,535],wheels:[[820,500,26],[1102,479,26]]},
+ cargo:{r:[35,660,565,550],wheels:[[132,1099,28],[335,1115,28],[470,1085,18]]},
+ gold:{r:[653,658,568,536],wheels:[[777,1092,31],[1111,1092,31]]}
+};
+function loadShopSprites(){
+ if(typeof Image!=='function')return;
+ shopSprite=new Image();shopSprite.onload=()=>{shopSpriteReady=shopSprite.naturalWidth===1254&&shopSprite.naturalHeight===1254};shopSprite.src='/assets/hub-cart-sprites.webp?v=1'
+}
+function drawShopHero(img,id,width,height){
+ if(!shopSpriteReady||!shopFrames[id]){drawAnimatedHero(skinnedHero(img,id),width,height);return}
+ const f=shopFrames[id],r=f.r;
+ // Position the opening at the existing collision axis, and align the grip with both characters' hands.
+ const dx=315,dy=196,dw=380,dh=310;
+ g.save();g.translate(-width*.68,-height);g.scale(width/768,height/512);
+ g.drawImage(shopSprite,...r,dx,dy,dw,dh);
+ if(!reduceFX&&motionStrength>.02){
+  for(const [sx,sy,rad] of f.wheels){
+   const cx=dx+(sx-r[0])*dw/r[2],cy=dy+(sy-r[1])*dh/r[3],radius=rad*Math.min(dw/r[2],dh/r[3]);
+   g.save();g.beginPath();g.arc(cx,cy,radius,0,Math.PI*2);g.clip();g.translate(cx,cy);g.rotate(wheelPhase);g.translate(-cx,-cy);g.drawImage(shopSprite,...r,dx,dy,dw,dh);g.restore()
+  }
+ }
+ // Only the volunteer and the hands remain from the full original hero sprite.
+ g.beginPath();g.moveTo(0,0);g.lineTo(347,0);g.lineTo(352,180);g.lineTo(393,193);g.lineTo(411,207);g.lineTo(410,224);g.lineTo(392,237);g.lineTo(365,239);g.lineTo(343,253);g.lineTo(331,270);g.lineTo(329,420);g.lineTo(346,479);g.lineTo(346,512);g.lineTo(0,512);g.closePath();g.clip();
+ g.translate(768*.68,512);drawAnimatedHero(img,768,512);g.restore()
+}
+function drawClassicShopHero(ctx,girl,id,left,top,size){paintIconClassic(ctx,girl?'cartGirl':'cart',left,top,size)}
+
 function drawDeluxePlayer(){
  const size=(activePower('powerWide')?1.42:1)*survivalCartScale()*currentCart().size, pulse=reduceFX?1:1+cartPulse*.10;
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
@@ -882,7 +1018,7 @@ function drawDeluxePlayer(){
  if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;
  g.translate(x+shake,bottom+bob);g.scale(facing,1);
  const girl=chosenCharacter==='girl';
- if(girl?girlHeroReady:heroReady)drawAnimatedHero(skinnedHero(girl?girlHeroImage:heroImage,currentCart().id),width,height);
+ if(girl?girlHeroReady:heroReady)drawShopHero(girl?girlHeroImage:heroImage,currentCart().id,width,height);
  else {g.scale(survivalCartScale()*currentCart().size,survivalCartScale()*currentCart().size);paintIconClassic(g,girl?'cartGirl':'cart',-100,-132,150);}
  g.restore();
 }
@@ -1043,7 +1179,11 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
   p('M40 30 L46 25 L53 29 L49 35Z','#dcab68','#916433',1.1);
   rr(51,23,6,13,2,'#efb63d','#8d651d',1.2);
   p(cart.id==='swift'?'M33 33 L63 30 L57 47 H38Z':cart.id==='cargo'?'M33 29 H63 L59 47 H37Z':'M33 31 H63 L58 47 H38Z',cart.body,'#071f62',1.8);
-  line('M33 31 H63 M38 47 H58',cart.trim,3.4);if(cart.id==='cargo')line('M35 33 H61',cart.trim,1.4);if(cart.id==='swift')line('M36 44 L40 40 M55 43 L60 39',cart.trim,1.8);if(cart.id==='gold')line('M37 33 Q48 28 59 33 M40 45 Q49 49 57 45',cart.trim,1.4);
+  line('M33 31 H63 M38 47 H58',cart.trim,3.4);
+  if(cart.id==='swift'){p('M32 34 L22 30 L39 41Z','#ffd04f','#8d6220',1);p('M35 40 L27 37 L40 45Z','#ffd04f','#8d6220',1)}
+  if(cart.id==='cargo'){line('M37 32 L40 46 M45 32 L46 46 M54 32 L53 46',cart.trim,2);p('M33 49 L38 46 H44 L48 50 M51 50 L55 46 H60 L64 49',null,cart.trim,2.8)}
+  if(cart.id==='gold'){p('M43 29 L42 23 L48 26 L51 20 L55 26 L60 23 L58 30Z','#ffcf55','#93611b',1.2);ell(51,26,2,2,'#2674de','#fff0ad',.8);line('M39 44 L43 40 M56 44 L52 40','#ffcf55',2)}
+  if(cart.id==='cargo')line('M35 33 H61',cart.trim,1.4);if(cart.id==='swift')line('M36 44 L40 40 M55 43 L60 39',cart.trim,1.8);if(cart.id==='gold')line('M37 33 Q48 28 59 33 M40 45 Q49 49 57 45',cart.trim,1.4);
   // Use the original white organization emblem; retain a vector fallback until it loads.
   const crest=document.querySelector?.('.deluxe-brand img');
   if(crest?.complete&&crest.naturalWidth>0)ctx.drawImage(crest,38,34,22,11);
@@ -1052,7 +1192,7 @@ function paintIconClassic(ctx,id,left,top,size,threeBadge=false){
    line('M47 36 L39 35 L42 38 L47 39 M51 36 L59 35 L56 38 L51 39','#fff',1.4);
    line('M48 38 L50 40','#2252a8',1);
   }
-  ell(40,53,5.5,5.5,'#162c56','#6891ca',1.4);ell(56,53,5.5,5.5,'#162c56','#6891ca',1.4);
+  ell(40,53,cart.id==='cargo'?7:5.5,cart.id==='cargo'?7:5.5,'#162c56',cart.id==='gold'?'#ffcb4f':'#6891ca',1.4);ell(56,53,cart.id==='cargo'?7:5.5,cart.id==='cargo'?7:5.5,'#162c56',cart.id==='gold'?'#ffcb4f':'#6891ca',1.4);
   ell(40,53,2.7,2.7,cart.trim,'#a67713',1);ell(56,53,2.7,2.7,cart.trim,'#a67713',1);
   if(animated){for(const cx of [40,56]){ctx.save();ctx.translate(cx,53);ctx.rotate(wheelPhase);for(let i=0;i<4;i++){line('M0 -2.1 V-4.8',i===0?'#fff1bf':'#9cb9e8',i===0?1.6:1.05);ctx.rotate(Math.PI/2)}ctx.restore()}}break;
  }
@@ -1835,7 +1975,7 @@ async function registerProfile(){
  playerName=result;loadAchievements(result);$('player').value=result;profileVerified=true;
  if(!setEconomy(result,deviceToken,walletData)){economyReady=false;economyOwner=result;economyToken=deviceToken;economyState=defaultEconomy();renderMarket()}
  try{localStorage.sahiNicknameV2=playerName}catch(e){}
- flushCoinClaims();showScreen('dashboard');return true
+ flushCoinClaims();showScreen(selectedGame==='crush'?'crushMap':'dashboard');if(selectedGame==='crush')syncCrush();return true
 }
 function newMatch(){
  if(registering||marketBusy||(phase!=='home'&&phase!=='ended'))return;
@@ -2046,12 +2186,274 @@ function draw(){
  if(activePower('powerShield'))drawShieldBack();
  const shake=reduceFX?0:Math.sin(impact*60)*impact*13;
  const pulse=reduceFX?1:1+cartPulse*.12;
- if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*currentCart().size*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse*currentCart().size);if(wave){g.translate(0,40);g.scale(survivalCartScale(),survivalCartScale());g.translate(0,-40)}g.translate(0,-(H-88));paintIconClassic(g,chosenCharacter==='girl'?'cartGirl':'cart',-77,H-149,110);g.restore();}
+ if(displayMode==='3d'&&atlasReady){drawDeluxePlayer()}else{g.save();if(wave&&wave.hitCooldown>0&&Math.floor(wave.hitCooldown*12)%2===0)g.globalAlpha=.5;g.translate(x+shake,H-88+(reduceFX?0:Math.sin(stepPhase*2)*2*motionStrength));g.scale((activePower('powerWide')?1.5:1)*pulse*currentCart().size*(x<W*.20?-1:x>W*.80?1:travelFacing),pulse*currentCart().size);if(wave){g.translate(0,40);g.scale(survivalCartScale(),survivalCartScale());g.translate(0,-40)}g.translate(0,-(H-88));drawClassicShopHero(g,chosenCharacter==='girl',currentCart().id,-77,H-149,110);g.restore();}
  if(activePower('powerShield'))drawShieldFront();
  if(!(wave?.intro>0||delivery?.intro>0))drawFX();
 }
 function frame(t){const dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(phase==='playing'){update(dt);draw()}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
+
+// Original donation matching game. Houses, packing crates and board layouts are original.
+const Crush=(()=>{
+ const N=7, COUNT=49;
+ const types=['flour','oil','rice','can','pasta','soap'];
+ const more=['flour','oil','rice','can','shirt','soap'];
+ const layouts=[
+ [16,18,30,32],[9,11,23,25,37],[10,15,19,29,33,38],[8,12,22,26,36,40],
+ [9,11,16,18,30,32,38],[10,16,18,22,26,30,32,38],
+ [8,12,16,18,30,32,36,40],[9,11,21,27,31,37,39],
+ [8,12,15,19,29,33,36,40],[10,16,18,22,26,30,32,38],
+ [8,10,12,22,26,36,38,40],[9,11,15,19,24,29,33,37,39]
+ ];
+ const titles=['משפחה ראשונה','בית בפינת הרחוב','משפחת השכונה','בית עם גינה','בדרך לבית הספר','בית החברים','משפחה חדשה בשכונה','בית של נתינה','השכנים הטובים','בית בקצה הרחוב','לב השכונה','חלוקת חסד גדולה'];
+ const config=(level)=>({level,title:titles[level-1],moves:[18,19,20,21,23,24,24,24,26,26,27,29][level-1],kinds:level<=3?types.slice(0,5):level<=6?types:more,crates:layouts[level-1].map((i,j)=>({i,hp:level>=5&&(j+level)%3===0?2:1,product:types[(j+level-1)%types.length]}))});
+ const rng=(seed)=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+ const row=i=>Math.floor(i/N),col=i=>i%N;
+ const neighbors=i=>[i-N,i+N,...(col(i)>0?[i-1]:[]),...(col(i)<N-1?[i+1]:[])].filter(j=>j>=0&&j<COUNT);
+ const adjacent=(a,b)=>Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0&&a<COUNT&&b<COUNT&&neighbors(a).includes(b);
+ function runs(board){
+  const out=[];
+  for(const vertical of [false,true])for(let line=0;line<N;line++){
+   let run=[],last=null;
+   for(let k=0;k<=N;k++){
+    const i=vertical?k*N+line:line*N+k,c=k<N?board[i]:null;
+    const type=c&&!c.crate?c.type:null;
+    if(type!==last||type===null){if(run.length>=3)out.push({cells:run,vertical});run=[]}
+    if(type!==null)run.push(i);
+    last=type;
+   }
+  }
+  return out;
+ }
+ function swap(board,a,b){[board[a],board[b]]=[board[b],board[a]]}
+ function legalMoves(board){
+  const found=[];
+  for(let a=0;a<COUNT;a++)if(board[a]&&!board[a].crate){
+   if(board[a].special)found.push([a,a]);
+   for(const b of neighbors(a))if(b>a&&board[b]&&!board[b].crate){
+    swap(board,a,b);const ok=runs(board).some(r=>r.cells.includes(a)||r.cells.includes(b));swap(board,a,b);
+    if(ok)found.push([a,b]);
+   }
+  }
+  return found;
+ }
+ function fill(s){for(let x=0;x<N;x++){
+  let end=N-1;
+  while(end>=0){
+   const i=end*N+x;if(s.board[i]?.crate){end--;continue}
+   let top=end;while(top>0&&!s.board[(top-1)*N+x]?.crate)top--;
+   const pieces=[];for(let y=end;y>=top;y--){const p=s.board[y*N+x];if(p)pieces.push(p)}
+   for(let y=end;y>=top;y--)s.board[y*N+x]=pieces.shift()||{type:s.cfg.kinds[Math.floor(s.random()*s.cfg.kinds.length)]};
+   end=top-1;
+  }
+ }}
+ function shuffle(s){
+  // Preserve crate locations/HP, regenerate the movable pieces with no automatic matches.
+  for(let attempt=0;attempt<300;attempt++){
+   for(let i=0;i<COUNT;i++)if(!s.board[i]?.crate){
+    const forbidden=new Set();
+    if(col(i)>=2&&s.board[i-1]?.type===s.board[i-2]?.type)forbidden.add(s.board[i-1]?.type);
+    if(row(i)>=2&&s.board[i-N]?.type===s.board[i-2*N]?.type)forbidden.add(s.board[i-N]?.type);
+    const choices=s.cfg.kinds.filter(k=>!forbidden.has(k));s.board[i]={type:choices[Math.floor(s.random()*choices.length)]}
+   }
+   if(!runs(s.board).length&&legalMoves(s.board).length)return true;
+  }
+  return false;
+ }
+ function create(level,seed=Date.now()){
+  if(level<1||level>layouts.length)throw Error('invalid level');
+  const cfg=config(level),s={cfg,moves:cfg.moves,board:Array(COUNT).fill(null),random:rng(seed),opened:0,products:{},score:0,ended:false,won:false};
+  for(const c of cfg.crates)s.board[c.i]={crate:true,hp:c.hp,product:c.product};
+  if(!shuffle(s))throw Error('cannot create board');return s;
+ }
+ function step(s,groups,activate=-1,preferred=-1){
+  const clear=new Set(),specials=new Map(),seen=new Map();
+  for(const r of groups)for(const i of r.cells){clear.add(i);seen.set(i,(seen.get(i)||0)+1)}
+  if(activate>=0)clear.add(activate);
+  for(const r of groups){
+   const overlap=r.cells.find(i=>seen.get(i)>1);
+   if(r.cells.length<4&&overlap===undefined)continue;
+   const i=overlap??(r.cells.includes(preferred)?preferred:r.cells[Math.floor(r.cells.length/2)]);
+   if(!s.board[i]?.special){
+    const kind=r.cells.length>=5||overlap!==undefined?'burst':r.vertical?'col':'row';
+    if(specials.get(i)?.special!=='burst')specials.set(i,{type:s.board[i].type,special:kind});
+   }
+  }
+  // Chain all existing specials. Their beams also strike crates directly.
+  for(const i of clear){
+   const p=s.board[i];if(!p?.special)continue;
+   if(p.special==='row')for(let x=0;x<N;x++)clear.add(row(i)*N+x);
+   if(p.special==='col')for(let y=0;y<N;y++)clear.add(y*N+col(i));
+   if(p.special==='burst')for(let y=Math.max(0,row(i)-2);y<=Math.min(N-1,row(i)+2);y++)for(let x=Math.max(0,col(i)-2);x<=Math.min(N-1,col(i)+2);x++)clear.add(y*N+x);
+  }
+  const hits=new Set();for(const i of clear){if(s.board[i]?.crate)hits.add(i);else for(const j of neighbors(i))if(s.board[j]?.crate)hits.add(j)}
+  const opened=[];
+  for(const i of hits){const p=s.board[i];if(--p.hp<=0){s.board[i]=null;s.opened++;s.products[p.product]=(s.products[p.product]||0)+1;opened.push({i,product:p.product})}}
+  let removed=0;
+  for(const i of clear){if(hits.has(i))continue;if(s.board[i]){removed++;s.board[i]=specials.get(i)||null}}
+  s.score+=removed*10+opened.length*100;
+  return {clear:[...clear],hits:[...hits],opened,specials:[...specials.keys()],removed};
+ }
+ function tryMove(s,a,b){
+  if(s.ended||s.moves<=0||!Number.isInteger(a)||!Number.isInteger(b)||!s.board[a]||!s.board[b]||s.board[a].crate||s.board[b].crate)return null;
+  let activate=-1,groups=[];
+  if(a===b){if(!s.board[a].special)return null;activate=a}
+  else{
+   if(!adjacent(a,b))return null;
+   swap(s.board,a,b);groups=runs(s.board);
+   if(!groups.some(r=>r.cells.includes(a)||r.cells.includes(b))){swap(s.board,a,b);return null}
+  }
+  s.moves--;return {groups,activate,preferred:b};
+ }
+ function finish(s){
+  s.won=s.opened===s.cfg.crates.length;s.ended=s.won||s.moves===0;
+  let shuffled=false;if(!s.ended&&!legalMoves(s.board).length){shuffle(s);shuffled=true}
+  return {ended:s.ended,won:s.won,shuffled,stars:s.won?(s.moves>=Math.ceil(s.cfg.moves*.30)?3:s.moves>=1?2:1):0};
+ }
+ return {N,COUNT,config,levels:layouts.length,neighbors,adjacent,runs,legalMoves,create,shuffle,fill,step,tryMove,finish};
+})();
+
+// The match-3 game shares the existing player identity and original 3D item atlas.
+let selectedGame='race',crushState=null,crushSelection=-1,crushBusy=false,crushEpoch=0,crushProgress={},crushOwner='',crushSyncing=false,crushPointer=null;
+const crushItemName=id=>foods.find(f=>f[0]===id)?.[1]||id;
+const crushKey=()=> 'sahiCrushV1:'+encodeURIComponent(playerName.toLowerCase());
+function crushLocal(){
+ if(crushOwner===playerName)return;
+ crushOwner=playerName;crushProgress={};
+ try{const v=JSON.parse(localStorage[crushKey()]||'{}');for(const [k,n] of Object.entries(v))if(Number(k)>=1&&Number(k)<=Crush.levels&&Number.isInteger(n)&&n>=1&&n<=3)crushProgress[k]=n}catch{}
+}
+function crushSave(){try{localStorage[crushKey()]=JSON.stringify(crushProgress)}catch{}}
+function crushUnlocked(){let n=1;while(crushProgress[n]&&n<Crush.levels)n++;return n}
+async function crushCloud(level=null,stars=null){
+ if(!profileVerified||!playerName||!deviceToken)return;
+ const owner=playerName,token=deviceToken;
+ try{
+  const resp=await fetch('/api/crush',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({name:owner,device_token:token,...(level?{level,stars}:{})})});
+  if(!resp.ok)throw Error('sync');
+  const data=await resp.json();if(playerName!==owner||deviceToken!==token)return;
+  for(const [k,n] of Object.entries(data.progress||{}))if(Number(k)>=1&&Number(k)<=Crush.levels&&Number.isInteger(n)&&n>=1&&n<=3)crushProgress[k]=Math.max(crushProgress[k]||0,n);
+  crushSave();$('crushSaveNote').textContent='ההתקדמות נשמרה';
+  if(activeScreen==='crushMap')renderCrushMap();
+  return data.progress||{};
+ }catch{if(playerName===owner)$('crushSaveNote').textContent='ההתקדמות נשמרת במכשיר עד לחיבור מחדש'}
+}
+async function syncCrush(){
+ if(crushSyncing)return;crushSyncing=true;const owner=playerName;
+ try{const remote=await crushCloud();if(!remote)return;for(let i=1;i<=Crush.levels&&crushProgress[i]&&playerName===owner;i++)if((remote[i]||0)<crushProgress[i])await crushCloud(i,crushProgress[i])}finally{crushSyncing=false}
+}
+function chooseGame(which){
+ selectedGame=which;
+ if(profileVerified){showScreen(which==='crush'?'crushMap':'dashboard');if(which==='crush')syncCrush();return}
+ // Preserve the previous sign-up flow, for both games.
+ setSetupStep(1,true);
+}
+function crushCanvas(el,id,size=96){
+ const ctx=el.getContext('2d');ctx.clearRect(0,0,size,size);paintIcon(ctx,id,0,0,size,'3d');
+}
+function renderCrushMap(){
+ crushLocal();const unlocked=crushUnlocked(),completed=Object.keys(crushProgress).length;
+ $('crushCompleted').textContent=completed+' / '+Crush.levels;
+ $('crushStars').textContent=Object.values(crushProgress).reduce((a,b)=>a+b,0);
+ const list=$('crushHouses');list.replaceChildren();
+ for(let i=1;i<=Crush.levels;i++){
+  const cfg=Crush.config(i),b=document.createElement('button');b.type='button';b.className='crush-house'+(crushProgress[i]?' complete':'')+(i===unlocked?' current':'');b.disabled=i>unlocked;
+  const icon=document.createElement('span');icon.className='crush-house-icon';icon.textContent=i>unlocked?'🔒':crushProgress[i]?'✓':'⌂';
+  const desc=document.createElement('span');desc.className='crush-house-desc';
+  const title=document.createElement('b');title.textContent=i+'. '+cfg.title;desc.append(title);
+  const detail=document.createElement('small');detail.textContent=cfg.crates.length+' קרטונים · '+cfg.moves+' מהלכים';desc.append(detail);
+  const stars=document.createElement('span');stars.className='crush-stars';stars.textContent='★'.repeat(crushProgress[i]||0)+'☆'.repeat(3-(crushProgress[i]||0));
+  b.append(icon,desc,stars);b.onclick=()=>startCrush(i);list.append(b)
+ }
+}
+const crushTileColors={flour:'#f9e8c2',oil:'#edc858',rice:'#d7edff',can:'#f9ac92',pasta:'#ffbf6b',soap:'#80e1eb',shirt:'#8aaeff'};
+function renderCrushBoard(){
+ const s=crushState;if(!s)return;
+ const board=$('crushBoard'),children=board.children;
+ if(children.length!==49){board.replaceChildren();for(let i=0;i<49;i++){
+  const b=document.createElement('button');b.type='button';b.className='crush-cell';b.dataset.i=i;
+  const cv=document.createElement('canvas');cv.width=96;cv.height=96;cv.setAttribute('aria-hidden','true');b.append(cv);
+  const mark=document.createElement('span');mark.className='crush-mark';b.append(mark);
+  b.onclick=e=>{if(e.detail===0||!crushPointer)crushTap(i)};board.append(b)
+ }}
+ for(let i=0;i<49;i++){
+  const p=s.board[i],b=board.children[i],cv=b.firstElementChild,mark=b.lastElementChild;
+  b.className='crush-cell'+(p?.crate?' crate':'')+(p?.special?' special':'')+(i===crushSelection?' selected':'');
+  b.style.setProperty('--piece',crushTileColors[p?.type]||'#ffd59b');
+  b.setAttribute('aria-label',p?.crate?'קרטון '+crushItemName(p.product)+' · '+p.hp+' שכבות':p?(crushItemName(p.type)+(p.special?' · כוח מיוחד':'')):'ריק');
+  cv.getContext('2d').clearRect(0,0,96,96);
+  if(p?.crate){crushCanvas(cv,'parcel');mark.textContent=p.hp>1?'🔒 2':'🔒'}
+  else if(p){crushCanvas(cv,p.type);mark.textContent=p.special==='burst'?'✦':p.special==='row'?'↔':p.special==='col'?'↕':''}else mark.textContent='';
+ }
+ $('crushMoves').textContent=s.moves;$('crushBoxes').textContent=s.cfg.crates.length-s.opened;$('crushScore').textContent=s.score;
+ $('crushGoalProgress').style.width=(s.opened/s.cfg.crates.length*100)+'%';
+ const goals=$('crushGoals');goals.replaceChildren();
+ const totals={};for(const c of s.cfg.crates)totals[c.product]=(totals[c.product]||0)+1;
+ for(const [id,n] of Object.entries(totals)){const span=document.createElement('span');span.className='crush-goal'+((s.products[id]||0)>=n?' done':'');const cv=document.createElement('canvas');cv.width=96;cv.height=96;crushCanvas(cv,id);const count=document.createElement('b');count.textContent=(s.products[id]||0)+'/'+n;span.title=crushItemName(id);span.append(cv,count);goals.append(span)}
+}
+function startCrush(level){
+ if(!profileVerified||level>crushUnlocked()||level<1)return;
+ crushEpoch++;crushBusy=false;crushSelection=-1;crushState=Crush.create(level);audioUnlock();loadAtlas(atlasFailed);
+ $('crushLevelTitle').textContent='בית '+level+' · '+crushState.cfg.title;
+ $('crushStatus').textContent='פתחו את הקרטונים בהתאמות שלידם';
+ showScreen('crushPlay');renderCrushBoard();
+}
+function crushTap(i){
+ const s=crushState;if(!s||s.ended||crushBusy||activeScreen!=='crushPlay')return;
+ const p=s.board[i];if(!p||p.crate){$('crushStatus').textContent='התאימו 3 מצרכים ליד הקרטון כדי לפתוח אותו';return}
+ if(crushSelection===i){if(p.special)crushMove(i,i);else{crushSelection=-1;renderCrushBoard()}return}
+ if(Crush.adjacent(crushSelection,i)){crushMove(crushSelection,i);return}
+ if(p.special){crushMove(i,i);return}
+ crushSelection=i;renderCrushBoard()
+}
+const crushWait=ms=>new Promise(r=>setTimeout(r,reduceFX?0:ms));
+async function crushMove(a,b){
+ if(crushBusy||!crushState||activeScreen!=='crushPlay')return;
+ const s=crushState,epoch=crushEpoch;crushSelection=-1;
+ let pending=Crush.tryMove(s,a,b);
+ if(!pending){$('crushStatus').textContent='אין התאמה — המהלך לא ירד';renderCrushBoard();return}
+ crushBusy=true;renderCrushBoard();let chain=0;
+ while(pending.groups.length||pending.activate>=0){
+  if(epoch!==crushEpoch)return;chain++;
+  const result=Crush.step(s,pending.groups,pending.activate,pending.preferred);
+  for(const i of result.clear)$('crushBoard').children[i]?.classList.add('crush-pop');
+  for(const i of result.hits)$('crushBoard').children[i]?.classList.add('crate-hit');
+  playEffect(result.opened.length?'kindness':'food');
+  if(hapticSupported&&hapticsEnabled)try{navigator.vibrate(result.opened.length?[25,25,45]:20)}catch{}
+  $('crushStatus').textContent=result.opened.length?'נפתחה תרומה! '+result.opened.map(o=>crushItemName(o.product)).join(' · '):result.specials.length?'כוח חסד נוצר!':chain>1?'שרשרת חסד ×'+chain:'התאמה יפה!';
+  await crushWait(170);if(epoch!==crushEpoch)return;
+  Crush.fill(s);renderCrushBoard();await crushWait(150);if(epoch!==crushEpoch)return;
+  pending={groups:Crush.runs(s.board),activate:-1,preferred:-1};
+  if(chain>=50){Crush.shuffle(s);break}
+ }
+ const end=Crush.finish(s);crushBusy=false;renderCrushBoard();
+ if(end.ended){
+  if(end.won){crushProgress[s.cfg.level]=Math.max(crushProgress[s.cfg.level]||0,end.stars);crushSave();$('crushSaveNote').textContent='שומר התקדמות…';crushCloud(s.cfg.level,end.stars)}
+  $('crushResultTitle').textContent=end.won?'החלוקה הושלמה!':'לא נורא, מנסים שוב!';
+  $('crushResultStars').textContent='★'.repeat(end.stars)+'☆'.repeat(3-end.stars);
+  $('crushResultText').textContent=end.won?'כל התרומות הגיעו לבית. עשיתם טוב!':'פתחתם '+s.opened+' מתוך '+s.cfg.crates.length+' קרטונים.';
+  $('crushNext').hidden=!end.won||s.cfg.level>=Crush.levels;
+  $('crushSaveNote').hidden=!end.won;showScreen('crushResult');
+ }else if(end.shuffled)$('crushStatus').textContent='המצרכים עורבבו כדי שתוכלו להמשיך';
+}
+function exitCrush(){crushEpoch++;crushState=null;crushBusy=false;crushSelection=-1;stopEffects();showScreen('crushMap');syncCrush()}
+function initCrush(){
+ $('crushPlayLink').onclick=()=>chooseGame('crush');$('crushMapHome').onclick=()=>showScreen('welcomeScreen');$('crushResultMap').onclick=exitCrush;
+ $('crushRetry').onclick=()=>startCrush(crushState?.cfg.level||1);
+ $('crushNext').onclick=()=>startCrush((crushState?.cfg.level||0)+1);
+ $('crushHint').onclick=()=>{if(crushBusy||!crushState)return;const move=Crush.legalMoves(crushState.board)[0];if(!move)return;for(const i of move)$('crushBoard').children[i]?.classList.add('hint');$('crushStatus').textContent='נסו את המצרכים המוארים'};
+ const board=$('crushBoard');
+ board.addEventListener('pointerdown',e=>{const cell=e.target.closest?.('.crush-cell');if(cell&&!crushBusy){crushPointer={i:Number(cell.dataset.i),x:e.clientX,y:e.clientY,id:e.pointerId};board.setPointerCapture?.(e.pointerId)}});
+ board.addEventListener('pointerup',e=>{const p=crushPointer;crushPointer=null;if(!p||p.id!==e.pointerId||crushBusy)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>16){const b=p.i+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):Math.sign(dy)*7);if(Crush.adjacent(p.i,b))crushMove(p.i,b)}
+  else crushTap(p.i)
+ });
+ board.addEventListener('pointercancel',()=>{crushPointer=null});
+ // Pointer actions are handled on the board; suppress the synthetic follow-up click.
+ board.addEventListener('click',e=>{if(e.detail>0)e.stopImmediatePropagation()},true);
+ window.addEventListener('online',()=>{if(profileVerified)syncCrush()});
+}
+
+function paintHall(){const cv=$('hallPuzzleArt');if(!cv)return;const ctx=cv.getContext('2d');ctx.clearRect(0,0,120,100);for(const [id,x,y,w] of [['flour',0,0,50],['oil',52,0,50],['rice',26,45,50],['parcel',72,45,45]])paintIcon(ctx,id,x,y,w,'3d')}
 
 initializeModes();
 initializeSetup();
