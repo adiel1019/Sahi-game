@@ -26,6 +26,7 @@ CARTS = {
     "gold": {"label": "אלופת החסד", "desc": "עגלה מוזהבת ומאוזנת", "price": 110, "size": 1.06, "speed": 1.09, "capacity": 6, "color": "#ffd571", "body": "#be8a27", "trim": "#ffe8a1"},
 }
 CART_STATS = ("size", "speed", "capacity")
+BACKGROUNDS = {'original': {'label': 'סח״י קלאסי', 'price': 0}, 'graffiti': {'label': 'סח״י גרפיטי', 'price': 30}, 'retro': {'label': 'סח״י רטרו', 'price': 45}, 'future': {'label': 'סח״י 2077', 'price': 65}, 'ocean': {'label': 'סח״י באוקיינוס', 'price': 55}}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sahi_wallets (
@@ -35,6 +36,8 @@ CREATE TABLE IF NOT EXISTS sahi_wallets (
     owned_carts TEXT[] NOT NULL DEFAULT ARRAY['classic']::TEXT[],
     cart_levels JSONB NOT NULL DEFAULT '{}'::jsonb,
     selected_cart TEXT NOT NULL DEFAULT 'classic',
+    owned_backgrounds TEXT[] NOT NULL DEFAULT ARRAY['original']::TEXT[],
+    selected_background TEXT NOT NULL DEFAULT 'original',
     revision BIGINT NOT NULL DEFAULT 0 CHECK (revision >= 0)
 )
 """
@@ -47,7 +50,7 @@ CREATE TABLE IF NOT EXISTS sahi_coin_claims (
     PRIMARY KEY (nickname_key, claim_id)
 )
 """
-SELECT = """SELECT coins,power_levels,owned_carts,cart_levels,selected_cart,revision
+SELECT = """SELECT coins,power_levels,owned_carts,cart_levels,selected_cart,revision,owned_backgrounds,selected_background
 FROM sahi_wallets WHERE nickname_key=%s"""
 # Expand the historical claim constraint without touching past balances or
 # claims (old coin bags legitimately awarded up to 10).
@@ -66,8 +69,14 @@ BEGIN
 END;
 $$;
 """
+BACKGROUND_MIGRATION = """
+ALTER TABLE sahi_wallets
+    ADD COLUMN IF NOT EXISTS owned_backgrounds TEXT[] NOT NULL DEFAULT ARRAY['original']::TEXT[],
+    ADD COLUMN IF NOT EXISTS selected_background TEXT NOT NULL DEFAULT 'original'
+"""
 def initialize(conn):
     conn.execute(SCHEMA)
+    conn.execute(BACKGROUND_MIGRATION)
     conn.execute(CLAIMS_SCHEMA)
     conn.execute(CLAIMS_MIGRATION)
 
@@ -75,7 +84,8 @@ def wallet(conn, key, lock=False):
     conn.execute("INSERT INTO sahi_wallets(nickname_key) VALUES (%s) ON CONFLICT (nickname_key) DO NOTHING", (key,))
     row = conn.execute(SELECT + (" FOR UPDATE" if lock else ""), (key,)).fetchone()
     return {"coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
-            "cart_levels": {k: dict(v) for k, v in row[3].items()}, "selected_cart": row[4], "revision": int(row[5])}
+            "cart_levels": {k: dict(v) for k, v in row[3].items()}, "selected_cart": row[4], "revision": int(row[5]),
+            "owned_backgrounds": list(row[6]), "selected_background": row[7]}
 
 def response(state, **extra):
     return {"ok": True, "economy": state, **extra}
@@ -86,9 +96,9 @@ def error(code, state=None, status=400):
 def changed(conn, key, state):
     state["revision"] += 1
     conn.execute("""UPDATE sahi_wallets SET coins=%s,power_levels=%s::jsonb,owned_carts=%s::text[],
-        cart_levels=%s::jsonb,selected_cart=%s,revision=%s WHERE nickname_key=%s""",
+        cart_levels=%s::jsonb,selected_cart=%s,revision=%s,owned_backgrounds=%s::text[],selected_background=%s WHERE nickname_key=%s""",
         (state["coins"], json.dumps(state["power_levels"]), state["owned_carts"], json.dumps(state["cart_levels"]),
-         state["selected_cart"], state["revision"], key))
+         state["selected_cart"], state["revision"], state["owned_backgrounds"], state["selected_background"], key))
 
 def valid_level(value):
     return type(value) is int and 1 <= value <= MAX_LEVEL
@@ -96,7 +106,7 @@ def valid_level(value):
 def action(conn, key, doc):
     """Caller has already authenticated ownership; the wallet row serializes writes."""
     verb = doc.get("action", "read")
-    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart"):
+    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart", "buy_background", "equip_background"):
         return error("invalid_action")
     state = wallet(conn, key, lock=verb != "read")
     if verb == "read":
@@ -120,6 +130,23 @@ def action(conn, key, doc):
     item = doc.get("item")
     if not isinstance(item, str):
         return error("invalid_item", state)
+    if verb in ("buy_background", "equip_background"):
+        if item not in BACKGROUNDS:
+            return error("invalid_item", state)
+        if item not in state["owned_backgrounds"]:
+            if verb == "equip_background":
+                return error("background_locked", state, 403)
+            price = BACKGROUNDS[item]["price"]
+            if state["coins"] < price:
+                return error("insufficient_coins", state, 409)
+            state["coins"] -= price
+            state["owned_backgrounds"].append(item)
+        elif verb == "buy_background":
+            return 200, response(state)
+        if state["selected_background"] != item:
+            state["selected_background"] = item
+            changed(conn, key, state)
+        return 200, response(state)
     if verb == "upgrade_power":
         if item not in POWERS:
             return error("invalid_item", state)
