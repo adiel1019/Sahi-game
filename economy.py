@@ -19,12 +19,7 @@ POWERS = {
     "powerSterile": {"label": "שטח סטרילי", "base": 8, "step": 2},
     "delivery": {"label": "חלוקת חסד", "base": 12, "step": 2},
 }
-CARTS = {
-    "classic": {"label": "העגלה הקלאסית", "desc": "העגלה המקורית של סח״י", "price": 0, "size": 1, "speed": 1, "capacity": 5, "color": "#3289ff", "body": "#124bbd", "trim": "#ffc63b"},
-    "swift": {"label": "שליח זריז", "desc": "קטנה וזריזה במיוחד", "price": 45, "size": .90, "speed": 1.15, "capacity": 4, "color": "#42e5d6", "body": "#087f83", "trim": "#9dfff1"},
-    "cargo": {"label": "לב רחב", "desc": "גדולה, עם קיבולת מוגברת", "price": 70, "size": 1.15, "speed": .97, "capacity": 7, "color": "#bc9bff", "body": "#6332ad", "trim": "#e0c5ff"},
-    "gold": {"label": "אלופת החסד", "desc": "עגלה מוזהבת ומאוזנת", "price": 110, "size": 1.06, "speed": 1.09, "capacity": 6, "color": "#ffd571", "body": "#be8a27", "trim": "#ffe8a1"},
-}
+CARTS = {'classic': {'label': 'העגלה הקלאסית', 'desc': 'העגלה המקורית של סח״י', 'price': 0, 'size': 1, 'speed': 1, 'capacity': 5, 'color': '#3289ff', 'body': '#124bbd', 'trim': '#ffc63b', 'unlock_score': 0}, 'swift': {'label': 'שליח זריז', 'desc': 'מהירה יותר, עם שטח איסוף וקיבולת משופרים', 'price': 50, 'size': 1.08, 'speed': 1.16, 'capacity': 7, 'color': '#42e5d6', 'body': '#087f83', 'trim': '#9dfff1', 'unlock_score': 100}, 'cargo': {'label': 'לב רחב', 'desc': 'עגלה חזקה ורחבה לחבילות רבות', 'price': 100, 'size': 1.16, 'speed': 1.32, 'capacity': 9, 'color': '#bc9bff', 'body': '#6332ad', 'trim': '#e0c5ff', 'unlock_score': 200}, 'gold': {'label': 'אלופת החסד', 'desc': 'העגלה המתקדמת ביותר של סח״י', 'price': 180, 'size': 1.24, 'speed': 1.48, 'capacity': 12, 'color': '#ffd571', 'body': '#be8a27', 'trim': '#ffe8a1', 'unlock_score': 300}}
 CART_STATS = ("size", "speed", "capacity")
 BACKGROUNDS = {'original': {'label': 'סח״י קלאסי', 'price': 0}, 'graffiti': {'label': 'סח״י גרפיטי', 'price': 30}, 'retro': {'label': 'סח״י רטרו', 'price': 45}, 'future': {'label': 'סח״י 2077', 'price': 65}, 'ocean': {'label': 'סח״י באוקיינוס', 'price': 55}}
 
@@ -83,7 +78,8 @@ def initialize(conn):
 def wallet(conn, key, lock=False):
     conn.execute("INSERT INTO sahi_wallets(nickname_key) VALUES (%s) ON CONFLICT (nickname_key) DO NOTHING", (key,))
     row = conn.execute(SELECT + (" FOR UPDATE" if lock else ""), (key,)).fetchone()
-    return {"coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
+    high = conn.execute("SELECT score FROM sahi_scores WHERE nickname_key=%s", (key,)).fetchone()
+    return {"best_score": int(high[0]) if high else 0, "coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
             "cart_levels": {k: dict(v) for k, v in row[3].items()}, "selected_cart": row[4], "revision": int(row[5]),
             "owned_backgrounds": list(row[6]), "selected_background": row[7]}
 
@@ -168,6 +164,9 @@ def action(conn, key, doc):
     if verb == "buy_cart":
         if item in state["owned_carts"]:
             return 200, response(state)
+        # Already purchased carts remain available. New carts require a persisted personal record.
+        if state["best_score"] < CARTS[item]["unlock_score"]:
+            return error("score_locked", state, 403)
         price = CARTS[item]["price"]
         if state["coins"] < price:
             return error("insufficient_coins", state, 409)
