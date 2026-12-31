@@ -2338,7 +2338,7 @@ async function crushCloud(level=null,stars=null){
  }catch{if(playerName===owner)$('crushSaveNote').textContent='ההתקדמות נשמרת במכשיר עד לחיבור מחדש'}
 }
 async function syncCrush(){
- if(crushSyncing)return;crushSyncing=true;const owner=playerName;
+ if(crushSyncing||!profileVerified||!playerName)return;crushLocal();crushSyncing=true;const owner=playerName;
  try{const remote=await crushCloud();if(!remote)return;for(let i=1;i<=Crush.levels&&crushProgress[i]&&playerName===owner;i++)if((remote[i]||0)<crushProgress[i])await crushCloud(i,crushProgress[i])}finally{crushSyncing=false}
 }
 function chooseGame(which){
