@@ -30,7 +30,7 @@ POWERS = {
     "powerShield": {"label": "מגן", "base": 6, "step": 1.5},
     "powerMagnet": {"label": "מגנט", "base": 1, "step": 0.5},
     "powerSterile": {"label": "שטח סטרילי", "base": 8, "step": 2},
-    "delivery": {"label": "חלוקת חסד", "base": 12, "step": 2},
+    "delivery": {"label": "חלוקת חסד", "base": 36, "step": 5},
 }
 CARTS = {'classic': {'label': 'העגלה הקלאסית', 'desc': 'העגלה המקורית של סח״י', 'price': 0, 'size': 1, 'speed': 1, 'capacity': 5, 'color': '#3289ff', 'body': '#124bbd', 'trim': '#ffc63b', 'unlock_score': 0}, 'swift': {'label': 'שליח זריז', 'desc': 'מהירה יותר, עם שטח איסוף וקיבולת משופרים', 'price': 50, 'size': 1.08, 'speed': 1.16, 'capacity': 7, 'color': '#42e5d6', 'body': '#087f83', 'trim': '#9dfff1', 'unlock_score': 100}, 'cargo': {'label': 'לב רחב', 'desc': 'עגלה חזקה ורחבה לחבילות רבות', 'price': 100, 'size': 1.16, 'speed': 1.32, 'capacity': 9, 'color': '#bc9bff', 'body': '#6332ad', 'trim': '#e0c5ff', 'unlock_score': 200}, 'gold': {'label': 'אלופת החסד', 'desc': 'העגלה המתקדמת ביותר של סח״י', 'price': 180, 'size': 1.24, 'speed': 1.48, 'capacity': 12, 'color': '#ffd571', 'body': '#be8a27', 'trim': '#ffe8a1', 'unlock_score': 300}}
 CART_STATS = ("size", "speed", "capacity")
