@@ -36,6 +36,15 @@ CARTS = {'classic': {'label': 'העגלה הקלאסית', 'desc': 'העגלה �
 CART_STATS = ("size", "speed", "capacity")
 BACKGROUNDS = {'original': {'label': 'סח״י קלאסי', 'price': 0}, 'graffiti': {'label': 'סח״י גרפיטי', 'price': 30}, 'retro': {'label': 'סח״י רטרו', 'price': 45}, 'future': {'label': 'סח״י 2077', 'price': 65}, 'ocean': {'label': 'סח״י באוקיינוס', 'price': 55}}
 
+BACKGROUND_REQUIREMENTS = {"graffiti": "donations", "retro": "kindness", "ocean": "streak", "future": "clean"}
+GATE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sahi_background_achievements (
+    nickname_key TEXT NOT NULL REFERENCES sahi_wallets(nickname_key) ON DELETE CASCADE,
+    achievement TEXT NOT NULL,
+    PRIMARY KEY(nickname_key, achievement)
+)
+"""
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sahi_wallets (
     nickname_key TEXT PRIMARY KEY REFERENCES sahi_players(nickname_key) ON DELETE CASCADE,
@@ -85,6 +94,7 @@ ALTER TABLE sahi_wallets
 def initialize(conn):
     conn.execute(SCHEMA)
     conn.execute(BACKGROUND_MIGRATION)
+    conn.execute(GATE_SCHEMA)
     conn.execute(CLAIMS_SCHEMA)
     conn.execute(CLAIMS_MIGRATION)
 
@@ -92,9 +102,11 @@ def wallet(conn, key, lock=False):
     conn.execute("INSERT INTO sahi_wallets(nickname_key) VALUES (%s) ON CONFLICT (nickname_key) DO NOTHING", (key,))
     row = conn.execute(SELECT + (" FOR UPDATE" if lock else ""), (key,)).fetchone()
     high = conn.execute("SELECT score FROM sahi_scores WHERE nickname_key=%s", (key,)).fetchone()
+    gates = conn.execute("SELECT achievement FROM sahi_background_achievements WHERE nickname_key=%s ORDER BY achievement", (key,)).fetchall()
     return {"test_until": test_until(conn, key), "best_score": int(high[0]) if high else 0, "coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
             "cart_levels": {k: dict(v) for k, v in row[3].items()}, "selected_cart": row[4], "revision": int(row[5]),
-            "owned_backgrounds": list(row[6]), "selected_background": row[7]}
+            "owned_backgrounds": list(row[6]), "selected_background": row[7],
+            "background_achievements": [r[0] for r in gates]}
 
 def response(state, **extra):
     return {"ok": True, "economy": state, **extra}
@@ -115,10 +127,25 @@ def valid_level(value):
 def action(conn, key, doc):
     """Caller has already authenticated ownership; the wallet row serializes writes."""
     verb = doc.get("action", "read")
-    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart", "buy_background", "equip_background", "test_edit"):
+    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart", "buy_background", "equip_background", "test_edit", "sync_achievements"):
         return error("invalid_action")
     state = wallet(conn, key, lock=verb != "read")
     if verb == "read":
+        return 200, response(state)
+    if verb == "sync_achievements":
+        # Achievement tracking lives in the client, like the existing game scoring.
+        # Only an authenticated owner can register the fixed set of gate achievements;
+        # existing unlocks are monotonic and cannot be removed by a stale client.
+        earned = doc.get("achievements")
+        allowed = set(BACKGROUND_REQUIREMENTS.values())
+        if not isinstance(earned, list) or len(earned) > len(allowed) or any(not isinstance(a, str) or a not in allowed for a in earned):
+            return error("invalid_achievements", state)
+        new = set(earned) - set(state["background_achievements"])
+        if new:
+            for a in sorted(new):
+                conn.execute("INSERT INTO sahi_background_achievements(nickname_key,achievement) VALUES (%s,%s) ON CONFLICT DO NOTHING", (key,a))
+            state["background_achievements"] = sorted(set(state["background_achievements"]) | new)
+            changed(conn, key, state)
         return 200, response(state)
     if verb == "test_edit":
         # Authentication of the device's ownership is performed before action().
@@ -166,6 +193,11 @@ def action(conn, key, doc):
         if item not in state["owned_backgrounds"]:
             if verb == "equip_background":
                 return error("background_locked", state, 403)
+            required = BACKGROUND_REQUIREMENTS.get(item)
+            if state["coins"] < BACKGROUNDS[item]["price"]:
+                return error("insufficient_coins", state, 409)
+            if required and required not in state["background_achievements"]:
+                return error("achievement_locked", state, 403)
             price = BACKGROUNDS[item]["price"]
             if state["coins"] < price:
                 return error("insufficient_coins", state, 409)

@@ -846,7 +846,21 @@ body #stage[data-background="original"].wave-mode::before{filter:sepia(1) satura
 
 
 @media(max-aspect-ratio:3/4){#home[data-screen="dashboard"]::before{background-size:100% auto;background-position:center 40%;background-color:#061352}}
-</style></head>
+</style>
+<style>
+body #stage #pause{position:relative;min-width:0;width:36px;height:36px;min-height:36px;overflow:hidden;box-sizing:border-box;padding:0;display:grid;place-items:center}
+body #stage #pause::before,body #stage #pause::after{content:none!important;display:none!important}
+body #stage #pause .pause-mark{position:relative;display:block;width:14px;height:17px;overflow:hidden;margin:0}
+body #stage #pause .pause-mark::before,body #stage #pause .pause-mark::after{position:absolute;top:2px;height:13px;width:4px;box-shadow:none;border-radius:1.5px}
+body #stage #pause .pause-mark::before{left:2px}body #stage #pause .pause-mark::after{right:2px}
+body #stage #life .kindness-heart{background:none!important;display:block;flex-shrink:0;object-fit:contain}
+body #stage .race-wallet{padding-top:9px}
+.background-requirement{font-size:12px!important;line-height:1.35!important;padding:7px 8px;border-radius:8px;background:#0c2346;color:#d0e5ff!important;border:1px solid #456385!important;margin:7px 0!important}
+.background-art.bg-retro,.background-art.bg-ocean,.background-art.bg-future{background-size:100% 100%}
+.background-card.locked .background-art{filter:saturate(.65)}.background-card.locked .upgrade-buy{color:#cfd8e8!important}
+#stage[data-background="ocean"] .scene-motion,#stage[data-background="retro"] .scene-motion,#stage[data-background="future"] .scene-motion{background-size:100% 100%}
+</style>
+</head>
 <body>
 <main id="app">
 <section id="home" data-screen="loadingScreen">
@@ -934,7 +948,7 @@ body #stage[data-background="original"].wave-mode::before{filter:sepia(1) satura
  <p id="cart-price-gold" class="podium-cost">מחיר: 180 מטבעות</p><button id="cart-buy-gold" class="upgrade-buy" type="button" disabled>נעולה · שיא 300</button></article></div><div id="cartUpgradePage" hidden><section class="cart-upgrade-panel"><h3 id="cartUpgradeTitle">שדרוג העגלה הקלאסית</h3><small>קיבולת קובעת כמה בתים אפשר לבקר בסבב חלוקת חסד.</small><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>גודל העגלה</strong><span id="cart-level-size">רמה 1</span><b id="stat-value-size"></b></div><div class="level-track" aria-hidden="true"><span id="cart-size-segment-1" class="level-segment filled"></span><span id="cart-size-segment-2" class="level-segment"></span><span id="cart-size-segment-3" class="level-segment"></span><span id="cart-size-segment-4" class="level-segment"></span><span id="cart-size-segment-5" class="level-segment"></span></div><button id="cart-upgrade-size" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>מהירות העגלה</strong><span id="cart-level-speed">רמה 1</span><b id="stat-value-speed"></b></div><div class="level-track" aria-hidden="true"><span id="cart-speed-segment-1" class="level-segment filled"></span><span id="cart-speed-segment-2" class="level-segment"></span><span id="cart-speed-segment-3" class="level-segment"></span><span id="cart-speed-segment-4" class="level-segment"></span><span id="cart-speed-segment-5" class="level-segment"></span></div><button id="cart-upgrade-speed" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>קיבולת חלוקה</strong><span id="cart-level-capacity">רמה 1</span><b id="stat-value-capacity"></b></div><div class="level-track" aria-hidden="true"><span id="cart-capacity-segment-1" class="level-segment filled"></span><span id="cart-capacity-segment-2" class="level-segment"></span><span id="cart-capacity-segment-3" class="level-segment"></span><span id="cart-capacity-segment-4" class="level-segment"></span><span id="cart-capacity-segment-5" class="level-segment"></span></div><button id="cart-upgrade-capacity" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article></section></div></div></div>
    
    <div id="upgradesWrap" hidden><div id="upgradePanel"><div class="upgrade-grid"><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerWide" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerWide" class="upgrade-level">רמה 1</span></div><strong>עגלה גדולה</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerWide-segment-1" class="level-segment filled"></span><span id="upgrade-powerWide-segment-2" class="level-segment"></span><span id="upgrade-powerWide-segment-3" class="level-segment"></span><span id="upgrade-powerWide-segment-4" class="level-segment"></span><span id="upgrade-powerWide-segment-5" class="level-segment"></span></div><small id="duration-powerWide">7 שנ׳</small><button id="buy-powerWide" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerSlow" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerSlow" class="upgrade-level">רמה 1</span></div><strong>האטת זמן</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerSlow-segment-1" class="level-segment filled"></span><span id="upgrade-powerSlow-segment-2" class="level-segment"></span><span id="upgrade-powerSlow-segment-3" class="level-segment"></span><span id="upgrade-powerSlow-segment-4" class="level-segment"></span><span id="upgrade-powerSlow-segment-5" class="level-segment"></span></div><small id="duration-powerSlow">6 שנ׳</small><button id="buy-powerSlow" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerClear" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerClear" class="upgrade-level">רמה 1</span></div><strong>ניקוי מכשולים</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerClear-segment-1" class="level-segment filled"></span><span id="upgrade-powerClear-segment-2" class="level-segment"></span><span id="upgrade-powerClear-segment-3" class="level-segment"></span><span id="upgrade-powerClear-segment-4" class="level-segment"></span><span id="upgrade-powerClear-segment-5" class="level-segment"></span></div><small id="duration-powerClear">5 שנ׳</small><button id="buy-powerClear" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerShield" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerShield" class="upgrade-level">רמה 1</span></div><strong>מגן</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerShield-segment-1" class="level-segment filled"></span><span id="upgrade-powerShield-segment-2" class="level-segment"></span><span id="upgrade-powerShield-segment-3" class="level-segment"></span><span id="upgrade-powerShield-segment-4" class="level-segment"></span><span id="upgrade-powerShield-segment-5" class="level-segment"></span></div><small id="duration-powerShield">6 שנ׳</small><button id="buy-powerShield" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerMagnet" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerMagnet" class="upgrade-level">רמה 1</span></div><strong>מגנט</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerMagnet-segment-1" class="level-segment filled"></span><span id="upgrade-powerMagnet-segment-2" class="level-segment"></span><span id="upgrade-powerMagnet-segment-3" class="level-segment"></span><span id="upgrade-powerMagnet-segment-4" class="level-segment"></span><span id="upgrade-powerMagnet-segment-5" class="level-segment"></span></div><small id="duration-powerMagnet">1 שנ׳</small><button id="buy-powerMagnet" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerSterile" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerSterile" class="upgrade-level">רמה 1</span></div><strong>שטח סטרילי</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerSterile-segment-1" class="level-segment filled"></span><span id="upgrade-powerSterile-segment-2" class="level-segment"></span><span id="upgrade-powerSterile-segment-3" class="level-segment"></span><span id="upgrade-powerSterile-segment-4" class="level-segment"></span><span id="upgrade-powerSterile-segment-5" class="level-segment"></span></div><small id="duration-powerSterile">8 שנ׳</small><button id="buy-powerSterile" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-delivery" width="80" height="80" aria-hidden="true"></canvas><span id="level-delivery" class="upgrade-level">רמה 1</span></div><strong>חלוקת חסד</strong><div class="level-track" aria-hidden="true"><span id="upgrade-delivery-segment-1" class="level-segment filled"></span><span id="upgrade-delivery-segment-2" class="level-segment"></span><span id="upgrade-delivery-segment-3" class="level-segment"></span><span id="upgrade-delivery-segment-4" class="level-segment"></span><span id="upgrade-delivery-segment-5" class="level-segment"></span></div><small id="duration-delivery">36 שנ׳</small><button id="buy-delivery" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article></div></div></div>
-   <div id="backgroundPanel" hidden><div class="background-grid"><article class="background-card" id="background-card-original"><div class="background-art bg-original"><span id="background-status-original"></span></div><div class="background-info"><h3>סח״י קלאסי</h3><p>הכחול המקורי של סח״י</p><button id="background-buy-original" class="upgrade-buy" type="button" disabled>0 מטבעות</button></div></article><article class="background-card" id="background-card-graffiti"><div class="background-art bg-graffiti"><span id="background-status-graffiti"></span></div><div class="background-info"><h3>סח״י גרפיטי</h3><p>אמנות רחוב בצבעי סח״י</p><button id="background-buy-graffiti" class="upgrade-buy" type="button" disabled>30 מטבעות</button></div></article><article class="background-card" id="background-card-retro"><div class="background-art bg-retro"><span id="background-status-retro"></span></div><div class="background-info"><h3>סח״י רטרו</h3><p>ארקייד פיקסלים של פעם</p><button id="background-buy-retro" class="upgrade-buy" type="button" disabled>45 מטבעות</button></div></article><article class="background-card" id="background-card-future"><div class="background-art bg-future"><span id="background-status-future"></span></div><div class="background-info"><h3>סח״י 2077</h3><p>עיר עתידנית זוהרת</p><button id="background-buy-future" class="upgrade-buy" type="button" disabled>65 מטבעות</button></div></article><article class="background-card" id="background-card-ocean"><div class="background-art bg-ocean"><span id="background-status-ocean"></span></div><div class="background-info"><h3>סח״י באוקיינוס</h3><p>עולם כחול מתחת למים</p><button id="background-buy-ocean" class="upgrade-buy" type="button" disabled>55 מטבעות</button></div></article></div></div>
+   <div id="backgroundPanel" hidden><div class="background-grid"><article class="background-card" id="background-card-original"><div class="background-art bg-original"><span id="background-status-original"></span></div><div class="background-info"><h3>סח״י קלאסי</h3><p>הכחול המקורי של סח״י</p><p class="background-requirement" id="background-req-original" hidden></p><button id="background-buy-original" class="upgrade-buy" type="button" disabled>0 מטבעות</button></div></article><article class="background-card" id="background-card-graffiti"><div class="background-art bg-graffiti"><span id="background-status-graffiti"></span></div><div class="background-info"><h3>סח״י גרפיטי</h3><p>אמנות רחוב בצבעי סח״י</p><p class="background-requirement" id="background-req-graffiti" hidden></p><button id="background-buy-graffiti" class="upgrade-buy" type="button" disabled>30 מטבעות</button></div></article><article class="background-card" id="background-card-retro"><div class="background-art bg-retro"><span id="background-status-retro"></span></div><div class="background-info"><h3>סח״י רטרו</h3><p>ארקייד פיקסלים של פעם</p><p class="background-requirement" id="background-req-retro" hidden></p><button id="background-buy-retro" class="upgrade-buy" type="button" disabled>45 מטבעות</button></div></article><article class="background-card" id="background-card-future"><div class="background-art bg-future"><span id="background-status-future"></span></div><div class="background-info"><h3>סח״י 2077</h3><p>עיר עתידנית זוהרת</p><p class="background-requirement" id="background-req-future" hidden></p><button id="background-buy-future" class="upgrade-buy" type="button" disabled>65 מטבעות</button></div></article><article class="background-card" id="background-card-ocean"><div class="background-art bg-ocean"><span id="background-status-ocean"></span></div><div class="background-info"><h3>סח״י באוקיינוס</h3><p>עולם כחול מתחת למים</p><p class="background-requirement" id="background-req-ocean" hidden></p><button id="background-buy-ocean" class="upgrade-buy" type="button" disabled>55 מטבעות</button></div></article></div></div>
  </section>
  <section class="panel" id="leaderboard" hidden aria-labelledby="boardTitle"><div class="row board-header"><h2 id="boardTitle">טבלת האלופים</h2><button id="refresh" class="text-btn" type="button">רענון ↻</button></div><div id="leader" aria-live="polite">טוען שיאים…</div></section>
  <section class="panel help-panel hub-detail" id="achievements" hidden><div class="screen-heading"><h2>ההישגים שלי</h2><b id="achievementCount">0/21</b></div><div class="help-body"><p id="achievementOwner"></p><div class="achievement-grid"><div id="ach-donations" class="achievement-card" data-tier="bronze"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-donations" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">ארד</span><strong>לב של חסד</strong><small>אספו 100 תרומות</small><progress id="ach-bar-donations" max="100" value="0" aria-label="לב של חסד"></progress></div><span id="ach-value-donations" class="achievement-value">0/100</span></div><div id="ach-clean" class="achievement-card" data-tier="bronze"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-clean" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">ארד</span><strong>בלתי מנוצח</strong><small>סיימו סיבוב הישרדות בלי לאבד לב</small><progress id="ach-bar-clean" max="1" value="0" aria-label="בלתי מנוצח"></progress></div><span id="ach-value-clean" class="achievement-value">0/1</span></div><div id="ach-kindness" class="achievement-card" data-tier="bronze"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-kindness" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">ארד</span><strong>ערבות הדדית</strong><small>אספו 10 מעשי חסד</small><progress id="ach-bar-kindness" max="10" value="0" aria-label="ערבות הדדית"></progress></div><span id="ach-value-kindness" class="achievement-value">0/10</span></div><div id="ach-high" class="achievement-card" data-tier="bronze"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-high" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">ארד</span><strong>אלוף החסד</strong><small>הגיעו ל־1,000 נקודות במשחק אחד</small><progress id="ach-bar-high" max="1000" value="0" aria-label="אלוף החסד"></progress></div><span id="ach-value-high" class="achievement-value">0/1000</span></div><div id="ach-streak" class="achievement-card" data-tier="bronze"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-streak" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">ארד</span><strong>זריזות של נתינה</strong><small>אספו 30 תרומות ברצף</small><progress id="ach-bar-streak" max="30" value="0" aria-label="זריזות של נתינה"></progress></div><span id="ach-value-streak" class="achievement-value">0/30</span></div><div id="ach-waves" class="achievement-card" data-tier="bronze"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-waves" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">ארד</span><strong>סייר מצטיין</strong><small>סיימו 5 סיבובי הישרדות</small><progress id="ach-bar-waves" max="5" value="0" aria-label="סייר מצטיין"></progress></div><span id="ach-value-waves" class="achievement-value">0/5</span></div><div id="ach-donations500" class="achievement-card" data-tier="silver"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-donations500" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">כסף</span><strong>מחסן של חסד</strong><small>אספו 500 תרומות במצטבר</small><progress id="ach-bar-donations500" max="500" value="0" aria-label="מחסן של חסד"></progress></div><span id="ach-value-donations500" class="achievement-value">0/500</span></div><div id="ach-kindness50" class="achievement-card" data-tier="silver"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-kindness50" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">כסף</span><strong>לב ענק</strong><small>אספו 50 מעשי חסד</small><progress id="ach-bar-kindness50" max="50" value="0" aria-label="לב ענק"></progress></div><span id="ach-value-kindness50" class="achievement-value">0/50</span></div><div id="ach-clean5" class="achievement-card" data-tier="silver"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-clean5" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">כסף</span><strong>חומת חסד</strong><small>סיימו 5 סיבובי הישרדות בלי לאבד לב</small><progress id="ach-bar-clean5" max="5" value="0" aria-label="חומת חסד"></progress></div><span id="ach-value-clean5" class="achievement-value">0/5</span></div><div id="ach-streak60" class="achievement-card" data-tier="silver"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-streak60" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">כסף</span><strong>רצף של נתינה</strong><small>אספו 60 תרומות ברצף</small><progress id="ach-bar-streak60" max="60" value="0" aria-label="רצף של נתינה"></progress></div><span id="ach-value-streak60" class="achievement-value">0/60</span></div><div id="ach-deliveries15" class="achievement-card" data-tier="silver"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-deliveries15" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">כסף</span><strong>שליח של טוב</strong><small>השלימו 15 משפטים נכון בחלוקת חסד</small><progress id="ach-bar-deliveries15" max="15" value="0" aria-label="שליח של טוב"></progress></div><span id="ach-value-deliveries15" class="achievement-value">0/15</span></div><div id="ach-waves25" class="achievement-card" data-tier="gold"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-waves25" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">זהב</span><strong>סייר ותיק</strong><small>סיימו 25 סיבובי הישרדות</small><progress id="ach-bar-waves25" max="25" value="0" aria-label="סייר ותיק"></progress></div><span id="ach-value-waves25" class="achievement-value">0/25</span></div><div id="ach-donations1500" class="achievement-card" data-tier="gold"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-donations1500" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">זהב</span><strong>אלף מעשים טובים</strong><small>אספו 1,500 תרומות במצטבר</small><progress id="ach-bar-donations1500" max="1500" value="0" aria-label="אלף מעשים טובים"></progress></div><span id="ach-value-donations1500" class="achievement-value">0/1500</span></div><div id="ach-high2000" class="achievement-card" data-tier="gold"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-high2000" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">זהב</span><strong>אגדת החסד</strong><small>הגיעו ל־2,000 נקודות במשחק אחד</small><progress id="ach-bar-high2000" max="2000" value="0" aria-label="אגדת החסד"></progress></div><span id="ach-value-high2000" class="achievement-value">0/2000</span></div><div id="ach-streak100" class="achievement-card" data-tier="gold"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-streak100" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">זהב</span><strong>מאה בלי לעצור</strong><small>אספו 100 תרומות ברצף</small><progress id="ach-bar-streak100" max="100" value="0" aria-label="מאה בלי לעצור"></progress></div><span id="ach-value-streak100" class="achievement-value">0/100</span></div><div id="ach-perfect10" class="achievement-card" data-tier="gold"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-perfect10" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">זהב</span><strong>חלוקה מושלמת</strong><small>סיימו 10 סבבי חלוקה עם תשובה נכונה בכל בית</small><progress id="ach-bar-perfect10" max="10" value="0" aria-label="חלוקה מושלמת"></progress></div><span id="ach-value-perfect10" class="achievement-value">0/10</span></div><div id="ach-hardWave" class="achievement-card" data-tier="gold"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-hardWave" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">זהב</span><strong>עומד באתגר</strong><small>שרדו סיבוב של 500 נקודות ומעלה בלי לאבד לב</small><progress id="ach-bar-hardWave" max="1" value="0" aria-label="עומד באתגר"></progress></div><span id="ach-value-hardWave" class="achievement-value">0/1</span></div><div id="ach-donations5000" class="achievement-card" data-tier="legend"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-donations5000" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">אגדי</span><strong>סיירת חסד אגדית</strong><small>אספו 5,000 תרומות במצטבר</small><progress id="ach-bar-donations5000" max="5000" value="0" aria-label="סיירת חסד אגדית"></progress></div><span id="ach-value-donations5000" class="achievement-value">0/5000</span></div><div id="ach-high3500" class="achievement-card" data-tier="legend"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-high3500" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">אגדי</span><strong>שיא בלתי נשכח</strong><small>הגיעו ל־3,500 נקודות במשחק אחד</small><progress id="ach-bar-high3500" max="3500" value="0" aria-label="שיא בלתי נשכח"></progress></div><span id="ach-value-high3500" class="achievement-value">0/3500</span></div><div id="ach-clean25" class="achievement-card" data-tier="legend"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-clean25" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">אגדי</span><strong>מגן הקהילה</strong><small>סיימו 25 סיבובי הישרדות בלי לאבד לב</small><progress id="ach-bar-clean25" max="25" value="0" aria-label="מגן הקהילה"></progress></div><span id="ach-value-clean25" class="achievement-value">0/25</span></div><div id="ach-deliveries75" class="achievement-card" data-tier="legend"><span class="achievement-icon" aria-hidden="true"><canvas id="ach-art-deliveries75" width="64" height="64"></canvas></span><div class="achievement-info"><span class="achievement-tier">אגדי</span><strong>אני אחיך אל תשכח</strong><small>השלימו 75 משפטים נכון בחלוקת חסד</small><progress id="ach-bar-deliveries75" max="75" value="0" aria-label="אני אחיך אל תשכח"></progress></div><span id="ach-value-deliveries75" class="achievement-value">0/75</span></div></div></div></section>
@@ -979,7 +993,7 @@ body #stage[data-background="original"].wave-mode::before{filter:sepia(1) satura
     <div class="race-hud" aria-label="נתוני המשחק">
  <div class="race-score"><span class="hud-caption">נקודות</span><b id="score">0</b><span class="hud-secondary">שיא <b id="best">0</b></span></div>
  <div class="race-lives"><b id="life" aria-label="3 מתוך 3 לבבות">❤️❤️❤️</b></div>
- <div class="race-wallet"><span class="hud-caption">מטבעות בסיבוב</span><div class="race-coin-row"><span class="coin-art" aria-hidden="true"></span><b id="gameCoins">0</b></div><span class="hud-secondary">קצב <b id="pace">1.0×</b></span></div>
+ <div class="race-wallet"><div class="race-coin-row"><span class="coin-art" aria-hidden="true"></span><b id="gameCoins">0</b></div><span class="hud-secondary">קצב <b id="pace">1.0×</b></span></div>
  <button id="pause" type="button" aria-label="השהה משחק"><span class="pause-mark" aria-hidden="true"></span></button>
  </div>
     <div id="feedback"><div id="testMatchBadge" class="test-match-badge" hidden>מצב בדיקה · ללא שמירת שיא</div><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="liveBoosts"><div id="comboStatus" class="combo-chip" hidden></div><div id="powerStatus" hidden><div id="timer-powerWide" class="power-timer" hidden title="עגלה ×2"><div id="bar-powerWide" class="timer-ring" role="progressbar" aria-label="זמן נותר: עגלה ×2" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerWide" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerWide" class="timer-seconds"></span></div><div id="timer-powerSlow" class="power-timer" hidden title="האטה"><div id="bar-powerSlow" class="timer-ring" role="progressbar" aria-label="זמן נותר: האטה" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSlow" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSlow" class="timer-seconds"></span></div><div id="timer-powerClear" class="power-timer" hidden title="ניקוי"><div id="bar-powerClear" class="timer-ring" role="progressbar" aria-label="זמן נותר: ניקוי" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerClear" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerClear" class="timer-seconds"></span></div><div id="timer-powerShield" class="power-timer" hidden title="מגן"><div id="bar-powerShield" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגן" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerShield" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerShield" class="timer-seconds"></span></div><div id="timer-powerMagnet" class="power-timer" hidden title="מגנט"><div id="bar-powerMagnet" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגנט" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerMagnet" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerMagnet" class="timer-seconds"></span></div><div id="timer-powerSterile" class="power-timer" hidden title="שטח סטרילי"><div id="bar-powerSterile" class="timer-ring" role="progressbar" aria-label="זמן נותר: שטח סטרילי" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSterile" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSterile" class="timer-seconds"></span></div><div id="timer-delivery" class="power-timer" hidden title="חלוקת חסד"><div id="bar-delivery" class="timer-ring" role="progressbar" aria-label="זמן נותר: חלוקת חסד" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-delivery" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-delivery" class="timer-seconds"></span></div></div></div><div id="achievementNotice" role="status" hidden></div></div><div id="waveCountdown" hidden><span id="waveTitle">סיבוב הישרדות</span><strong id="waveNumber">3</strong><small id="waveInstruction">התחמקו מכל המכשולים!</small></div>
@@ -990,7 +1004,7 @@ body #stage[data-background="original"].wave-mode::before{filter:sepia(1) satura
   <div id="deliveryQuestion" class="delivery-question" hidden><form id="deliveryQuestionForm" class="delivery-question-card" aria-labelledby="deliveryQuestionTitle" autocomplete="off">
  <div class="delivery-question-top"><span id="deliveryQuestionCount"></span><b id="deliveryQuestionTime" aria-live="off">36 שנ׳</b></div>
  <div class="delivery-question-track"><span id="deliveryQuestionBar"></span></div>
- <h2 id="deliveryQuestionTitle">השלימו את המשפט</h2><p id="deliveryQuestionPrompt"></p>
+ <h2 id="deliveryQuestionTitle">סדרו את המשפט</h2><p id="deliveryQuestionPrompt"></p>
  <div id="deliveryWords" class="delivery-words" aria-label="מילים לבחירה"></div>
  <label for="deliveryAnswer" class="delivery-answer-label">התשובה שלך</label>
  <input id="deliveryAnswer" type="text" dir="rtl" maxlength="140" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="הקלידו או בחרו מילים">
@@ -1367,9 +1381,11 @@ function drawDeluxePlayer(){
  g.restore();
 }
 function deluxeHUD(){
- if(displayMode!=='3d')return;
- const life=$('life');life.textContent='';
- for(let i=0;i<MAX_LIVES;i++){const el=document.createElement('span');el.className='heart3d'+(i>=lives?' spent':'');el.setAttribute('aria-hidden','true');life.append(el)}
+ const life=$('life'),key=displayMode+':'+lives+':'+atlasReady;
+ if(life.dataset?.heartKey===key)return;
+ life.textContent='';life.replaceChildren();
+ if(life.dataset)life.dataset.heartKey=key;
+ for(let i=0;i<MAX_LIVES;i++){const el=document.createElement('canvas');el.width=80;el.height=80;el.className='heart3d kindness-heart'+(i>=lives?' spent':'');el.setAttribute('aria-hidden','true');const ctx=el.getContext?.('2d');if(ctx)paintIcon(ctx,'kindness',0,0,80);life.append(el)}
 }
 function initializeModes(){
  const a=document.getElementById('style2d'), b=document.getElementById('style3d');
@@ -1575,7 +1591,14 @@ let H=620,x=W/2,score=0,lives=MAX_LIVES,best=0,items=[],phase='home',last=0,spaw
 let soundEnabled=true;
 try{soundEnabled=localStorage.sahiSound!=='off'}catch(e){}
 let audioCtx=null,soundLoad=null,musicSource=null,musicGain=null,musicStarted=0,musicOffset=0;
-const soundBuffers={},activeEffects=new Set();
+const soundBuffers={},activeEffects=new Set(),themeMusicLoads={},failedThemeMusic=new Set();
+const themedMusicKeys={graffiti:'music_graffiti',retro:'music_retro',future:'music_future',ocean:'music_ocean'};
+function musicKey(){return themedMusicKeys[matchLoadout.selected_background]||'music'}
+function loadThemeMusic(key){
+ if(key==='music'||soundBuffers[key]||themeMusicLoads[key])return;
+ const theme=key.slice(6);
+ themeMusicLoads[key]=fetch('/assets/hub-music-'+theme+'.mp3?v=1').then(r=>{if(!r.ok)throw Error('music');return r.arrayBuffer()}).then(data=>audioCtx.decodeAudioData(data)).then(buffer=>{soundBuffers[key]=buffer;startMusic()}).catch(()=>{failedThemeMusic.add(key);startMusic()});
+}
 function soundButtons(){
  const b=$('gameSound');
  b.textContent=soundEnabled?'♪ סאונד: פעיל':'♪ סאונד: מושתק';
@@ -1583,13 +1606,14 @@ function soundButtons(){
  b.setAttribute('aria-label',soundEnabled?'השתקת מוזיקה ואפקטים':'הפעלת מוזיקה ואפקטים');
 }
 function stopMusic(reset=false){
- if(musicSource){musicOffset=(musicOffset+Math.max(0,audioCtx.currentTime-musicStarted))%soundBuffers.music.duration;try{musicSource.stop()}catch(e){}musicSource=null;musicGain=null}
+ if(musicSource){musicOffset=(musicOffset+Math.max(0,audioCtx.currentTime-musicStarted))%musicSource.buffer.duration;try{musicSource.stop()}catch(e){}musicSource=null;musicGain=null}
  if(reset)musicOffset=0;
 }
 function stopEffects(){for(const s of activeEffects){try{s.stop()}catch(e){}}activeEffects.clear()}
 function startMusic(){
- if(!soundEnabled||phase!=='playing'||!audioCtx||!soundBuffers.music||musicSource)return;
- const s=audioCtx.createBufferSource(),gain=audioCtx.createGain();s.buffer=soundBuffers.music;s.loop=true;
+ if(!soundEnabled||phase!=='playing'||!audioCtx||musicSource)return;
+ const requested=musicKey(),key=failedThemeMusic.has(requested)?'music':requested;if(!soundBuffers[key]){loadThemeMusic(key);return}
+ const s=audioCtx.createBufferSource(),gain=audioCtx.createGain();s.buffer=soundBuffers[key];s.loop=true;
  musicGain=gain;gain.gain.value=currentSpeech?.12:.34;s.connect(gain);gain.connect(audioCtx.destination);musicStarted=audioCtx.currentTime;
  s.start(0,musicOffset%s.buffer.duration);musicSource=s;
 }
@@ -1649,7 +1673,7 @@ try{best=Math.max(0,Number(localStorage.sahiBestV2)||0);$('player').value=localS
 const foods=[['flour','קמח'],['rice','אורז'],['oil','שמן'],['can','שימורים'],['pasta','פסטה'],['juice','מיץ'],['beans','קטניות'],['potato','תפוחי אדמה'],['carrot','גזר'],['salt','מלח'],['apple','תפוח'],['bread','לחם'],['soap','סבון'],['milk','חלב'],['eggs','ביצים'],['sugar','סוכר'],['oats','שיבולת שועל'],['tomato','עגבנייה'],['cucumber','מלפפון'],['cereal','דגנים'],['shirt','חולצה'],['pants','מכנסיים'],['socks','גרביים'],['shoes','נעליים'],['coat','מעיל'],['blanket','שמיכה'],['towel','מגבת'],['toothbrush','מברשת ומשחה'],['backpack','תיק'],['parcel','חבילת תרומה']];
 const obstacles=[['indifference','אדישות'],['selfishness','אנוכיות'],['noTeam','חוסר שיתוף פעולה'],['impatience','חוסר סבלנות'],['dishonesty','חוסר יושרה'],['waste','בזבוז'],['irresponsible','חוסר אחריות'],['insensitive','חוסר רגישות'],['disrespect','זלזול'],['gossip','רכילות'],['judgment','שיפוטיות'],['procrastination','דחיינות'],['envy','קנאה'],['anger','כעס'],['noListening','חוסר הקשבה'],['giveUp','ויתור עצמי']];
 const comfort=['לא נורא, ממשיכים לעשות טוב!','העיקר הרצון להשתנות','נפלת? קמים וממשיכים!','כל יום הוא הזדמנות להשתנות','אל תוותר, אתה יכול!','גם טעות היא הזדמנות לצמוח','ממשיכים יחד, לא עוצרים!'];
-const milestones=['אני אחיך אל תשכח','הדבר הכי טוב בעולם זה לעשות טוב למישהו','טובה הארץ מאוד','כל אחד יכול לעשות טוב','ביחד אנחנו כוח של נתינה','חסד קטן יכול לשנות עולם'];
+const milestones=['אני אחיך אל תשכח','הדבר הכי גדול בעולם זה לעשות טוב למישהו','טובה הארץ מאוד','כל אחד יכול לעשות טוב','ביחד אנחנו כוח של נתינה','חסד קטן יכול לשנות עולם'];
 const powerList=[
  {id:'powerWide',label:'עגלה גדולה',duration:7,color:'#98c8ff',message:'עגלה מוגדלת! 2 נקודות לכל תרומה'},
  {id:'powerSlow',label:'האטת זמן',duration:6,color:'#9cdefa',message:'האטת זמן! 6 שניות של קצב איטי'},
@@ -1661,9 +1685,10 @@ const powerList=[
 const powers=Object.fromEntries(powerList.map(p=>[p.id,0]));
 const ECONOMY_CATALOG={"max":5,"powerCosts":[12,24,42,65],"cartCosts":[18,32,50,75],"powers":{"powerWide":{"label":"עגלה גדולה","base":7,"step":1.5},"powerSlow":{"label":"האטת זמן","base":6,"step":1.5},"powerClear":{"label":"ניקוי מכשולים","base":5,"step":1.25},"powerShield":{"label":"מגן","base":6,"step":1.5},"powerMagnet":{"label":"מגנט","base":1,"step":0.5},"powerSterile":{"label":"שטח סטרילי","base":8,"step":2},"delivery":{"label":"חלוקת חסד","base":36,"step":5}},"carts":{"classic":{"label":"העגלה הקלאסית","desc":"העגלה המקורית של סח״י","price":0,"size":1,"speed":1,"capacity":5,"color":"#3289ff","body":"#124bbd","trim":"#ffc63b","unlock_score":0},"swift":{"label":"שליח זריז","desc":"מהירה יותר, עם שטח איסוף וקיבולת משופרים","price":50,"size":1.08,"speed":1.16,"capacity":7,"color":"#42e5d6","body":"#087f83","trim":"#9dfff1","unlock_score":100},"cargo":{"label":"לב רחב","desc":"עגלה חזקה ורחבה לחבילות רבות","price":100,"size":1.16,"speed":1.32,"capacity":9,"color":"#bc9bff","body":"#6332ad","trim":"#e0c5ff","unlock_score":200},"gold":{"label":"אלופת החסד","desc":"העגלה המתקדמת ביותר של סח״י","price":180,"size":1.24,"speed":1.48,"capacity":12,"color":"#ffd571","body":"#be8a27","trim":"#ffe8a1","unlock_score":300}},"backgrounds":{"original":{"label":"סח״י קלאסי","desc":"הכחול המקורי של סח״י","price":0},"graffiti":{"label":"סח״י גרפיטי","desc":"אמנות רחוב בצבעי סח״י","price":30},"retro":{"label":"סח״י רטרו","desc":"ארקייד פיקסלים של פעם","price":45},"future":{"label":"סח״י 2077","desc":"עיר עתידנית זוהרת","price":65},"ocean":{"label":"סח״י באוקיינוס","desc":"עולם כחול מתחת למים","price":55}}};
 // Economy state is server-owned; the snapshot used by each match never changes mid-round.
-const defaultEconomy=()=>({test_until:0,best_score:0,coins:0,power_levels:{},owned_carts:['classic'],cart_levels:{},selected_cart:'classic',owned_backgrounds:['original'],selected_background:'original',revision:0});
+const defaultEconomy=()=>({test_until:0,best_score:0,coins:0,power_levels:{},owned_carts:['classic'],cart_levels:{},selected_cart:'classic',owned_backgrounds:['original'],selected_background:'original',background_achievements:[],revision:0});
 let economyState=defaultEconomy(),economyOwner='',economyToken='',economyReady=false,marketBusy=false,marketTab='upgrades',matchLoadout=defaultEconomy(),coinSyncing=false,matchCoins=0,matchEpoch=0;
 let ECONOMY=ECONOMY_CATALOG;
+const BACKGROUND_REQUIREMENTS={"graffiti":"donations","retro":"kindness","ocean":"streak","future":"clean"};
 const showroomOrder=Object.keys(ECONOMY.carts);let showroomIndex=0;
 const statCaps={size:1.38,speed:1.62,capacity:16};
 const statText=(stat,value)=>stat==='capacity'?value+' / '+statCaps.capacity:(Math.round(value/statCaps[stat]*100)/10).toFixed(1)+' / 10';
@@ -1736,7 +1761,7 @@ function stateFor(raw){
  const powers={},carts={};for(const id of Object.keys(ECONOMY.powers))powers[id]=validLevel(raw.power_levels?.[id]);
  for(const id of owned){carts[id]={};for(const stat of Object.keys(statLabels))carts[id][stat]=validLevel(raw.cart_levels?.[id]?.[stat])}
  const bgs=['original',...Object.keys(ECONOMY.backgrounds).filter(k=>k!=='original'&&Array.isArray(raw.owned_backgrounds)&&raw.owned_backgrounds.includes(k))];
- return {test_until:Number.isSafeInteger(raw.test_until)?raw.test_until:0,best_score:Number.isSafeInteger(raw.best_score)&&raw.best_score>=0?raw.best_score:0,coins:raw.coins,owned_backgrounds:bgs,selected_background:bgs.includes(raw.selected_background)?raw.selected_background:'original',power_levels:powers,owned_carts:owned,cart_levels:carts,selected_cart:owned.includes(raw.selected_cart)?raw.selected_cart:'classic',revision:Number.isSafeInteger(raw.revision)?raw.revision:0}
+ return {test_until:Number.isSafeInteger(raw.test_until)?raw.test_until:0,best_score:Number.isSafeInteger(raw.best_score)&&raw.best_score>=0?raw.best_score:0,coins:raw.coins,owned_backgrounds:bgs,selected_background:bgs.includes(raw.selected_background)?raw.selected_background:'original',background_achievements:Object.values(BACKGROUND_REQUIREMENTS).filter(id=>Array.isArray(raw.background_achievements)&&raw.background_achievements.includes(id)),power_levels:powers,owned_carts:owned,cart_levels:carts,selected_cart:owned.includes(raw.selected_cart)?raw.selected_cart:'classic',revision:Number.isSafeInteger(raw.revision)?raw.revision:0}
 }
 function setEconomy(name,token,data){
  const state=stateFor(data);if(!state)return false;
@@ -1745,6 +1770,7 @@ function setEconomy(name,token,data){
  if(same&&state.revision<economyState.revision){if(!testProfile)economyState.best_score=Math.max(economyState.best_score,state.best_score);renderMarket();return true}
  if(same&&(!testProfile||state.revision===economyState.revision))state.best_score=Math.max(state.best_score,economyState.best_score);
  economyOwner=name;economyToken=token;economyState=state;economyReady=true;
+ if(progressOwner===name)for(const a of achievementDefs)if(state.background_achievements.includes(a.id))progress[a.id]=a.goal;
  if(profileVerified&&playerName===name)best=testProfile&&phase==='home'?state.best_score:Math.max(best,state.best_score);
  renderMarket();return true
 }
@@ -1800,9 +1826,12 @@ function renderMarket(){
  $('podiumNext').disabled=showroomIndex===showroomOrder.length-1||marketBusy;
  for(const [id,bg] of Object.entries(ECONOMY.backgrounds)){
   const owned=economyState.owned_backgrounds.includes(id),selected=economyState.selected_background===id;
-  $('background-card-'+id).className='background-card'+(selected?' selected':'');
-  $('background-status-'+id).textContent=selected?'✓ בשימוש':owned?'בבעלותך':bg.price+' 🪙';
-  const btn=$('background-buy-'+id);btn.textContent=selected?'✓ הרקע שלך':owned?'בחר רקע':bg.price+' מטבעות';btn.disabled=!available||selected||(!owned&&economyState.coins<bg.price);
+  const gate=backgroundGate(id),unlocked=owned||gate.done;
+  $('background-card-'+id).className='background-card'+(selected?' selected':'')+(!unlocked?' locked':'');
+  $('background-status-'+id).textContent=selected?'✓ בשימוש':owned?'בבעלותך':unlocked?bg.price+' 🪙':'🔒 נעול';
+  const req=$('background-req-'+id);req.hidden=owned||!gate.definition;
+  if(gate.definition)req.textContent=(gate.done?'✓ הישג הושלם: ':'נדרש: ')+gate.definition.title+' · '+gate.definition.desc+' ('+gate.value+'/'+gate.definition.goal+')';
+  const btn=$('background-buy-'+id);btn.textContent=selected?'✓ הרקע שלך':owned?'בחר רקע':!unlocked?'נעול · הישג נדרש':bg.price+' מטבעות';btn.disabled=!available||selected||!unlocked||(!owned&&economyState.coins<bg.price);
  }
  renderDashboard();
  const shown=showroomOrder[showroomIndex],stats=cartStats(shown,economyState);
@@ -1822,19 +1851,33 @@ async function economyRequest(name,token,action,details={}){
  const r=await fetch('/api/economy',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({name,device_token:token,action,...details})});
  const data=await r.json();if(!r.ok||!data.ok){const err=Error(data.error||'unavailable');err.state=data.economy;err.status=r.status;throw err}return data
 }
-const marketErrors={score_locked:'העגלה תיפתח לאחר שתגיעו לשיא הנדרש במרוץ',insufficient_coins:'אין מספיק מטבעות',level_changed:'הרמה השתנתה, נסו שוב',max_level:'כבר הגעתם לרמה המרבית',cart_locked:'יש לרכוש את העגלה לפני השדרוג',nickname_not_owned:'התחברו עם הכינוי שלכם'};
+const marketErrors={achievement_locked:'יש להשלים את ההישג הנדרש לפני רכישת הרקע',score_locked:'העגלה תיפתח לאחר שתגיעו לשיא הנדרש במרוץ',insufficient_coins:'אין מספיק מטבעות',level_changed:'הרמה השתנתה, נסו שוב',max_level:'כבר הגעתם לרמה המרבית',cart_locked:'יש לרכוש את העגלה לפני השדרוג',nickname_not_owned:'התחברו עם הכינוי שלכם'};
+function backgroundGate(id){
+ const definition=achievementDefs.find(a=>a.id===BACKGROUND_REQUIREMENTS[id]);
+ if(!definition)return {done:true,definition:null,value:0};
+ const local=economyOwner===progressOwner?progress:readAchievements(economyOwner);
+ const value=economyState.background_achievements?.includes(definition.id)?definition.goal:Math.min(definition.goal,local[definition.id]||0);
+ return {definition,value,done:value>=definition.goal}
+}
+async function syncBackgroundAchievements(name=economyOwner,token=economyToken){
+ if(!economyReady||name!==economyOwner||token!==economyToken)return;
+ const earned=Object.keys(BACKGROUND_REQUIREMENTS).filter(k=>backgroundGate(k).done).map(k=>BACKGROUND_REQUIREMENTS[k]).filter(id=>!economyState.background_achievements?.includes(id));
+ if(!earned.length)return;
+ const result=await economyRequest(name,token,'sync_achievements',{achievements:earned});
+ if(name===economyOwner&&token===economyToken)setEconomy(name,token,result.economy)
+}
 async function loadMarket(){
  let name='',token='';try{name=localStorage.sahiNicknameV2||'';token=localStorage.sahiDeviceKeyV2||''}catch(e){}
  if(!name||!/^[0-9a-f]{64}$/.test(token)){renderMarket();return}
  try{
   const data=await economyRequest(name,token,'read');
-  if(phase==='home'&&localStorage.sahiNicknameV2===name){setEconomy(name,token,data.economy);marketNotice();flushCoinClaims()}
+  if(phase==='home'&&localStorage.sahiNicknameV2===name){setEconomy(name,token,data.economy);marketNotice();flushCoinClaims();syncBackgroundAchievements(name,token).catch(()=>{})}
  }catch(err){if(phase==='home'&&!economyReady)marketNotice(err.status===403?'התחילו משחק כדי לפתוח ארנק חדש':'הארנק אינו זמין כרגע. נסו שוב בהמשך.')}
 }
 async function marketAction(action,details){
  if(phase!=='home'||registering||!economyReady||marketBusy)return;
  const name=economyOwner,token=economyToken;marketBusy=true;renderMarket();marketNotice('שומר…');
- try{const data=await economyRequest(name,token,action,details);if(economyOwner===name&&economyToken===token){setEconomy(name,token,data.economy);marketNotice(action==='equip_cart'?'העגלה נבחרה!':action==='equip_background'?'הרקע נבחר!':'✓ השדרוג או הרכישה נשמרו')}}
+ try{if(action==='buy_background')await syncBackgroundAchievements(name,token);const data=await economyRequest(name,token,action,details);if(economyOwner===name&&economyToken===token){setEconomy(name,token,data.economy);marketNotice(action==='equip_cart'?'העגלה נבחרה!':action==='equip_background'?'הרקע נבחר!':'✓ השדרוג או הרכישה נשמרו')}}
  catch(err){if(err.state&&economyOwner===name&&economyToken===token)setEconomy(name,token,err.state);marketNotice(marketErrors[err.message]||'לא הצלחנו לשמור. נסו שוב.')}
  finally{marketBusy=false;renderMarket()}
 }
@@ -2318,7 +2361,7 @@ let flights=[],ci=0,dropPlan=[],bonusCursor=0,powerCursor=0,lastDonationX=null;
 let wave=null,waveQueue=[],lastWaveMilestone=0;
 let delivery=null,deliveryQueue=[],matchDeliveries=0;
 const DELIVERY_POINTS=2,DELIVERY_HOLD=.45;
-const DELIVERY_QUOTES=['אני אחיך אל תשכח','טובה הארץ מאוד','הדבר הכי טוב בעולם זה לעשות טוב למישהו'];
+const DELIVERY_QUOTES=['אני אחיך אל תשכח','טובה הארץ מאוד','הדבר הכי גדול בעולם זה לעשות טוב למישהו'];
 const deliveryQuestionActive=()=>!!delivery?.question;
 function shuffledWords(words,rng=Math.random){
  const list=[...words];
@@ -2329,24 +2372,13 @@ function shuffledWords(words,rng=Math.random){
 function cleanDeliveryText(value){
  return String(value??'').normalize('NFKC').replace(/[\u0591-\u05bd\u05bf-\u05c7]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ')
 }
-function makeDeliveryQuestion(quoteIndex,mode,rng=Math.random){
+function makeDeliveryQuestion(quoteIndex,mode='reorder',rng=Math.random){
  const quote=DELIVERY_QUOTES[quoteIndex%DELIVERY_QUOTES.length],words=quote.split(' ');
- if(mode==='reorder'){
-  const choices=shuffledWords(words,rng);
-  return {mode,quote,answer:quote,choices,prompt:'',used:[]}
- }
- // Short sentences have one gap; the longer phrase has two.
- const count=words.length>5?2:1,indices=shuffledWords(words.map((_,i)=>i),rng).slice(0,count).sort((a,b)=>a-b);
- const missing=indices.map(i=>words[i]);
- const others=[...new Set(DELIVERY_QUOTES.flatMap(s=>s.split(' ')).concat(['יחד','חסד','תמיד']))].filter(w=>!missing.includes(w));
- const distractors=shuffledWords(others,rng).slice(0,count+2);
- const choices=shuffledWords([...missing,...distractors],rng);
- const prompt=words.map((w,i)=>indices.includes(i)?'______':w).join(' ');
- return {mode:'missing',quote,answer:missing.join(' '),choices,prompt,used:[]}
+ return {mode:'reorder',quote,answer:quote,choices:shuffledWords(words,rng),prompt:'',used:[]}
 }
 function deliveryAnswerCorrect(q,value){
  const answer=cleanDeliveryText(value);
- return !!answer&&(answer===cleanDeliveryText(q.answer)||(q.mode==='missing'&&answer===cleanDeliveryText(q.quote)))
+ return !!answer&&answer===cleanDeliveryText(q.answer)
 }
 function updateQuestionClock(){
  if(!deliveryQuestionActive())return;
@@ -2363,14 +2395,13 @@ function closeDeliveryQuestion(){
 function beginDeliveryQuestion(){
  if(!delivery||delivery.question||delivery.remaining<=0)return;
  const index=(delivery.quoteStart+delivery.attempted)%DELIVERY_QUOTES.length;
- const mode=(delivery.attempted+delivery.modeStart)%2===0?'missing':'reorder';
- delivery.question=makeDeliveryQuestion(index,mode);
+ delivery.question=makeDeliveryQuestion(index);
  const q=delivery.question;
  stopInput();$('left').disabled=true;$('right').disabled=true;
- $('deliveryQuestionTitle').textContent=q.mode==='missing'?'השלימו את המשפט':'סדרו את המשפט';
- $('deliveryQuestionPrompt').textContent=q.mode==='missing'?q.prompt:'לחצו על המילים לפי הסדר הנכון';
+ $('deliveryQuestionTitle').textContent='סדרו את המשפט';
+ $('deliveryQuestionPrompt').textContent='לחצו על המילים לפי הסדר הנכון';
  $('deliveryQuestionCount').textContent='בית '+(delivery.attempted+1)+' מתוך '+delivery.goal;
- $('deliveryAnswer').placeholder=q.mode==='missing'?'המילים החסרות, לפי הסדר':'המשפט השלם, לפי הסדר';
+ $('deliveryAnswer').placeholder='המשפט השלם, לפי הסדר';
  $('deliveryAnswer').value='';$('deliveryAnswerSubmit').disabled=true;
  const bank=$('deliveryWords');bank.replaceChildren();
  for(const [i,word] of q.choices.entries()){
@@ -2465,7 +2496,7 @@ function chooseDeliveryLane(exclude){
 function startDelivery(){
  if(specialActive()||!deliveryQueue.length||phase!=='playing')return false;
  const milestone=deliveryQueue.shift();
- delivery={milestone,intro:WAVE_INTRO,remaining:durationFor('delivery'),goal:currentCart().capacity,delivered:0,attempted:0,question:null,quoteStart:Math.floor(Math.random()*DELIVERY_QUOTES.length),modeStart:Math.floor(Math.random()*2),target:chooseDeliveryLane(Math.round((x-84)/156)),hold:0};
+ delivery={milestone,intro:WAVE_INTRO,remaining:durationFor('delivery'),goal:currentCart().capacity,delivered:0,attempted:0,question:null,quoteStart:Math.floor(Math.random()*DELIVERY_QUOTES.length),target:chooseDeliveryLane(Math.round((x-84)/156)),hold:0};
  items=[];flights=[];spawn=0;resetFX();haptic('deliveryStart');updatePowerStatus();updateWaveStatus();updatePace();return true
 }
 function finishDelivery(){
@@ -2651,7 +2682,7 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const catchTop=()=>H-96,catchBottom=()=>H-41,groundY=()=>H-49;
 const isGrounded=a=>a.groundLeft!==undefined;
 function hud(){
- $('score').textContent=score;$('life').textContent='❤️'.repeat(lives)+'🖤'.repeat(MAX_LIVES-lives);$('life').setAttribute('aria-label',lives+' מתוך '+MAX_LIVES+' לבבות');$('best').textContent=best;deluxeHUD();updatePace();
+ $('score').textContent=score;$('life').setAttribute('aria-label',lives+' מתוך '+MAX_LIVES+' לבבות');$('best').textContent=best;deluxeHUD();updatePace();
 }
 function stopInput(){dir=0;heldPointer=null;$('left').classList.remove('pressed');$('right').classList.remove('pressed')}
 function resize(){
@@ -2720,7 +2751,7 @@ async function registerProfile(){
  playerName=result;best=Number.isSafeInteger(walletData?.best_score)?walletData.best_score:0;loadAchievements(result);$('player').value=result;profileVerified=true;
  if(!setEconomy(result,deviceToken,walletData)){economyReady=false;economyOwner=result;economyToken=deviceToken;economyState=defaultEconomy();renderMarket()}
  try{localStorage.sahiNicknameV2=playerName}catch(e){}
- flushCoinClaims();showScreen(selectedGame==='crush'?'crushMap':'dashboard');if(selectedGame==='crush')syncCrush();return true
+ flushCoinClaims();syncBackgroundAchievements().catch(()=>{});showScreen(selectedGame==='crush'?'crushMap':'dashboard');if(selectedGame==='crush')syncCrush();return true
 }
 function newMatch(){
  if(registering||marketBusy||(phase!=='home'&&phase!=='ended'))return;
@@ -2905,10 +2936,10 @@ function sceneTheme(){return sceneThemes.includes(matchLoadout.selected_backgrou
 const mod=(a,b)=>((a%b)+b)%b;
 const sceneCanvas=$('liveScene'), sceneCtx=sceneCanvas.getContext('2d');
 const sceneImages={},sceneLightMasks={};let sceneLast=-Infinity,sceneLastTheme='',sceneLastHeight=0;
-const SCENE_VERSION='3';
+const SCENE_VERSION='4';
 function sceneImage(theme){
  if(theme==='original'||typeof Image!=='function')return null;
- if(!sceneImages[theme]){const im=new Image();sceneImages[theme]=im;im.onload=()=>{sceneLast=-Infinity};im.src='/assets/hub-bg-'+theme+'.webp?v='+SCENE_VERSION}
+ if(!sceneImages[theme]){const im=new Image();sceneImages[theme]=im;im.onload=()=>{sceneLast=-Infinity};im.src=theme==='retro'?'/assets/hub-retro-sky.webp?v=1':'/assets/hub-bg-'+theme+'.webp?v='+SCENE_VERSION}
  return sceneImages[theme].naturalWidth?sceneImages[theme]:null
 }
 function sceneGradient(ctx,x1,y1,x2,y2,stops,fallback){
@@ -2941,26 +2972,21 @@ function sceneLightMask(theme,im){
   c.putImageData(pixels,0,0);sceneLightMasks[theme]=cv;return cv;
  }catch(e){sceneLightMasks[theme]=false;return null}
 }
-function drawSceneFish(ctx,x,y,scale,face,color,t){
- ctx.save();ctx.translate(x,y);ctx.scale(face*scale,scale);
- const wag=Math.cos(t*7)*3;
- ctx.fillStyle=color.tail;ctx.beginPath();ctx.moveTo(-9,0);ctx.quadraticCurveTo(-17,-3,-20,-8+wag);ctx.lineTo(-19,8+wag);ctx.quadraticCurveTo(-13,3,-9,0);ctx.fill();
- ctx.fillStyle=sceneGradient(ctx,0,-8,0,8,[[0,color.top],[.45,color.mid],[1,color.bottom]],color.mid);
- ctx.beginPath();ctx.moveTo(-12,0);ctx.bezierCurveTo(-5,-10,8,-11,14,-2);ctx.quadraticCurveTo(17,0,13,4);ctx.bezierCurveTo(5,10,-6,7,-12,0);ctx.fill();
- ctx.fillStyle=color.tail;ctx.beginPath();ctx.moveTo(-4,-6);ctx.lineTo(1,-12);ctx.lineTo(6,-6);ctx.closePath();ctx.fill();
- ctx.fillStyle='#a2e9f4aa';ctx.beginPath();ctx.ellipse(1,1,3.6,1.4,-.49,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#f0fcff';ctx.beginPath();ctx.arc(10,-1.4,1.8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#0e253b';ctx.beginPath();ctx.arc(10.6,-1.3,.9,0,Math.PI*2);ctx.fill();ctx.restore()
+let oceanAtlas=null;
+function getOceanAtlas(){
+ if(typeof Image!=='function')return null;
+ if(!oceanAtlas){oceanAtlas=new Image();oceanAtlas.onload=()=>{sceneLast=-Infinity};oceanAtlas.src='/assets/hub-ocean-sprites.webp?v=1'}
+ return oceanAtlas.naturalWidth===1024&&oceanAtlas.naturalHeight===192?oceanAtlas:null
 }
-function drawSceneShark(ctx,x,y,k,face,t){
- ctx.save();ctx.translate(x,y);ctx.scale(face*k,k);
- const wag=Math.sin(t*3)*4;ctx.fillStyle='#386d84ba';
- ctx.beginPath();ctx.moveTo(-31,-1);ctx.lineTo(-53,-15+wag);ctx.lineTo(-47,1+wag);ctx.lineTo(-53,13+wag);ctx.closePath();ctx.fill();
- ctx.fillStyle=sceneGradient(ctx,0,-20,0,19,[[0,'#385f76'],[.48,'#87bacb'],[.7,'#c2d9df'],[1,'#486976']],'#6fabbc');
- ctx.beginPath();ctx.moveTo(-43,0);ctx.bezierCurveTo(-21,-13,-9,-15,12,-12);ctx.bezierCurveTo(30,-10,48,-6,50,0);ctx.quadraticCurveTo(45,6,23,9);ctx.bezierCurveTo(4,15,-22,8,-43,0);ctx.fill();
- ctx.fillStyle='#46758c';ctx.beginPath();ctx.moveTo(-12,-11);ctx.quadraticCurveTo(-11,-25,-2,-28);ctx.lineTo(9,-11);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-1,5);ctx.lineTo(-18,20);ctx.lineTo(15,9);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#31596f';ctx.lineWidth=.8;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(19+i*3,-6);ctx.lineTo(17+i*3,5);ctx.stroke()}
- ctx.fillStyle='#082937';ctx.beginPath();ctx.arc(36,-3.1,1.6,0,Math.PI*2);ctx.fill();ctx.restore();
+function drawOceanAnimal(ctx,x,y,width,face,index,t){
+ const im=getOceanAtlas();if(!im)return;
+ const height=width*192/256;
+ ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.rotate(Math.sin(t*1.8)*.033);
+ // The tail gently flexes without warping the head; real artwork supplies the details.
+ const step=32,ratio=width/256;
+ for(let j=0;j<8;j++){const swing=Math.sin(t*(index===3?3.2:6.0)+j*.62)*Math.max(0,1-j/4)*width*.035;
+  ctx.drawImage(im,index*256+j*step,0,step,192,-width/2+j*step*ratio,-height/2+swing,step*ratio+.15,height)}
+ ctx.restore()
 }
 // Photorealistic drift-car artwork, eight directional views for each car.
 // Steering and position are continuous; the models are scenery, never obstacles.
@@ -3031,17 +3057,19 @@ function drawScenery(){
  const ctx=sceneCtx;ctx.clearRect(0,0,sw,sh);ctx.save();
  let crop=null;
  if(im){
-  const iw=im.naturalWidth,ih=im.naturalHeight,zoom=Math.max(sw/iw,sh/ih)*1.075,cw=sw/zoom,ch=sh/zoom,sx=(iw-cw)/2,sy=(ih-ch)/2;
-  crop={iw,ih,zoom,cw,ch,sx,sy};
-  if(reduceFX)ctx.drawImage(im,sx,sy,cw,ch,0,0,sw,sh);
-  else for(let yy=0;yy<sh;yy+=8){
-   const p=yy/sh,dh=Math.min(8,sh-yy),parallax=Math.sin(t*.4+p*2.6)*(theme==='future'?2.8:1.5);
-   const distortion=theme==='ocean'?Math.sin(p*16-t*1.35)*(2+3*p)+Math.sin(p*38+t*1.5)*1.4:
-    theme==='retro'?parallax*.65:parallax+(p>.57?Math.sin(p*41-t*2.4)*4*(p-.55)*2:0);
-   const offset=Math.max(0,Math.min(iw-cw,sx+distortion/zoom));ctx.drawImage(im,offset,sy+yy/zoom,cw,dh/zoom,0,yy,sw,dh);
+  const iw=im.naturalWidth,ih=im.naturalHeight;
+  // Artwork is displayed in full on portrait phones: keep the reef, sun and skyline in frame.
+  // A mild aspect adaptation is preferable to cropping the designed edges.
+  if(theme!=='graffiti'){
+   crop={iw,ih,sx:0,sy:0,cw:iw,ch:ih};
+   ctx.drawImage(im,0,0,iw,ih,0,0,sw,sh);
+  }else{
+   const zoom=Math.max(sw/iw,sh/ih),cw=sw/zoom,ch=sh/zoom,sx=(iw-cw)/2,sy=(ih-ch)/2;
+   crop={iw,ih,zoom,cw,ch,sx,sy};
+   ctx.drawImage(im,sx,sy,cw,ch,0,0,sw,sh)
   }
  }
- if(reduceFX){ctx.restore();return}
+ if(reduceFX&&theme!=='retro'){ctx.restore();return}
  if(theme==='ocean'){
   // Soft caustic reflections on the sand, no shafts of sunlight.
   ctx.globalCompositeOperation='screen';ctx.lineWidth=.8;
@@ -3049,23 +3077,23 @@ function drawScenery(){
   for(let i=0;i<15;i++){const yy=sh-mod(i*67+t*(9+i%4*5),sh+35),xx=mod(i*93+Math.sin(t*.8+i)*8,sw),r=1+i%4*.8;ctx.strokeStyle='#8be5f44c';ctx.beginPath();ctx.arc(xx,yy,r,0,Math.PI*2);ctx.stroke()}
   ctx.globalCompositeOperation='source-over';
   // Small shoals pass in bursts, leaving quiet stretches in between.
-  const palettes=[{top:'#b9e9f5',mid:'#438cb7',bottom:'#245473',tail:'#4bacc3'},{top:'#ffdd9b',mid:'#e7a941',bottom:'#7f692c',tail:'#f5c66c'},{top:'#bce7df',mid:'#359e9d',bottom:'#1c5e6b',tail:'#62b6bc'}];
+  const species=[0,1,2];
   for(let school=0;school<2;school++){
    const period=18+school*3,cycle=mod(t+school*8,period);if(cycle>9.5)continue;
    const face=school===0?1:-1,base=-65+cycle*(sw+150)/9.5;
    for(let i=0;i<5;i++){const xx=face>0?base-i*14:sw-base+i*14,yy=sh*(school===0?.24:.66)+(i%3-1)*9+Math.sin(cycle*1.8+i)*3;
-    ctx.globalAlpha=.76;drawSceneFish(ctx,xx,yy,.47+i%3*.12,face,palettes[(school+i)%3],t+i);ctx.globalAlpha=1;
+    ctx.globalAlpha=.88;drawOceanAnimal(ctx,xx,yy,38+i%3*8,face,species[(school+i)%3],t+i);ctx.globalAlpha=1;
    }
   }
   const sharkCycle=mod(t+15,44);
-  if(sharkCycle<13){const xx=sw+65-sharkCycle*(sw+145)/13;ctx.globalAlpha=.61;drawSceneShark(ctx,xx,sh*.58+Math.sin(sharkCycle*.8)*8,.85,-1,t);ctx.globalAlpha=1}
+  if(sharkCycle<13){const xx=sw+65-sharkCycle*(sw+145)/13;ctx.globalAlpha=.84;drawOceanAnimal(ctx,xx,sh*.58+Math.sin(sharkCycle*.8)*8,154,-1,3,t);ctx.globalAlpha=1}
  }else if(theme==='future'||theme==='graffiti'){
   ctx.globalCompositeOperation='screen';
-  if(crop){const light=sceneLightMask(theme,im);if(light){const {sx,sy,cw,ch}=crop;ctx.globalAlpha=theme==='future'?.62+.20*Math.sin(t*1.45):.72+.12*Math.sin(t*.7);ctx.drawImage(light,sx,sy,cw,ch,0,0,sw,sh);ctx.globalAlpha=1}}
+  if(crop){const light=sceneLightMask(theme,im);if(light){const {sx,sy,cw,ch}=crop;ctx.globalAlpha=theme==='future'?.87+.12*Math.sin(t*1.45):.72+.12*Math.sin(t*.7);if(theme==='future')ctx.filter='hue-rotate('+Math.round(mod(t*19,360))+'deg) saturate(1.8)';ctx.drawImage(light,sx,sy,cw,ch,0,0,sw,sh);ctx.filter='none';ctx.globalAlpha=1}}
   if(theme==='future'){
    // Light radiance from the glowing crest and luminous building facades.
-   sceneGlow(ctx,sw*.51,sh*.20,sw*.36,sh*.21,'#5cbbff',.10+.045*Math.sin(t*1.4));
-   for(let i=0;i<6;i++){const side=i%2?1:-1,xx=side<0?sw*(.035+i*.018):sw*(.97-i*.021),yy=sh*(.18+i*.063);sceneGlow(ctx,xx,yy,16+i%2*5,sh*.13,i%3?'#2d9dff':'#db81fd',.10+.05*Math.sin(t*2+i))}
+   sceneGlow(ctx,sw*.51,sh*.20,sw*.36,sh*.21,'hsl('+mod(t*25+190,360)+' 100% 68%)',.18+.055*Math.sin(t*1.4));
+   for(let i=0;i<6;i++){const side=i%2?1:-1,xx=side<0?sw*(.035+i*.018):sw*(.97-i*.021),yy=sh*(.18+i*.063);sceneGlow(ctx,xx,yy,16+i%2*5,sh*.13,'hsl('+mod(t*22+i*47+180,360)+' 100% 65%)',.20+.07*Math.sin(t*2+i))}
    for(let i=0;i<5;i++){ctx.strokeStyle=i%2?'#5ccfff40':'#f2bb6e38';ctx.lineWidth=1.3;const y=sh*(.66+i*.063)+Math.sin(t*2+i)*1.5;ctx.beginPath();ctx.moveTo(sw*.12,y);ctx.quadraticCurveTo(sw*.49,y+Math.sin(t+i)*3,sw*.88,y);ctx.stroke()}
   }else{
    // A warm street lamp and moving reflected highlights emphasize the painted mural.
@@ -3075,25 +3103,21 @@ function drawScenery(){
   // Sparse fine rain, deliberately much calmer than before.
   for(let i=0;i<(theme==='future'?6:4);i++){const xx=mod(i*89+t*3,sw),yy=mod(i*52+t*(85+i%3*8),sh+24)-12;ctx.strokeStyle=theme==='future'?'#abdfff3e':'#d8cec03b';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-3,yy+10);ctx.stroke()}
   ctx.globalCompositeOperation='source-over';
-  if(theme==='future'){
-   // Individual cherry blossom petals detach along the two trees and drift forward.
-   for(let i=0;i<20;i++){
-    const life=mod(t*(.13+i%3*.016)+i*.173,1),side=i%2?1:-1,xx=(side<0?sw*.09:sw*.91)+(-side)*life*(26+i%4*9)+Math.sin(life*6+i)*13,yy=sh*(.31+i%4*.031+life*.45);
-    ctx.save();ctx.translate(xx,yy);ctx.rotate(Math.sin(t*1.5+i)*1.9+life*4);ctx.globalAlpha=Math.min(1,life*9,(1-life)*6)*.77;ctx.fillStyle=sceneGradient(ctx,-2,-2,2,3,[[0,'#ffd9f9'],[.4,'#e7a1f5'],[1,'#9f57c8']],'#e6a4f6');ctx.beginPath();ctx.moveTo(0,-4);ctx.quadraticCurveTo(6,-2,2,3);ctx.quadraticCurveTo(0,5,-2,3);ctx.quadraticCurveTo(-6,-2,0,-4);ctx.fill();ctx.restore()
-   }
-  }else{
-   drawDriftCars(ctx,t,sw,sh);
-  }
+  if(theme==='graffiti')drawDriftCars(ctx,t,sw,sh);
  }else if(theme==='retro'){
-  // Smooth sunset, pulsing logo luminance, and moving banks of clouds.
-  ctx.globalCompositeOperation='screen';
-  if(crop){const light=sceneLightMask(theme,im);if(light){const {sx,sy,cw,ch}=crop;ctx.globalAlpha=.56+.18*Math.sin(t*.8);ctx.drawImage(light,sx,sy,cw,ch,0,0,sw,sh);ctx.globalAlpha=1}}
-  sceneGlow(ctx,sw*.17,sh*.28,sw*.24,sh*.23,'#ffad6e',.19+.04*Math.sin(t*.7));
-  sceneGlow(ctx,sw*.60,sh*.24,sw*.33,sh*.20,'#73c7ff',.08+.04*Math.sin(t*1.25));ctx.globalCompositeOperation='source-over';
-  // Clouds are clipped to the open skyline so they pass behind the rooftop.
-  ctx.save();ctx.beginPath();ctx.rect(0,0,sw*.40,sh*.43);ctx.clip();
-  for(let i=0;i<5;i++){const xx=mod(t*(4+i%3*2)+i*66,sw*.40+115)-55,yy=sh*(.07+i*.055);drawCloud(ctx,xx,yy,.49+i%3*.18,.48+i%2*.13)}
+  // A moving synthwave sun is composited into the clear left skyline.
+  const sunX=sw*(.152+.022*Math.sin(t*.16)),sunY=sh*(.198+.018*Math.sin(t*.21)),sunR=sw*.105;
+  ctx.save();ctx.beginPath();ctx.rect(0,sh*.07,sw*.275,sh*.27);ctx.clip();
+  sceneGlow(ctx,sunX,sunY,sunR*1.8,sunR*1.65,'#ff9a3d',.32);
+  ctx.fillStyle=sceneGradient(ctx,0,sunY-sunR,0,sunY+sunR,[[0,'#fff47d'],[.48,'#ffbd4a'],[1,'#ff6d61']],'#ffb94e');ctx.beginPath();ctx.arc(sunX,sunY,sunR,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(sunX,sunY,sunR,0,Math.PI*2);ctx.clip();for(let i=0;i<5;i++){ctx.fillStyle='#d850774f';ctx.fillRect(sunX-sunR,sunY+i*sunR*.18,sunR*2,1+i*.56)}ctx.restore();
+  for(let i=0;i<5;i++){const xx=mod(t*(4+i%3*2)+i*66,sw*.37+115)-55,yy=sh*(.065+i*.041);drawCloud(ctx,xx,yy,.55+i%3*.18,.55+i%2*.13)}
   ctx.restore();
+  ctx.globalCompositeOperation='screen';
+  if(crop){const light=sceneLightMask(theme,im);if(light){const {sx,sy,cw,ch}=crop;ctx.globalAlpha=.80+.17*Math.sin(t*1.1);ctx.drawImage(light,sx,sy,cw,ch,0,0,sw,sh);ctx.globalAlpha=1}}
+  sceneGlow(ctx,sw*.60,sh*.24,sw*.30,sh*.19,'#53c8ff',.15+.065*Math.sin(t*1.4));
+  sceneGlow(ctx,sw*.72,sh*.35,sw*.36,sh*.19,'#ffbc52',.10+.04*Math.sin(t*1.1));ctx.globalCompositeOperation='source-over';
+
  }
  ctx.restore()
 }

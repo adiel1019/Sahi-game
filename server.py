@@ -136,13 +136,15 @@ class Handler(SimpleHTTPRequestHandler):
             "/manifest.webmanifest": "hub-manifest.webmanifest",
         }
         art = hub_icons.get(path)
-        if art is None and re.fullmatch(r"/assets/hub-(?:cover|bg-(?:graffiti|retro|future|ocean)|cart-(?:classic|swift|cargo|gold|sprites)|drift-sprites)\.webp", path):
+        if art is None and re.fullmatch(r"/assets/hub-(?:cover|bg-(?:graffiti|retro|future|ocean)|cart-(?:classic|swift|cargo|gold|sprites)|drift-sprites|ocean-sprites|retro-sky)\.webp", path):
+            art = path.rsplit("/", 1)[1]
+        if art is None and re.fullmatch(r"/assets/hub-music-(?:graffiti|retro|future|ocean)\.mp3", path):
             art = path.rsplit("/", 1)[1]
         if art is not None:
             asset = ROOT / "hub-assets" / art
             if asset.is_file():
                 data = asset.read_bytes()
-                ctype = "image/png" if art.endswith(".png") else "application/manifest+json" if art.endswith(".webmanifest") else "image/webp"
+                ctype = "image/png" if art.endswith(".png") else "application/manifest+json" if art.endswith(".webmanifest") else "audio/mpeg" if art.endswith(".mp3") else "image/webp"
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
                 self.send_header("Content-Length", str(len(data)))
