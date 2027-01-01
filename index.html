@@ -2962,13 +2962,13 @@ function drawSceneShark(ctx,x,y,k,face,t){
  ctx.strokeStyle='#31596f';ctx.lineWidth=.8;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(19+i*3,-6);ctx.lineTo(17+i*3,5);ctx.stroke()}
  ctx.fillStyle='#082937';ctx.beginPath();ctx.arc(36,-3.1,1.6,0,Math.PI*2);ctx.fill();ctx.restore();
 }
-// Actual original 3D-rendered models, pre-rendered at 16 yaw angles.
+// Photorealistic drift-car artwork, eight directional views for each car.
 // Steering and position are continuous; the models are scenery, never obstacles.
 let driftAtlas=null;
 function getDriftAtlas(){
  if(typeof Image!=='function')return null;
- if(!driftAtlas){driftAtlas=new Image();driftAtlas.onload=()=>{sceneLast=-Infinity};driftAtlas.src='/assets/hub-drift-sprites.webp?v=1'}
- return driftAtlas.naturalWidth===3072&&driftAtlas.naturalHeight===576?driftAtlas:null;
+ if(!driftAtlas){driftAtlas=new Image();driftAtlas.onload=()=>{sceneLast=-Infinity};driftAtlas.src='/assets/hub-drift-sprites.webp?v=2'}
+ return driftAtlas.naturalWidth===1536&&driftAtlas.naturalHeight===576?driftAtlas:null;
 }
 const smoothStep=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function driftPose(t,w,h){
@@ -3011,7 +3011,7 @@ function drawDriftCars(ctx,t,w,h){
   else ctx.fillStyle='#bacde364';
   ctx.beginPath();ctx.ellipse(q.x+driftX,q.y+driftY,r,r*.65,0,0,Math.PI*2);ctx.fill();ctx.restore()
  }
- const half=61+18*p.scale,size=half*2,index=mod(Math.round(p.angle/(Math.PI*2)*16),16);
+ const half=61+18*p.scale,size=half*2,index=mod(Math.round(p.angle/(Math.PI*2)*8),8);
  ctx.save();
  ctx.globalAlpha=.35;ctx.fillStyle='#020b19';ctx.beginPath();ctx.ellipse(p.x,p.y+4,39*p.scale,9*p.scale,0,0,Math.PI*2);ctx.fill();
  ctx.globalAlpha=.96;ctx.drawImage(im,index*192,p.model*192,192,192,p.x-size/2,p.y-size*.53,size,size);ctx.restore();
