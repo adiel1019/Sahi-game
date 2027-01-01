@@ -136,7 +136,7 @@ class Handler(SimpleHTTPRequestHandler):
             "/manifest.webmanifest": "hub-manifest.webmanifest",
         }
         art = hub_icons.get(path)
-        if art is None and re.fullmatch(r"/assets/hub-(?:cover|bg-(?:graffiti|retro|future|ocean)|cart-(?:classic|swift|cargo|gold|sprites))\.webp", path):
+        if art is None and re.fullmatch(r"/assets/hub-(?:cover|bg-(?:graffiti|retro|future|ocean)|cart-(?:classic|swift|cargo|gold|sprites)|drift-sprites)\.webp", path):
             art = path.rsplit("/", 1)[1]
         if art is not None:
             asset = ROOT / "hub-assets" / art
