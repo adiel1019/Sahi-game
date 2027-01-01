@@ -216,6 +216,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if path == "/api/players":
                     registered = register_name(conn, name, digest)
                     state = economy.wallet(conn, registered.casefold()) if registered else None
+                    pass_data = economy.pass_snapshot(conn, registered.casefold()) if registered else None
                 elif path == "/api/crush":
                     registered = owned_name(conn, name.casefold(), digest)
                     if registered is None:
@@ -245,7 +246,7 @@ class Handler(SimpleHTTPRequestHandler):
             if path == "/api/players":
                 if registered is None:
                     return self.reply(409, {"error": "nickname_taken"})
-                return self.reply(200, {"ok": True, "name": registered, "economy": state})
+                return self.reply(200, {"ok": True, "name": registered, "economy": state, "battle_pass": pass_data})
             if path == "/api/economy":
                 return self.reply(status, result)
             if path == "/api/crush":
