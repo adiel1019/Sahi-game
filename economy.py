@@ -6,6 +6,19 @@ server owns the balance, prices, random coin reward, claims and inventory.
 import json
 import re
 import secrets
+from datetime import datetime, timezone
+
+# Temporary diagnostics for the already-registered account, not a public cheat.
+TEST_ACCOUNT = "עדיאל"
+TEST_REGISTERED_AT = "2026-12-30 11:28:21.412718+00"
+TEST_UNTIL = datetime(2027, 1, 7, 22, tzinfo=timezone.utc)
+MAX_TEST_COINS = 1000000
+
+def test_until(conn, key):
+    if key != TEST_ACCOUNT or datetime.now(timezone.utc) >= TEST_UNTIL:
+        return 0
+    row = conn.execute("SELECT 1 FROM sahi_players WHERE nickname_key=%s AND created_at=%s::timestamptz", (key, TEST_REGISTERED_AT)).fetchone()
+    return int(TEST_UNTIL.timestamp() * 1000) if row else 0
 
 MAX_LEVEL = 5
 LEVEL_COSTS = [12, 24, 42, 65]
@@ -79,7 +92,7 @@ def wallet(conn, key, lock=False):
     conn.execute("INSERT INTO sahi_wallets(nickname_key) VALUES (%s) ON CONFLICT (nickname_key) DO NOTHING", (key,))
     row = conn.execute(SELECT + (" FOR UPDATE" if lock else ""), (key,)).fetchone()
     high = conn.execute("SELECT score FROM sahi_scores WHERE nickname_key=%s", (key,)).fetchone()
-    return {"best_score": int(high[0]) if high else 0, "coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
+    return {"test_until": test_until(conn, key), "best_score": int(high[0]) if high else 0, "coins": int(row[0]), "power_levels": dict(row[1]), "owned_carts": list(row[2]),
             "cart_levels": {k: dict(v) for k, v in row[3].items()}, "selected_cart": row[4], "revision": int(row[5]),
             "owned_backgrounds": list(row[6]), "selected_background": row[7]}
 
@@ -102,10 +115,31 @@ def valid_level(value):
 def action(conn, key, doc):
     """Caller has already authenticated ownership; the wallet row serializes writes."""
     verb = doc.get("action", "read")
-    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart", "buy_background", "equip_background"):
+    if not isinstance(verb, str) or verb not in ("read", "claim", "upgrade_power", "buy_cart", "equip_cart", "upgrade_cart", "buy_background", "equip_background", "test_edit"):
         return error("invalid_action")
     state = wallet(conn, key, lock=verb != "read")
     if verb == "read":
+        return 200, response(state)
+    if verb == "test_edit":
+        # Authentication of the device's ownership is performed before action().
+        if not state["test_until"]:
+            return error("test_forbidden", state, 403)
+        field, value = doc.get("field"), doc.get("value")
+        limit = MAX_TEST_COINS if field == "coins" else 100000 if field == "best_score" else -1
+        if type(value) is not int or not 0 <= value <= limit:
+            return error("invalid_test_value", state)
+        if field == "coins":
+            state["coins"] = value
+        else:
+            registered = conn.execute("SELECT name FROM sahi_players WHERE nickname_key=%s", (key,)).fetchone()[0]
+            conn.execute("""
+                INSERT INTO sahi_scores(nickname_key,name,score)
+                VALUES (%s,%s,%s)
+                ON CONFLICT(nickname_key) DO UPDATE
+                SET name=EXCLUDED.name, score=EXCLUDED.score, achieved_at=CURRENT_TIMESTAMP
+            """, (key, registered, value))
+            state["best_score"] = value
+        changed(conn, key, state)
         return 200, response(state)
     if verb == "claim":
         claim_id = doc.get("claim_id")

@@ -568,7 +568,25 @@ body #play>.overlay .dialog button{min-height:50px;width:100%}
 .cover-screen::before{background:linear-gradient(180deg,#06132fba 0%,transparent 29%,transparent 68%,#06132f 97%)}
 
 </style>
-</head>
+<style>
+/* Integrated cart upgrades and temporary account-scoped test controls. */
+#cartUpgradePage{margin:14px 0 0}
+#cartUpgradePage[hidden],#testTools[hidden],#pauseGodMode[hidden],#testMatchBadge[hidden]{display:none!important}
+#cartUpgradePage .cart-upgrade-panel{padding:14px;border:1px solid #557da9;border-radius:17px;background:linear-gradient(145deg,#18365c,#0a1d39)}
+#cartUpgradePage .cart-upgrade-row{margin-top:12px}
+#cartPanel .cart-stats b,#cartUpgradePage .cart-upgrade-label b{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cartPanel .cart-stats b{font-size:clamp(14px,4.1vw,18px)}
+.test-tools{border:1px solid #d0aa5b85;background:linear-gradient(140deg,#1c3654,#102746);border-radius:16px;margin:12px 0;color:#fff;overflow:hidden}
+.test-tools summary{cursor:pointer;padding:13px 16px;color:#ffda85;font-weight:800;min-height:46px}
+.test-inner{display:grid;gap:9px;padding:0 14px 13px}
+.test-inner p{font-size:13px;line-height:1.4;margin:0;color:#d3e3f7}
+.test-inner label{color:#e1edff;font-weight:700}
+.test-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.test-row input{color:#fff;background:#0a1b33;border:1px solid #53729d;min-width:0;width:100%;box-sizing:border-box;padding:11px;border-radius:9px;direction:ltr;font-size:16px}
+.test-row button{min-height:43px;min-width:104px}
+.test-inner button[aria-pressed="true"],#pauseGodMode[aria-pressed="true"]{color:#aaffd9;border-color:#64e5af;background:#145843}
+.test-match-badge{color:#ffe4a6;background:#261b13d9;border:1px solid #ffc56a9c;font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px;align-self:center;text-align:center}
+</style></head>
 <body>
 <main id="app">
 <section id="home" data-screen="loadingScreen">
@@ -618,6 +636,7 @@ body #play>.overlay .dialog button{min-height:50px;width:100%}
    <div class="profile-bar"><img id="dashAvatar" src="/assets/deluxe-hero.webp?v=2" alt=""><div><small>ברוך הבא למרוץ החסד</small><h2 id="dashName">שלום!</h2></div><span class="profile-style" id="dashMode">3D</span></div>
    <div class="dashboard-hero"><div class="dashboard-wordmark">מרוץ <span>החסד</span></div><div class="dashboard-art"></div><div class="dashboard-play"><button id="start" class="primary hub-primary" type="button">▶ שחק עכשיו</button><p id="homeNotice" role="status" hidden></p></div></div>
    <div class="active-loadout"><span class="mini-crest">🛒</span><div><small>העגלה שלי</small><b id="dashCart">העגלה הקלאסית</b></div><span class="loadout-divider"></span><div><small>הרקע שלי</small><b id="dashBackground">סח״י קלאסי</b></div></div>
+<details id="testTools" class="test-tools" hidden><summary>⚙ כלי בדיקה זמניים · עדיאל</summary><div class="test-inner"><p>לחשבון שלך בלבד. מצב GOD הוא משחק בדיקה ללא שמירת שיא מהמשחק.</p><label for="testCoins">מטבעות</label><div class="test-row"><input id="testCoins" type="number" min="0" max="1000000" step="1" inputmode="numeric"><button type="button" id="testCoinsEdit" class="secondary">עדכן כסף</button></div><label for="testScore">שיא אישי</label><div class="test-row"><input id="testScore" type="number" min="0" max="100000" step="1" inputmode="numeric"><button type="button" id="testScoreEdit" class="secondary">עדכן שיא</button></div><button id="testGodMode" type="button" class="secondary" aria-pressed="false">GOD MODE: כבוי</button><p id="testStatus" role="status"></p></div></details>
    <div class="menu-grid">
      <button type="button" id="navShop" class="menu-tile tile-shop"><span class="menu-icon" aria-hidden="true">🛍️</span><span class="menu-label"><b>חנות</b><small>עגלות, שדרוגים ורקעים</small></span><span class="tile-chevron" aria-hidden="true">‹</span></button>
      <button type="button" id="navBoard" class="menu-tile tile-board"><span class="menu-icon" aria-hidden="true">🏆</span><span class="menu-label"><b>טבלת אלופים</b><small>שיאי השחקנים</small></span><span class="tile-chevron" aria-hidden="true">‹</span></button>
@@ -630,32 +649,31 @@ body #play>.overlay .dialog button{min-height:50px;width:100%}
  <section id="marketPanel" class="hub-screen hub-market" hidden><p id="marketOwner" hidden></p><p id="marketNotice" role="status" hidden></p>
    <div id="shopHub" class="shop-hub"><h1>חנות החסד</h1>
    <button type="button" id="marketCarts" class="menu-tile shop-carts"><span class="menu-icon" aria-hidden="true">🛒</span><span class="menu-label"><b>חנות עגלות</b><small>בחירת העגלה למרוץ</small></span><span class="tile-chevron" aria-hidden="true">‹</span></button>
-   <button type="button" id="marketCartUpgrade" class="menu-tile shop-cart-upgrades"><span class="menu-icon" aria-hidden="true">⚙</span><span class="menu-label"><b>שדרוג העגלה</b><small>מהירות, גודל וקיבולת</small></span><span class="tile-chevron" aria-hidden="true">‹</span></button>
    <button type="button" id="marketUpgrades" class="menu-tile shop-upgrades"><span class="menu-icon" aria-hidden="true">⚡</span><span class="menu-label"><b>שדרוג בונוסים</b><small>הארכת משך הכוחות</small></span><span class="tile-chevron" aria-hidden="true">‹</span></button>
    <button type="button" id="marketBackgrounds" class="menu-tile shop-backgrounds"><span class="menu-icon" aria-hidden="true">🌆</span><span class="menu-label"><b>חנות רקעים</b><small>עיצוב זירת המשחק</small></span><span class="tile-chevron" aria-hidden="true">‹</span></button>
    </div>
    <div id="cartPanelWrap" hidden><div id="cartPanel" hidden><div class="podium-position"><span>עגלה <b id="podiumIndex">1 / 4</b></span><span>השיא שלי: <b id="podiumBest">—</b></span></div><div class="podium-arrows"><button id="podiumPrev" class="podium-arrow prev" aria-label="עגלה קודמת" type="button" disabled></button><button id="podiumNext" class="podium-arrow next" aria-label="עגלה הבאה" type="button"></button></div><div class="shop-grid"><article id="shop-card-classic" class="shop-card selected" style="--cart-accent:#3289ff">
  <div class="cart-showcase"><div class="podium-base"></div><canvas id="shop-icon-classic" width="580" height="430" aria-hidden="true"></canvas><div id="cart-secret-classic" class="podium-secret" hidden aria-label="עגלה מכוסה ונעולה"><div class="podium-drape"></div><div class="podium-lock" aria-hidden="true"></div></div></div>
  <h3 id="cart-name-classic">העגלה הקלאסית</h3><small id="cart-desc-classic">העגלה המקורית של סח״י</small>
- <div class="cart-stats"><div><span>גודל</span><b id="cart-size-classic">100%</b></div><div><span>מהירות</span><b id="cart-speed-classic">100%</b></div><div><span>קיבולת</span><b id="cart-capacity-classic">5</b></div></div>
+ <div class="cart-stats"><div><span>גודל</span><b id="cart-size-classic">7.2 / 10</b></div><div><span>מהירות</span><b id="cart-speed-classic">6.2 / 10</b></div><div><span>קיבולת</span><b id="cart-capacity-classic">5 / 16</b></div></div>
  <div id="cart-progress-classic" class="podium-progress" hidden><div><span id="cart-progress-title-classic">שיא אישי לפתיחה</span><b id="cart-progress-number-classic">— / 0</b></div><div class="podium-progress-track"><span id="cart-progress-bar-classic"></span></div></div>
  <p id="cart-price-classic" class="podium-cost">חינם</p><button id="cart-buy-classic" class="upgrade-buy" type="button" disabled>✓ העגלה שלך</button></article><article id="shop-card-swift" class="shop-card locked" style="--cart-accent:#42e5d6" hidden>
  <div class="cart-showcase"><div class="podium-base"></div><canvas id="shop-icon-swift" width="580" height="430" aria-hidden="true" hidden></canvas><div id="cart-secret-swift" class="podium-secret"  aria-label="עגלה מכוסה ונעולה"><div class="podium-drape"></div><div class="podium-lock" aria-hidden="true"></div></div></div>
  <h3 id="cart-name-swift">עגלה נעולה</h3><small id="cart-desc-swift" hidden></small>
- <div class="cart-stats"><div><span>גודל</span><b id="cart-size-swift">108%</b></div><div><span>מהירות</span><b id="cart-speed-swift">116%</b></div><div><span>קיבולת</span><b id="cart-capacity-swift">7</b></div></div>
+ <div class="cart-stats"><div><span>גודל</span><b id="cart-size-swift">7.8 / 10</b></div><div><span>מהירות</span><b id="cart-speed-swift">7.2 / 10</b></div><div><span>קיבולת</span><b id="cart-capacity-swift">7 / 16</b></div></div>
  <div id="cart-progress-swift" class="podium-progress" ><div><span id="cart-progress-title-swift">שיא אישי לפתיחה</span><b id="cart-progress-number-swift">— / 100</b></div><div class="podium-progress-track"><span id="cart-progress-bar-swift"></span></div></div>
  <p id="cart-price-swift" class="podium-cost">מחיר: 50 מטבעות</p><button id="cart-buy-swift" class="upgrade-buy" type="button" disabled>נעולה · שיא 100</button></article><article id="shop-card-cargo" class="shop-card locked" style="--cart-accent:#bc9bff" hidden>
  <div class="cart-showcase"><div class="podium-base"></div><canvas id="shop-icon-cargo" width="580" height="430" aria-hidden="true" hidden></canvas><div id="cart-secret-cargo" class="podium-secret"  aria-label="עגלה מכוסה ונעולה"><div class="podium-drape"></div><div class="podium-lock" aria-hidden="true"></div></div></div>
  <h3 id="cart-name-cargo">עגלה נעולה</h3><small id="cart-desc-cargo" hidden></small>
- <div class="cart-stats"><div><span>גודל</span><b id="cart-size-cargo">116%</b></div><div><span>מהירות</span><b id="cart-speed-cargo">132%</b></div><div><span>קיבולת</span><b id="cart-capacity-cargo">9</b></div></div>
+ <div class="cart-stats"><div><span>גודל</span><b id="cart-size-cargo">8.4 / 10</b></div><div><span>מהירות</span><b id="cart-speed-cargo">8.1 / 10</b></div><div><span>קיבולת</span><b id="cart-capacity-cargo">9 / 16</b></div></div>
  <div id="cart-progress-cargo" class="podium-progress" ><div><span id="cart-progress-title-cargo">שיא אישי לפתיחה</span><b id="cart-progress-number-cargo">— / 200</b></div><div class="podium-progress-track"><span id="cart-progress-bar-cargo"></span></div></div>
  <p id="cart-price-cargo" class="podium-cost">מחיר: 100 מטבעות</p><button id="cart-buy-cargo" class="upgrade-buy" type="button" disabled>נעולה · שיא 200</button></article><article id="shop-card-gold" class="shop-card locked" style="--cart-accent:#ffd571" hidden>
  <div class="cart-showcase"><div class="podium-base"></div><canvas id="shop-icon-gold" width="580" height="430" aria-hidden="true" hidden></canvas><div id="cart-secret-gold" class="podium-secret"  aria-label="עגלה מכוסה ונעולה"><div class="podium-drape"></div><div class="podium-lock" aria-hidden="true"></div></div></div>
  <h3 id="cart-name-gold">עגלה נעולה</h3><small id="cart-desc-gold" hidden></small>
- <div class="cart-stats"><div><span>גודל</span><b id="cart-size-gold">124%</b></div><div><span>מהירות</span><b id="cart-speed-gold">148%</b></div><div><span>קיבולת</span><b id="cart-capacity-gold">12</b></div></div>
+ <div class="cart-stats"><div><span>גודל</span><b id="cart-size-gold">9.0 / 10</b></div><div><span>מהירות</span><b id="cart-speed-gold">9.1 / 10</b></div><div><span>קיבולת</span><b id="cart-capacity-gold">12 / 16</b></div></div>
  <div id="cart-progress-gold" class="podium-progress" ><div><span id="cart-progress-title-gold">שיא אישי לפתיחה</span><b id="cart-progress-number-gold">— / 300</b></div><div class="podium-progress-track"><span id="cart-progress-bar-gold"></span></div></div>
- <p id="cart-price-gold" class="podium-cost">מחיר: 180 מטבעות</p><button id="cart-buy-gold" class="upgrade-buy" type="button" disabled>נעולה · שיא 300</button></article></div></div></div>
-   <div id="cartUpgradePage" hidden><div class="equipped-preview"><img id="equippedCartArt" src="/assets/hub-cart-classic.webp" alt="העגלה שנבחרה"><div><small>העגלה הפעילה</small><h2 id="upgradeCartName">העגלה הקלאסית</h2></div></div><section class="cart-upgrade-panel"><h3 id="cartUpgradeTitle">שדרוג העגלה הקלאסית</h3><small>קיבולת קובעת כמה בתים אפשר לבקר בסבב חלוקת חסד.</small><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>גודל העגלה</strong><span id="cart-level-size">רמה 1</span><b id="stat-value-size"></b></div><div class="level-track" aria-hidden="true"><span id="cart-size-segment-1" class="level-segment filled"></span><span id="cart-size-segment-2" class="level-segment"></span><span id="cart-size-segment-3" class="level-segment"></span><span id="cart-size-segment-4" class="level-segment"></span><span id="cart-size-segment-5" class="level-segment"></span></div><button id="cart-upgrade-size" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>מהירות העגלה</strong><span id="cart-level-speed">רמה 1</span><b id="stat-value-speed"></b></div><div class="level-track" aria-hidden="true"><span id="cart-speed-segment-1" class="level-segment filled"></span><span id="cart-speed-segment-2" class="level-segment"></span><span id="cart-speed-segment-3" class="level-segment"></span><span id="cart-speed-segment-4" class="level-segment"></span><span id="cart-speed-segment-5" class="level-segment"></span></div><button id="cart-upgrade-speed" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>קיבולת חלוקה</strong><span id="cart-level-capacity">רמה 1</span><b id="stat-value-capacity"></b></div><div class="level-track" aria-hidden="true"><span id="cart-capacity-segment-1" class="level-segment filled"></span><span id="cart-capacity-segment-2" class="level-segment"></span><span id="cart-capacity-segment-3" class="level-segment"></span><span id="cart-capacity-segment-4" class="level-segment"></span><span id="cart-capacity-segment-5" class="level-segment"></span></div><button id="cart-upgrade-capacity" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article></section></div>
+ <p id="cart-price-gold" class="podium-cost">מחיר: 180 מטבעות</p><button id="cart-buy-gold" class="upgrade-buy" type="button" disabled>נעולה · שיא 300</button></article></div><div id="cartUpgradePage" hidden><section class="cart-upgrade-panel"><h3 id="cartUpgradeTitle">שדרוג העגלה הקלאסית</h3><small>קיבולת קובעת כמה בתים אפשר לבקר בסבב חלוקת חסד.</small><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>גודל העגלה</strong><span id="cart-level-size">רמה 1</span><b id="stat-value-size"></b></div><div class="level-track" aria-hidden="true"><span id="cart-size-segment-1" class="level-segment filled"></span><span id="cart-size-segment-2" class="level-segment"></span><span id="cart-size-segment-3" class="level-segment"></span><span id="cart-size-segment-4" class="level-segment"></span><span id="cart-size-segment-5" class="level-segment"></span></div><button id="cart-upgrade-size" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>מהירות העגלה</strong><span id="cart-level-speed">רמה 1</span><b id="stat-value-speed"></b></div><div class="level-track" aria-hidden="true"><span id="cart-speed-segment-1" class="level-segment filled"></span><span id="cart-speed-segment-2" class="level-segment"></span><span id="cart-speed-segment-3" class="level-segment"></span><span id="cart-speed-segment-4" class="level-segment"></span><span id="cart-speed-segment-5" class="level-segment"></span></div><button id="cart-upgrade-speed" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article><article class="cart-upgrade-row"><div class="cart-upgrade-label"><strong>קיבולת חלוקה</strong><span id="cart-level-capacity">רמה 1</span><b id="stat-value-capacity"></b></div><div class="level-track" aria-hidden="true"><span id="cart-capacity-segment-1" class="level-segment filled"></span><span id="cart-capacity-segment-2" class="level-segment"></span><span id="cart-capacity-segment-3" class="level-segment"></span><span id="cart-capacity-segment-4" class="level-segment"></span><span id="cart-capacity-segment-5" class="level-segment"></span></div><button id="cart-upgrade-capacity" class="upgrade-buy" type="button" disabled>18 מטבעות</button></article></section></div></div></div>
+   
    <div id="upgradesWrap" hidden><div id="upgradePanel"><div class="upgrade-grid"><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerWide" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerWide" class="upgrade-level">רמה 1</span></div><strong>עגלה גדולה</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerWide-segment-1" class="level-segment filled"></span><span id="upgrade-powerWide-segment-2" class="level-segment"></span><span id="upgrade-powerWide-segment-3" class="level-segment"></span><span id="upgrade-powerWide-segment-4" class="level-segment"></span><span id="upgrade-powerWide-segment-5" class="level-segment"></span></div><small id="duration-powerWide">7 שנ׳</small><button id="buy-powerWide" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerSlow" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerSlow" class="upgrade-level">רמה 1</span></div><strong>האטת זמן</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerSlow-segment-1" class="level-segment filled"></span><span id="upgrade-powerSlow-segment-2" class="level-segment"></span><span id="upgrade-powerSlow-segment-3" class="level-segment"></span><span id="upgrade-powerSlow-segment-4" class="level-segment"></span><span id="upgrade-powerSlow-segment-5" class="level-segment"></span></div><small id="duration-powerSlow">6 שנ׳</small><button id="buy-powerSlow" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerClear" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerClear" class="upgrade-level">רמה 1</span></div><strong>ניקוי מכשולים</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerClear-segment-1" class="level-segment filled"></span><span id="upgrade-powerClear-segment-2" class="level-segment"></span><span id="upgrade-powerClear-segment-3" class="level-segment"></span><span id="upgrade-powerClear-segment-4" class="level-segment"></span><span id="upgrade-powerClear-segment-5" class="level-segment"></span></div><small id="duration-powerClear">5 שנ׳</small><button id="buy-powerClear" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerShield" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerShield" class="upgrade-level">רמה 1</span></div><strong>מגן</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerShield-segment-1" class="level-segment filled"></span><span id="upgrade-powerShield-segment-2" class="level-segment"></span><span id="upgrade-powerShield-segment-3" class="level-segment"></span><span id="upgrade-powerShield-segment-4" class="level-segment"></span><span id="upgrade-powerShield-segment-5" class="level-segment"></span></div><small id="duration-powerShield">6 שנ׳</small><button id="buy-powerShield" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerMagnet" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerMagnet" class="upgrade-level">רמה 1</span></div><strong>מגנט</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerMagnet-segment-1" class="level-segment filled"></span><span id="upgrade-powerMagnet-segment-2" class="level-segment"></span><span id="upgrade-powerMagnet-segment-3" class="level-segment"></span><span id="upgrade-powerMagnet-segment-4" class="level-segment"></span><span id="upgrade-powerMagnet-segment-5" class="level-segment"></span></div><small id="duration-powerMagnet">1 שנ׳</small><button id="buy-powerMagnet" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-powerSterile" width="80" height="80" aria-hidden="true"></canvas><span id="level-powerSterile" class="upgrade-level">רמה 1</span></div><strong>שטח סטרילי</strong><div class="level-track" aria-hidden="true"><span id="upgrade-powerSterile-segment-1" class="level-segment filled"></span><span id="upgrade-powerSterile-segment-2" class="level-segment"></span><span id="upgrade-powerSterile-segment-3" class="level-segment"></span><span id="upgrade-powerSterile-segment-4" class="level-segment"></span><span id="upgrade-powerSterile-segment-5" class="level-segment"></span></div><small id="duration-powerSterile">8 שנ׳</small><button id="buy-powerSterile" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article><article class="upgrade-card"><div class="upgrade-art"><canvas id="upgrade-icon-delivery" width="80" height="80" aria-hidden="true"></canvas><span id="level-delivery" class="upgrade-level">רמה 1</span></div><strong>חלוקת חסד</strong><div class="level-track" aria-hidden="true"><span id="upgrade-delivery-segment-1" class="level-segment filled"></span><span id="upgrade-delivery-segment-2" class="level-segment"></span><span id="upgrade-delivery-segment-3" class="level-segment"></span><span id="upgrade-delivery-segment-4" class="level-segment"></span><span id="upgrade-delivery-segment-5" class="level-segment"></span></div><small id="duration-delivery">12 שנ׳</small><button id="buy-delivery" class="upgrade-buy" type="button" disabled>12 מטבעות</button></article></div></div></div>
    <div id="backgroundPanel" hidden><div class="background-grid"><article class="background-card" id="background-card-original"><div class="background-art bg-original"><span id="background-status-original"></span></div><div class="background-info"><h3>סח״י קלאסי</h3><p>הכחול המקורי של סח״י</p><button id="background-buy-original" class="upgrade-buy" type="button" disabled>0 מטבעות</button></div></article><article class="background-card" id="background-card-graffiti"><div class="background-art bg-graffiti"><span id="background-status-graffiti"></span></div><div class="background-info"><h3>סח״י גרפיטי</h3><p>אמנות רחוב בצבעי סח״י</p><button id="background-buy-graffiti" class="upgrade-buy" type="button" disabled>30 מטבעות</button></div></article><article class="background-card" id="background-card-retro"><div class="background-art bg-retro"><span id="background-status-retro"></span></div><div class="background-info"><h3>סח״י רטרו</h3><p>ארקייד פיקסלים של פעם</p><button id="background-buy-retro" class="upgrade-buy" type="button" disabled>45 מטבעות</button></div></article><article class="background-card" id="background-card-future"><div class="background-art bg-future"><span id="background-status-future"></span></div><div class="background-info"><h3>סח״י 2077</h3><p>עיר עתידנית זוהרת</p><button id="background-buy-future" class="upgrade-buy" type="button" disabled>65 מטבעות</button></div></article><article class="background-card" id="background-card-ocean"><div class="background-art bg-ocean"><span id="background-status-ocean"></span></div><div class="background-info"><h3>סח״י באוקיינוס</h3><p>עולם כחול מתחת למים</p><button id="background-buy-ocean" class="upgrade-buy" type="button" disabled>55 מטבעות</button></div></article></div></div>
  </section>
@@ -706,12 +724,12 @@ body #play>.overlay .dialog button{min-height:50px;width:100%}
   </div>
   <div id="stage">
     <canvas id="game" width="480" height="620" aria-label="זירת איסוף מצרכים"></canvas>
-    <div id="feedback"><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="liveBoosts"><div id="comboStatus" class="combo-chip" hidden></div><div id="powerStatus" hidden><div id="timer-powerWide" class="power-timer" hidden title="עגלה ×2"><div id="bar-powerWide" class="timer-ring" role="progressbar" aria-label="זמן נותר: עגלה ×2" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerWide" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerWide" class="timer-seconds"></span></div><div id="timer-powerSlow" class="power-timer" hidden title="האטה"><div id="bar-powerSlow" class="timer-ring" role="progressbar" aria-label="זמן נותר: האטה" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSlow" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSlow" class="timer-seconds"></span></div><div id="timer-powerClear" class="power-timer" hidden title="ניקוי"><div id="bar-powerClear" class="timer-ring" role="progressbar" aria-label="זמן נותר: ניקוי" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerClear" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerClear" class="timer-seconds"></span></div><div id="timer-powerShield" class="power-timer" hidden title="מגן"><div id="bar-powerShield" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגן" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerShield" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerShield" class="timer-seconds"></span></div><div id="timer-powerMagnet" class="power-timer" hidden title="מגנט"><div id="bar-powerMagnet" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגנט" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerMagnet" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerMagnet" class="timer-seconds"></span></div><div id="timer-powerSterile" class="power-timer" hidden title="שטח סטרילי"><div id="bar-powerSterile" class="timer-ring" role="progressbar" aria-label="זמן נותר: שטח סטרילי" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSterile" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSterile" class="timer-seconds"></span></div><div id="timer-delivery" class="power-timer" hidden title="חלוקת חסד"><div id="bar-delivery" class="timer-ring" role="progressbar" aria-label="זמן נותר: חלוקת חסד" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-delivery" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-delivery" class="timer-seconds"></span></div></div></div><div id="achievementNotice" role="status" hidden></div></div><div id="waveCountdown" hidden><span id="waveTitle">סיבוב הישרדות</span><strong id="waveNumber">3</strong><small id="waveInstruction">התחמקו מכל המכשולים!</small></div>
+    <div id="feedback"><div id="testMatchBadge" class="test-match-badge" hidden>מצב בדיקה · ללא שמירת שיא</div><div id="toast" role="status" aria-live="polite" hidden></div><div id="waveStatus" hidden></div><div id="liveBoosts"><div id="comboStatus" class="combo-chip" hidden></div><div id="powerStatus" hidden><div id="timer-powerWide" class="power-timer" hidden title="עגלה ×2"><div id="bar-powerWide" class="timer-ring" role="progressbar" aria-label="זמן נותר: עגלה ×2" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerWide" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerWide" class="timer-seconds"></span></div><div id="timer-powerSlow" class="power-timer" hidden title="האטה"><div id="bar-powerSlow" class="timer-ring" role="progressbar" aria-label="זמן נותר: האטה" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSlow" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSlow" class="timer-seconds"></span></div><div id="timer-powerClear" class="power-timer" hidden title="ניקוי"><div id="bar-powerClear" class="timer-ring" role="progressbar" aria-label="זמן נותר: ניקוי" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerClear" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerClear" class="timer-seconds"></span></div><div id="timer-powerShield" class="power-timer" hidden title="מגן"><div id="bar-powerShield" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגן" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerShield" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerShield" class="timer-seconds"></span></div><div id="timer-powerMagnet" class="power-timer" hidden title="מגנט"><div id="bar-powerMagnet" class="timer-ring" role="progressbar" aria-label="זמן נותר: מגנט" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerMagnet" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerMagnet" class="timer-seconds"></span></div><div id="timer-powerSterile" class="power-timer" hidden title="שטח סטרילי"><div id="bar-powerSterile" class="timer-ring" role="progressbar" aria-label="זמן נותר: שטח סטרילי" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-powerSterile" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-powerSterile" class="timer-seconds"></span></div><div id="timer-delivery" class="power-timer" hidden title="חלוקת חסד"><div id="bar-delivery" class="timer-ring" role="progressbar" aria-label="זמן נותר: חלוקת חסד" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="timer-center"><canvas id="timer-icon-delivery" width="64" height="64" aria-hidden="true"></canvas></div></div><span id="time-delivery" class="timer-seconds"></span></div></div></div><div id="achievementNotice" role="status" hidden></div></div><div id="waveCountdown" hidden><span id="waveTitle">סיבוב הישרדות</span><strong id="waveNumber">3</strong><small id="waveInstruction">התחמקו מכל המכשולים!</small></div>
     
   </div>
   <div id="controls"><button id="left" class="move" type="button" aria-label="הזז שמאלה"><span>‹</span> שמאלה</button><button id="right" class="move" type="button" aria-label="הזז ימינה">ימינה <span>›</span></button></div>
   <p id="gameHint" class="hint">לחצו או החזיקו את כפתורי התנועה בלבד</p>
-  <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="gameSound" class="secondary sound-toggle" type="button" aria-pressed="true">♪ סאונד: פעיל</button><button id="gameVibrate" class="secondary sound-toggle" type="button" aria-pressed="true">רטט: פעיל</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
+  <div id="pauseOverlay" class="overlay" hidden><div class="dialog"><h2>רגע לנוח</h2><p>המשחק מושהה.</p><button id="resume" class="primary" type="button">המשך לשחק</button><button id="gameSound" class="secondary sound-toggle" type="button" aria-pressed="true">♪ סאונד: פעיל</button><button id="gameVibrate" class="secondary sound-toggle" type="button" aria-pressed="true">רטט: פעיל</button><button id="pauseGodMode" class="secondary" type="button" aria-pressed="false" hidden>GOD MODE: כבוי</button><button id="exit" class="secondary" type="button">חזרה לתפריט (ללא שמירה)</button></div></div>
   <div id="endOverlay" class="overlay" hidden><div class="dialog"><h2>כל הכבוד על הנתינה!</h2><div class="result" id="result">0</div><p>נקודות שצברת</p><div id="matchProgress"></div><div id="saveStatus" role="status" aria-live="polite"></div><button id="again" class="primary" type="button">שחק שוב</button><button id="back" class="secondary" type="button">טבלת האלופים</button><button id="endHome" class="secondary" type="button">מסך הבית</button></div></div>
 </section>
 </main>
@@ -774,6 +792,7 @@ function showScreen(screen){
 function renderDashboard(){
  const name=playerName||economyOwner||$('player').value.trim();
  $('dashName').textContent=name?'היי, '+name+'!':'שלום!';
+ renderTestTools();
  $('dashMode').textContent=displayMode.toUpperCase();
  $('dashCart').textContent=ECONOMY.carts[economyState.selected_cart]?.label||ECONOMY.carts.classic.label;
  $('dashBackground').textContent=ECONOMY.backgrounds[economyState.selected_background]?.label||ECONOMY.backgrounds.original.label;
@@ -1378,10 +1397,63 @@ const powerList=[
 const powers=Object.fromEntries(powerList.map(p=>[p.id,0]));
 const ECONOMY_CATALOG={"max":5,"powerCosts":[12,24,42,65],"cartCosts":[18,32,50,75],"powers":{"powerWide":{"label":"עגלה גדולה","base":7,"step":1.5},"powerSlow":{"label":"האטת זמן","base":6,"step":1.5},"powerClear":{"label":"ניקוי מכשולים","base":5,"step":1.25},"powerShield":{"label":"מגן","base":6,"step":1.5},"powerMagnet":{"label":"מגנט","base":1,"step":0.5},"powerSterile":{"label":"שטח סטרילי","base":8,"step":2},"delivery":{"label":"חלוקת חסד","base":12,"step":2}},"carts":{"classic":{"label":"העגלה הקלאסית","desc":"העגלה המקורית של סח״י","price":0,"size":1,"speed":1,"capacity":5,"color":"#3289ff","body":"#124bbd","trim":"#ffc63b","unlock_score":0},"swift":{"label":"שליח זריז","desc":"מהירה יותר, עם שטח איסוף וקיבולת משופרים","price":50,"size":1.08,"speed":1.16,"capacity":7,"color":"#42e5d6","body":"#087f83","trim":"#9dfff1","unlock_score":100},"cargo":{"label":"לב רחב","desc":"עגלה חזקה ורחבה לחבילות רבות","price":100,"size":1.16,"speed":1.32,"capacity":9,"color":"#bc9bff","body":"#6332ad","trim":"#e0c5ff","unlock_score":200},"gold":{"label":"אלופת החסד","desc":"העגלה המתקדמת ביותר של סח״י","price":180,"size":1.24,"speed":1.48,"capacity":12,"color":"#ffd571","body":"#be8a27","trim":"#ffe8a1","unlock_score":300}},"backgrounds":{"original":{"label":"סח״י קלאסי","desc":"הכחול המקורי של סח״י","price":0},"graffiti":{"label":"סח״י גרפיטי","desc":"אמנות רחוב בצבעי סח״י","price":30},"retro":{"label":"סח״י רטרו","desc":"ארקייד פיקסלים של פעם","price":45},"future":{"label":"סח״י 2077","desc":"עיר עתידנית זוהרת","price":65},"ocean":{"label":"סח״י באוקיינוס","desc":"עולם כחול מתחת למים","price":55}}};
 // Economy state is server-owned; the snapshot used by each match never changes mid-round.
-const defaultEconomy=()=>({best_score:0,coins:0,power_levels:{},owned_carts:['classic'],cart_levels:{},selected_cart:'classic',owned_backgrounds:['original'],selected_background:'original',revision:0});
+const defaultEconomy=()=>({test_until:0,best_score:0,coins:0,power_levels:{},owned_carts:['classic'],cart_levels:{},selected_cart:'classic',owned_backgrounds:['original'],selected_background:'original',revision:0});
 let economyState=defaultEconomy(),economyOwner='',economyToken='',economyReady=false,marketBusy=false,marketTab='upgrades',matchLoadout=defaultEconomy(),coinSyncing=false,matchCoins=0;
 let ECONOMY=ECONOMY_CATALOG;
 const showroomOrder=Object.keys(ECONOMY.carts);let showroomIndex=0;
+const statCaps={size:1.38,speed:1.62,capacity:16};
+const statText=(stat,value)=>stat==='capacity'?value+' / '+statCaps.capacity:(Math.round(value/statCaps[stat]*100)/10).toFixed(1)+' / 10';
+let godMode=false,practiceMatch=false,testOwner='';
+function testAllowed(){
+ return profileVerified&&economyReady&&playerName===economyOwner&&economyOwner==='עדיאל'&&economyToken===deviceToken&&Date.now()<economyState.test_until
+}
+function godActive(){return godMode&&testAllowed()}
+function renderTestTools(){
+ const allowed=testAllowed();
+ if(testOwner!==playerName||!allowed){godMode=false;testOwner=allowed?playerName:''}
+ $('testTools').hidden=!allowed;
+ $('pauseGodMode').hidden=!allowed;
+ $('testGodMode').textContent='GOD MODE: '+(godActive()?'פעיל':'כבוי');
+ $('pauseGodMode').textContent=$('testGodMode').textContent;
+ for(const id of ['testGodMode','pauseGodMode'])$(id).setAttribute('aria-pressed',String(godActive()));
+ $('testMatchBadge').hidden=!practiceMatch||phase==='home';
+ $('testCoinsEdit').disabled=!allowed||marketBusy;
+ $('testScoreEdit').disabled=!allowed||marketBusy;
+ for(const [id,value] of [['testCoins',economyState.coins],['testScore',economyState.best_score]]){
+  const input=$(id);if(document.activeElement!==input&&input.dataset?.editing!=='true')input.value=String(value);
+ }
+}
+function toggleGodMode(){
+ if(!testAllowed())return;
+ godMode=!godMode;
+ if(godMode&&phase==='paused'){practiceMatch=true;best=economyState.best_score;try{localStorage.sahiBestV2=best}catch{}hud()}
+ renderTestTools()
+}
+async function editTest(field){
+ if(!testAllowed()||phase!=='home'||marketBusy)return;
+ const el=$(field==='coins'?'testCoins':'testScore'),limit=field==='coins'?1000000:100000;
+ const raw=el.value.trim(),value=Number(raw);
+ if(!/^\d+$/.test(raw)||!Number.isSafeInteger(value)||value<0||value>limit){$('testStatus').textContent='יש להכניס מספר שלם בין 0 ל־'+limit;return}
+ const name=economyOwner,token=economyToken;
+ marketBusy=true;renderTestTools();$('testStatus').textContent='שומר…';
+ try{
+  const result=await economyRequest(name,token,'test_edit',{field,value});
+  if(name!==economyOwner||token!==economyToken)return;
+  el.dataset.editing='false';
+  setEconomy(name,token,result.economy);
+  best=economyState.best_score;
+  try{localStorage.sahiBestV2=best}catch{}
+  $('testStatus').textContent='✓ השינוי נשמר';
+  if(field==='best_score')board()
+ }catch(err){$('testStatus').textContent=err.status===403?'הרשאת הבדיקה אינה זמינה':'השמירה נכשלה, נסו שוב'}
+ finally{marketBusy=false;renderMarket()}
+}
+function initTestTools(){
+ for(const id of ['testCoins','testScore'])$(id).addEventListener('input',()=>{$(id).dataset.editing='true'});
+ $('testCoinsEdit').onclick=()=>editTest('coins');
+ $('testScoreEdit').onclick=()=>editTest('best_score');
+ $('testGodMode').onclick=toggleGodMode;$('pauseGodMode').onclick=toggleGodMode;
+}
 const statLabels={size:'גודל',speed:'מהירות',capacity:'קיבולת'};
 const validLevel=n=>Math.max(1,Math.min(ECONOMY.max,Math.floor(Number(n)||1)));
 const powerLevel=(id,state=economyState)=>validLevel(state.power_levels?.[id]);
@@ -1400,26 +1472,28 @@ function stateFor(raw){
  const powers={},carts={};for(const id of Object.keys(ECONOMY.powers))powers[id]=validLevel(raw.power_levels?.[id]);
  for(const id of owned){carts[id]={};for(const stat of Object.keys(statLabels))carts[id][stat]=validLevel(raw.cart_levels?.[id]?.[stat])}
  const bgs=['original',...Object.keys(ECONOMY.backgrounds).filter(k=>k!=='original'&&Array.isArray(raw.owned_backgrounds)&&raw.owned_backgrounds.includes(k))];
- return {best_score:Number.isSafeInteger(raw.best_score)&&raw.best_score>=0?raw.best_score:0,coins:raw.coins,owned_backgrounds:bgs,selected_background:bgs.includes(raw.selected_background)?raw.selected_background:'original',power_levels:powers,owned_carts:owned,cart_levels:carts,selected_cart:owned.includes(raw.selected_cart)?raw.selected_cart:'classic',revision:Number.isSafeInteger(raw.revision)?raw.revision:0}
+ return {test_until:Number.isSafeInteger(raw.test_until)?raw.test_until:0,best_score:Number.isSafeInteger(raw.best_score)&&raw.best_score>=0?raw.best_score:0,coins:raw.coins,owned_backgrounds:bgs,selected_background:bgs.includes(raw.selected_background)?raw.selected_background:'original',power_levels:powers,owned_carts:owned,cart_levels:carts,selected_cart:owned.includes(raw.selected_cart)?raw.selected_cart:'classic',revision:Number.isSafeInteger(raw.revision)?raw.revision:0}
 }
 function setEconomy(name,token,data){
  const state=stateFor(data);if(!state)return false;
- if(economyOwner===name&&economyToken===token&&economyReady&&state.revision<economyState.revision){economyState.best_score=Math.max(economyState.best_score,state.best_score);renderMarket();return true;}
- // Record updates can arrive independently of wallet revision. Never regress a
- // verified profile's record because an older coin-claim response arrived late.
- if(economyOwner===name&&economyToken===token&&economyReady)state.best_score=Math.max(state.best_score,economyState.best_score);
- economyOwner=name;economyToken=token;economyState=state;economyReady=true;if(profileVerified&&playerName===name)best=Math.max(best,state.best_score);renderMarket();return true
+ const same=economyOwner===name&&economyToken===token&&economyReady;
+ const testProfile=name==='עדיאל'&&(state.test_until>0||economyState.test_until>0);
+ if(same&&state.revision<economyState.revision){if(!testProfile)economyState.best_score=Math.max(economyState.best_score,state.best_score);renderMarket();return true}
+ if(same&&(!testProfile||state.revision===economyState.revision))state.best_score=Math.max(state.best_score,economyState.best_score);
+ economyOwner=name;economyToken=token;economyState=state;economyReady=true;
+ if(profileVerified&&playerName===name)best=testProfile&&phase==='home'?state.best_score:Math.max(best,state.best_score);
+ renderMarket();return true
 }
 function marketNotice(message=''){$('marketNotice').textContent=message;$('marketNotice').hidden=!message}
 function setLevelBars(prefix,level){for(let i=1;i<=ECONOMY.max;i++)$(prefix+'-segment-'+i).className=i<=level?'level-segment filled':'level-segment'}
 function showMarketTab(tab){
- if(!['hub','upgrades','carts','cartUpgrade','backgrounds'].includes(tab))return;
+ if(!['hub','upgrades','carts','backgrounds'].includes(tab))return;
  if(tab==='carts'&&marketTab!=='carts')showroomIndex=Math.max(0,showroomOrder.indexOf(economyState.selected_cart));
  marketTab=tab;
- for(const [id,key] of [['shopHub','hub'],['upgradesWrap','upgrades'],['cartPanelWrap','carts'],['cartUpgradePage','cartUpgrade'],['backgroundPanel','backgrounds']])$(id).hidden=tab!==key;
+ for(const [id,key] of [['shopHub','hub'],['upgradesWrap','upgrades'],['cartPanelWrap','carts'],['backgroundPanel','backgrounds']])$(id).hidden=tab!==key;
  $('cartPanel').hidden=tab!=='carts';$('upgradePanel').hidden=tab!=='upgrades';
  if(tab==='carts'){renderMarket();loadMarket()}
- if(activeScreen==='marketPanel')$('hubTitle').textContent={hub:'חנות',upgrades:'שדרוג בונוסים',carts:'חנות עגלות',cartUpgrade:'שדרוג העגלה',backgrounds:'חנות רקעים'}[tab];
+ if(activeScreen==='marketPanel')$('hubTitle').textContent={hub:'חנות',upgrades:'שדרוג בונוסים',carts:'חנות עגלות',backgrounds:'חנות רקעים'}[tab];
  window.scrollTo(0,0)
 }
 function renderCoinBalance(){
@@ -1446,7 +1520,7 @@ function renderMarket(){
   $('cart-name-'+id).textContent=unlocked?cart.label:'עגלה נעולה';$('cart-desc-'+id).textContent=unlocked?cart.desc:'';
   $('cart-desc-'+id).hidden=!unlocked;
   card.style.setProperty('--size-fill',Math.min(100,stats.size/1.38*100)+'%');card.style.setProperty('--speed-fill',Math.min(100,stats.speed/1.62*100)+'%');card.style.setProperty('--capacity-fill',Math.min(100,stats.capacity/16*100)+'%');
-  $('cart-size-'+id).textContent=secondsLabel(stats.size*100)+'%';$('cart-speed-'+id).textContent=secondsLabel(stats.speed*100)+'%';$('cart-capacity-'+id).textContent=stats.capacity;
+  for(const stat of Object.keys(statLabels))$('cart-'+stat+'-'+id).textContent=statText(stat,stats[stat]);
   $('cart-progress-'+id).hidden=owned||cart.unlock_score===0;
   $('cart-progress-title-'+id).textContent=unlocked?'✓ דרישת השיא הושלמה':'שיא אישי לפתיחה';
   $('cart-progress-number-'+id).textContent=(economyReady?economyState.best_score:'—')+' / '+cart.unlock_score;
@@ -1467,16 +1541,18 @@ function renderMarket(){
   const btn=$('background-buy-'+id);btn.textContent=selected?'✓ הרקע שלך':owned?'בחר רקע':bg.price+' מטבעות';btn.disabled=!available||selected||(!owned&&economyState.coins<bg.price);
  }
  renderDashboard();
- const selected=economyState.selected_cart,stats=cartStats(selected,economyState);
+ const shown=showroomOrder[showroomIndex],stats=cartStats(shown,economyState);
+ const owned=economyState.owned_carts.includes(shown);
+ $('cartUpgradePage').hidden=marketTab!=='carts'||!owned;
  $('cartUpgradeTitle').textContent='שדרוג '+stats.label;
- $('upgradeCartName').textContent=stats.label;$('equippedCartArt').src='/assets/hub-cart-'+selected+'.webp';
  for(const stat of Object.keys(statLabels)){
-  const level=cartLevel(selected,stat),max=level>=ECONOMY.max,price=ECONOMY.cartCosts[level-1];
+  const level=cartLevel(shown,stat),max=level>=ECONOMY.max,price=ECONOMY.cartCosts[level-1];
   $('cart-level-'+stat).textContent=max?'MAX':'רמה '+level;
-  $('stat-value-'+stat).textContent=stat==='capacity'?stats.capacity+' בתים':secondsLabel(stats[stat]*100)+'%';
+  $('stat-value-'+stat).textContent=statText(stat,stats[stat]);
   setLevelBars('cart-'+stat,level);
-  const btn=$('cart-upgrade-'+stat);btn.textContent=max?'✓ MAX':price+' מטבעות';btn.disabled=!available||max||economyState.coins<price;
+  const btn=$('cart-upgrade-'+stat);btn.textContent=max?'✓ MAX':price+' מטבעות';btn.disabled=!available||!owned||max||economyState.coins<price;
  }
+ renderTestTools();
 }
 async function economyRequest(name,token,action,details={}){
  const r=await fetch('/api/economy',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({name,device_token:token,action,...details})});
@@ -1535,13 +1611,15 @@ async function flushCoinClaims(){
 }
 function initializeMarket(){
  $('podiumPrev').onclick=()=>moveShowroom(-1);$('podiumNext').onclick=()=>moveShowroom(1);
- $('marketUpgrades').onclick=()=>showMarketTab('upgrades');$('marketCarts').onclick=()=>showMarketTab('carts');$('marketCartUpgrade').onclick=()=>showMarketTab('cartUpgrade');$('marketBackgrounds').onclick=()=>showMarketTab('backgrounds');
+ $('marketUpgrades').onclick=()=>showMarketTab('upgrades');$('marketCarts').onclick=()=>showMarketTab('carts');$('marketBackgrounds').onclick=()=>showMarketTab('backgrounds');
  for(const id of Object.keys(ECONOMY.backgrounds))$('background-buy-'+id).onclick=()=>marketAction(economyState.owned_backgrounds.includes(id)?'equip_background':'buy_background',{item:id});
  for(const id of Object.keys(ECONOMY.powers))$('buy-'+id).onclick=()=>marketAction('upgrade_power',{item:id,expected_level:powerLevel(id)});
  for(const id of Object.keys(ECONOMY.carts))$('cart-buy-'+id).onclick=()=>marketAction(economyState.owned_carts.includes(id)?'equip_cart':'buy_cart',{item:id});
- for(const stat of Object.keys(statLabels))$('cart-upgrade-'+stat).onclick=()=>marketAction('upgrade_cart',{item:economyState.selected_cart,stat,expected_level:cartLevel(economyState.selected_cart,stat)});
+ for(const stat of Object.keys(statLabels))$('cart-upgrade-'+stat).onclick=()=>{
+  const item=showroomOrder[showroomIndex];if(economyState.owned_carts.includes(item))marketAction('upgrade_cart',{item,stat,expected_level:cartLevel(item,stat)})
+ };
  window.addEventListener('online',()=>{if(phase==='home')loadMarket();else flushCoinClaims()});
- showMarketTab('hub');renderMarket();repaintMarket();
+ initTestTools();showMarketTab('hub');renderMarket();repaintMarket();
 }
 // Distinct, compact illustrated cart silhouettes for the store.
 function paintShopCart(ctx,id){
@@ -1779,6 +1857,7 @@ const bonusOrder=['kindness','coins','power','delivery','kindness','power','coin
 const deliveryLanes=[84,240,396];
 const specialActive=()=>!!(wave||delivery);
 const WAVE_BASE_DURATION=12,WAVE_EXTRA_DURATION=4,WAVE_INTRO=3,BASE_SPEED=225;
+const GAME_PACE_FACTOR=.92;
 const BASE_CART_SPEED=480;
 const waveDuration=level=>WAVE_BASE_DURATION+WAVE_EXTRA_DURATION*(level-1);
 const waveLanes=[52,146,240,334,428];
@@ -1837,7 +1916,7 @@ function tickDelivery(dt){
  if(Math.abs(x-targetX)<=34)delivery.hold+=dt;else delivery.hold=0;
  if(delivery.hold>=DELIVERY_HOLD){
   const prior=score;score+=DELIVERY_POINTS;delivery.delivered++;matchDeliveries++;
-  if(score>best){best=score;try{localStorage.sahiBestV2=best}catch(e){}}
+  if(!practiceMatch&&score>best){best=score;try{localStorage.sahiBestV2=best}catch(e){}}
   awardProgress({high:score});addMilestones(prior);hud();
   emitFX('kindness',targetX,H-164,'+'+DELIVERY_POINTS,'#92ffd1','parcel');haptic('delivery');playEffect('kindness');
   if(delivery.delivered>=delivery.goal){finishDelivery();return}
@@ -1888,7 +1967,7 @@ function waveTempo(){
  const base=gameTempo(elapsed,false);
  // Escalate each round while keeping one-lane movement physically reachable.
  const intensity=1-Math.exp(-(wave.level-1)/4);
- return {speed:base.speed*(1.12+.20*intensity),interval:.66-.28*intensity};
+ return {speed:base.speed*(1.12+.20*intensity),interval:(.66-.28*intensity)/GAME_PACE_FACTOR};
 }
 function spawnWaveRow(){
  if(!wave)return;
@@ -1933,7 +2012,7 @@ function gameTempo(seconds,slow=false,points=score){
  const early=Math.min(1,Math.max(0,points)/50);
  const late=1-Math.exp(-Math.max(0,points-50)/125);
  const time=1-Math.exp(-Math.max(0,seconds)/45);
- const factor=slow?.55:1;
+ const factor=GAME_PACE_FACTOR*(slow?.55:1);
  return {speed:(BASE_SPEED+260*early+190*late+85*time)*factor,
   interval:(.98-.49*early-.15*late-.06*time)/factor};
 }
@@ -2083,9 +2162,9 @@ function newMatch(){
  }
  $('homeNotice').hidden=true;audioUnlock();
 
- matchLoadout=stateFor(economyState)||defaultEconomy();matchCoins=0;renderCoinBalance();flushCoinClaims();
+ matchLoadout=stateFor(economyState)||defaultEconomy();practiceMatch=godActive();renderTestTools();matchCoins=0;renderCoinBalance();flushCoinClaims();
  $('stage').setAttribute('data-background',matchLoadout.selected_background||'original');
- resetFX();saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetProgressionMatch();resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('controls').hidden=false;$('gameHint').hidden=false;$('play').classList.remove('result-mode','paused-mode');$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);resize();hud();stopMusic(true);stopEffects();audioUnlock();
+ resetFX();saved=false;matchID=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random();phase='playing';last=0;spawn=0;elapsed=0;spawnCount=0;resetDrops();resetWaves();items=[];x=W/2;score=0;lives=MAX_LIVES;resetProgressionMatch();resetPowers();stopSpeech();prepareVoice();stopInput();resetNotice();$('saveStatus').replaceChildren();$('pauseOverlay').hidden=true;$('endOverlay').hidden=true;$('controls').hidden=false;$('gameHint').hidden=false;$('play').classList.remove('result-mode','paused-mode');$('pause').disabled=false;$('player').blur();$('home').hidden=true;$('play').hidden=false;document.body.classList.add('in-game');window.scrollTo(0,0);renderTestTools();resize();hud();stopMusic(true);stopEffects();audioUnlock();
 }
 $('startForm').addEventListener('submit',e=>{e.preventDefault();advanceSetup()});
 $('player').addEventListener('input',()=>{$('nameError').hidden=true});
@@ -2123,7 +2202,7 @@ async function board(){
 }
 $('refresh').onclick=board;board();
 async function saveScore(){
- if(saved)return;saved=true;const payload={name:playerName,score,game_id:matchID,device_token:deviceToken};$('saveStatus').textContent='שומר תוצאה…';
+ if(saved)return;saved=true;if(practiceMatch){$('saveStatus').textContent='משחק בדיקה · התוצאה לא נשלחה לטבלת האלופים';return}const payload={name:playerName,score,game_id:matchID,device_token:deviceToken};$('saveStatus').textContent='שומר תוצאה…';
  try{const r=await fetch('/api/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(r.status===403||r.status===400){if(matchID===payload.game_id)$('saveStatus').textContent='לא ניתן לשייך את הניקוד לכינוי. חזרו למסך הבית ובחרו כינוי שלכם.';return}if(!r.ok)throw Error();if(matchID===payload.game_id)$('saveStatus').textContent='✓ התוצאה נשמרה בטבלה המשותפת';if(phase==='home'&&playerName===payload.name)loadMarket();board()}
  catch(e){if(matchID===payload.game_id){$('saveStatus').textContent='השמירה לא הצליחה. ';const retry=document.createElement('button');retry.textContent='נסו שוב';retry.onclick=()=>{saved=false;saveScore()};$('saveStatus').append(retry)}}
 }
@@ -2165,7 +2244,7 @@ function resolveItem(a,caught,withSound=true){
   if(wave.hitCooldown>0){emitFX('dodge',a.x,a.y);return}
   wave.hitCooldown=.55; // No double life loss from overlapping obstacles in the same row.
  }
- const previous=lives,previousScore=score,shield=activePower('powerShield');
+ const previous=lives,previousScore=score,god=godActive(),shield=activePower('powerShield')||god;
  const sterileMiss=!caught&&a.kind==='food'&&(activePower('powerSterile')||isGrounded(a));
  const out=itemOutcome(a.kind,caught,lives,shield||sterileMiss,activePower('powerWide'));lives=out.lives;score+=out.points;
  if(a.kind==='food'){if(caught){collectCombo();haptic('food')}else breakCombo()}
@@ -2187,11 +2266,11 @@ function resolveItem(a,caught,withSound=true){
   else showNotice('מעשה חסד! +5 נקודות','good')
  }
  if(out.points){
-  if(score>best){best=score;try{localStorage.sahiBestV2=best}catch(e){}}
+  if(!practiceMatch&&score>best){best=score;try{localStorage.sahiBestV2=best}catch(e){}}
   addMilestones(previousScore)
  }
  if(lives<previous&&lives>0)showNotice(comfort[ci++%comfort.length],'warn');
- else if(shield&&((a.kind==='obstacle'&&caught)||(a.kind==='food'&&!caught)))showNotice('ההגנה שמרה עליך!','power',1.5);
+ else if(shield&&((a.kind==='obstacle'&&caught)||(a.kind==='food'&&!caught)))showNotice(god?'GOD MODE · לא איבדת לב':'ההגנה שמרה עליך!','power',1.5);
  hud();if(lives===0){draw();finish();}
 }
 function moveFalling(dt,baseSpeed){
@@ -2236,6 +2315,27 @@ function capsule(label,xx,yy,kind){
  g.fillStyle=kind==='coins'?'#715125ed':kind==='delivery'?'#1a553ceb':kind==='kindness'?'#1c583fef':kind==='obstacle'?'#6d313cef':kind==='power'?'#584383f5':'#132b4bea';
  g.beginPath();g.roundRect(center-labelWidth/2,yy-(displayMode==='3d'?14:17),labelWidth,displayMode==='3d'?19:24,8);g.fill();g.fillStyle=kind==='coins'?'#ffdf8f':kind==='delivery'?'#baffd5':kind==='kindness'?'#b5ffd1':kind==='obstacle'?'#ffe1db':kind==='power'?'#f1dfff':'#fff';g.fillText(label,center,yy,maxWidth-8);
 }
+const backgroundLights={
+ original:['#68b1ff','#174ac2'],graffiti:['#f78bd8','#9c49e5'],
+ retro:['#ff9de0','#00c3c8'],future:['#44e9ff','#9855ff'],ocean:['#74ffdf','#1ba7d8']
+};
+function cartLighting(){
+ if(wave)return ['#ff716c','#a52238'];
+ if(delivery)return ['#80ffbd','#137f59'];
+ const bg=matchLoadout.selected_background||'original';
+ return bg==='original'?[currentCart().color,backgroundLights.original[1]]:backgroundLights[bg]||backgroundLights.original;
+}
+function drawCartLighting(floor){
+ const [primary,secondary]=cartLighting(),size=currentCart().size*survivalCartScale();
+ const pulse=reduceFX?1:.94+.06*Math.sin(elapsed*3);
+ g.save();
+ // Two low, soft pools simulate the selected scene's reflected light.
+ const glow=g.createRadialGradient(x,floor-10,4,x,floor-10,Math.min(W*.7,225));
+ if(glow){glow.addColorStop(0,rgbaHex(primary,.48*pulse));glow.addColorStop(.5,rgbaHex(secondary,.25));glow.addColorStop(1,rgbaHex(secondary,0));g.fillStyle=glow;g.fillRect(0,floor-55,W,80)}
+ for(const offset of [-34,34])radialGlow(x+offset*size,floor-11,45*size,primary,.28*pulse);
+ g.strokeStyle=rgbaHex(primary,.47);g.lineWidth=1.2;g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();
+ g.restore()
+}
 function draw(){
  if(phase==='home')return;
  g.clearRect(0,0,W,H);g.textAlign='center';g.textBaseline='alphabetic';
@@ -2248,11 +2348,8 @@ function draw(){
  const floor=H-25;
  const groundItems=items.filter(isGrounded);
  if(activePower('powerSterile')||groundItems.length)drawSterileMat();
- if(displayMode==='3d'){
-  const glow=g.createRadialGradient(x,floor-10,5,x,floor-10,Math.min(W*.7,230));
-  if(glow){const palette=wave?['#ff716c88','#a522384d','#4e0a2200']:delivery?['#80ffbd80','#137f594d','#0b432d00']:['#6bafff75','#174ac24d','#061b6000'];glow.addColorStop(0,palette[0]);glow.addColorStop(.5,palette[1]);glow.addColorStop(1,palette[2]);g.fillStyle=glow;g.fillRect(0,floor-42,W,67)}
-  g.strokeStyle=wave?'#ff8b7c85':delivery?'#8effc078':'#80aaff48';g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();
- }else{g.fillStyle=wave?'#5f1c32ce':delivery?'#124a36ce':'#0a1b39af';g.fillRect(0,floor,W,25);g.strokeStyle='#ffffff44';g.beginPath();g.moveTo(0,floor);g.lineTo(W,floor);g.stroke();}
+ if(displayMode==='2d'){g.fillStyle=rgbaHex(cartLighting()[1],.48);g.fillRect(0,floor,W,25)}
+ drawCartLighting(floor);
  g.fillStyle='#c8d8f3';g.font='bold 13px Arial';g.fillText(wave?'התחמקו מכל המכשולים':delivery?'הגיעו לבית המואר ועצרו לרגע':'יחד עושים חסד',W/2,H-8);
  if(delivery)drawDeliveryHomes();
  for(const a of groundItems){
